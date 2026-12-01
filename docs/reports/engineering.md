@@ -5,43 +5,44 @@ These captures answer narrower questions than the scoreboard, and each states it
 <!-- product-scaling:start -->
 ## Product-grid scaling capture
 
-This November 25, 2026 UTC engineering capture repeats the canonical product-grid
+This December 1, 2026 UTC engineering capture repeats the canonical product-grid
 contract at 12, 96, and 768 cards. Every value includes component/template
 execution and a fresh independently owned response; deterministic input
-construction remains outside timing. All 63 renderer/size cells passed the same
+construction remains outside timing. All 66 renderer/size cells passed the same
 strict semantic-DOM gate or Exact’s explicitly adapted content-and-style gate. Exact† uses native named styles and different HTML; see [the adaptation notes](../../benchmarks/rendering/external/exact/README.md). Each cell below is
 the median of 5 independent process P50s, using 2000, 500, and 100 measured
 renders per process respectively.
 
 | Renderer | 12 cards P50 | 96 cards P50 | 768 cards P50 |
 | --- | ---: | ---: | ---: |
-| Proa | 1.389 µs | 10.255 µs | 222.147 µs |
-| Marko | 17.636 µs | 112.505 µs | 905.534 µs |
-| React | 62.941 µs | 457.583 µs | 8.402 ms |
-| Vue | 15.773 µs | 96.461 µs | 839.287 µs |
-| Svelte | 14.293 µs | 96.011 µs | 846.678 µs |
-| Rails | 80.828 µs | 494.550 µs | 3.623 ms |
-| jte | 76.025 µs | 643.769 µs | 8.667 ms |
-| Rocker | 117.338 µs | 795.918 µs | 10.832 ms |
-| Handlebars | 37.651 µs | 216.270 µs | 2.336 ms |
-| Go html/template | 128.877 µs | 1.178 ms | 8.966 ms |
-| Jinja2 | 187.986 µs | 1.463 ms | 12.500 ms |
-| PHP | 13.131 µs | 95.852 µs | 2.691 ms |
-| Askama | 3.173 µs | 24.471 µs | 225.495 µs |
-| Sailfish | 3.145 µs | 24.009 µs | 216.823 µs |
-| Leptos | 29.091 µs | 221.183 µs | 1.942 ms |
-| Dioxus | 61.609 µs | 422.427 µs | 4.670 ms |
-| Topcoat | 24.794 µs | 195.549 µs | 1.700 ms |
-| Astro | 52.385 µs | 292.475 µs | 2.618 ms |
-| SvelteKit | 13.442 µs | 93.905 µs | 831.833 µs |
-| Next.js | 57.705 µs | 464.146 µs | 4.475 ms |
-| Exact† | 3.819 ms | 17.732 ms | 103.099 ms |
+| Proa | 1.434 µs | 10.242 µs | 224.666 µs |
+| Marko | 18.084 µs | 117.722 µs | 925.151 µs |
+| React | 62.341 µs | 467.054 µs | 7.747 ms |
+| Vue | 16.929 µs | 99.316 µs | 841.266 µs |
+| Svelte | 14.133 µs | 99.346 µs | 877.279 µs |
+| Rails | 80.579 µs | 542.753 µs | 3.690 ms |
+| jte | 75.803 µs | 640.752 µs | 8.298 ms |
+| Rocker | 125.093 µs | 771.837 µs | 11.959 ms |
+| Handlebars | 37.906 µs | 217.346 µs | 2.325 ms |
+| Go html/template | 130.877 µs | 1.177 ms | 10.036 ms |
+| Jinja2 | 191.375 µs | 1.446 ms | 12.606 ms |
+| PHP | 13.133 µs | 96.941 µs | 2.694 ms |
+| Askama | 3.232 µs | 24.445 µs | 222.957 µs |
+| MiniJinja | 23.244 µs | 179.468 µs | 1.470 ms |
+| Sailfish | 3.180 µs | 23.975 µs | 213.607 µs |
+| Leptos | 35.392 µs | 270.352 µs | 2.300 ms |
+| Dioxus | 61.733 µs | 455.369 µs | 4.602 ms |
+| Topcoat | 25.245 µs | 198.248 µs | 1.722 ms |
+| Astro | 51.975 µs | 311.906 µs | 2.654 ms |
+| SvelteKit | 13.577 µs | 95.430 µs | 817.120 µs |
+| Next.js | 59.754 µs | 478.603 µs | 4.790 ms |
+| Exact† | 3.858 ms | 17.993 ms | 106.095 ms |
 
 The 96-card column is an independent engineering capture, not a replacement
 for the canonical result. Reproduce the matrix with
 `./benchmarks/rendering/run-all --product-scaling`; the retained summary and per-process
 measurements are in [`benchmarks/rendering/results/product-scaling.json`](../../benchmarks/rendering/results/product-scaling.json)
-and [its raw process artifact](../../benchmarks/rendering/results/raw/product-scaling-v1-2026-11-25T08-46-19-059Z-814b6390/process-summaries.json.gz).
+and [its raw process artifact](../../benchmarks/rendering/results/raw/product-scaling-v1-2026-12-01T19-15-24-645Z-5306173f/process-summaries.json.gz).
 <!-- product-scaling:end -->
 
 [![Full fresh-response render scaling for seventeen frameworks across twelve, ninety-six and 768 product cards](../figures/05-product-card-scaling.svg)](../figures/05-product-card-scaling.svg)
