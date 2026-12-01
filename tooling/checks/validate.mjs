@@ -15,23 +15,26 @@ export async function validateCapture(id, path, root) {
       "utf8",
     ),
   );
+  let renderingContract;
   if (id === "rendering") {
     const { validateCanonicalResult } = await import(
       "../../benchmarks/rendering/canonical/report.mjs"
     );
-    const { roster, workloads } = capturedRenderingContract(root, result);
-    validateCanonicalResult(result, roster, workloads);
+    renderingContract = capturedRenderingContract(root, result);
+    validateCanonicalResult(
+      result,
+      renderingContract.roster,
+      renderingContract.workloads,
+    );
   } else {
     const { validateResult } = await import(
       new URL(`../../${suite.report}`, import.meta.url)
     );
     validateResult(result, true);
   }
-  verifyRetainedSource(join(root, suite.directory, "results"), result);
-  if (id === "rendering")
-    verifyRenderingShardEvidence(
-      result,
-      join(root, suite.directory, "results"),
-    );
+  const directory = join(root, suite.directory, "results");
+  verifyRetainedSource(directory, result);
+  if (renderingContract)
+    verifyRenderingShardEvidence(result, directory, renderingContract);
   return result;
 }

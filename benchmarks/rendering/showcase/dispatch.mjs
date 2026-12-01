@@ -55,7 +55,15 @@ try {
   if (args.includes("--dump-only")) common.push("--dump-only");
   if (option("--dump-css")) common.push("--dump-css", option("--dump-css"));
   if (
-    ["proa", "askama", "sailfish", "leptos", "dioxus", "topcoat"].includes(id)
+    [
+      "proa",
+      "askama",
+      "minijinja",
+      "sailfish",
+      "leptos",
+      "dioxus",
+      "topcoat",
+    ].includes(id)
   ) {
     command = join(
       resolve(root, process.env.CARGO_TARGET_DIR ?? "target"),

@@ -1,0 +1,611 @@
+{
+  "id": "minijinja",
+  "scope": "MiniJinja 3.1.0 Rust template engine. The review covers its core renderer and template API.",
+  "reviewedOn": "2026-12-01",
+  "updatedOn": "2026-12-01",
+  "capabilities": {
+    "ssr": {
+      "status": "native",
+      "note": "Template::render evaluates a compiled template and supplied context into an owned HTML string.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/struct.Template.html#method.render",
+      "reviewedOn": "2026-12-01"
+    },
+    "streaming": {
+      "status": "partial",
+      "note": "Template::render_captured_to writes incremental output to an io::Write. The host manages the HTTP response and flushing.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/struct.Template.html#method.render_captured_to",
+      "reviewedOn": "2026-12-01",
+      "label": "Writer API"
+    },
+    "suspense": {
+      "status": "scope",
+      "note": "MiniJinja supplies template evaluation. The host owns page generation and client behavior.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "client": {
+      "status": "scope",
+      "note": "MiniJinja supplies template evaluation. The host owns page generation and client behavior.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "ssg": {
+      "status": "scope",
+      "note": "MiniJinja supplies template evaluation. The host owns page generation and client behavior.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "csr": {
+      "status": "scope",
+      "note": "MiniJinja supplies template evaluation. The host owns page generation and client behavior.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "serverOnly": {
+      "status": "native",
+      "note": "A Rust host can evaluate templates server-side and send the resulting HTML to the client.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/struct.Template.html#method.render",
+      "reviewedOn": "2026-12-01",
+      "label": "Server templates"
+    },
+    "partialRendering": {
+      "status": "scope",
+      "note": "MiniJinja supplies template evaluation. The host owns page generation and client behavior.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "routing": {
+      "status": "scope",
+      "note": "URL routing and navigation are handled by the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "layouts": {
+      "status": "partial",
+      "note": "Template inheritance lets a child explicitly extend a base template and override blocks. Route-based layout selection belongs to the host.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/syntax/#-extends-",
+      "reviewedOn": "2026-12-01",
+      "label": "Template inheritance"
+    },
+    "dynamicRoutes": {
+      "status": "scope",
+      "note": "URL routing and navigation are handled by the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "parallelRoutes": {
+      "status": "scope",
+      "note": "URL routing and navigation are handled by the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "interceptedRoutes": {
+      "status": "scope",
+      "note": "URL routing and navigation are handled by the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "prefetch": {
+      "status": "scope",
+      "note": "URL routing and navigation are handled by the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "softNavigation": {
+      "status": "scope",
+      "note": "URL routing and navigation are handled by the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "viewTransitions": {
+      "status": "scope",
+      "note": "URL routing and navigation are handled by the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "redirects": {
+      "status": "scope",
+      "note": "URL routing and navigation are handled by the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "serverData": {
+      "status": "scope",
+      "note": "The template receives prepared values from the host application, which owns data fetching and caching.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "clientData": {
+      "status": "scope",
+      "note": "The template receives prepared values from the host application, which owns data fetching and caching.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "requestDedupe": {
+      "status": "scope",
+      "note": "The template receives prepared values from the host application, which owns data fetching and caching.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "persistentCache": {
+      "status": "scope",
+      "note": "The template receives prepared values from the host application, which owns data fetching and caching.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "invalidation": {
+      "status": "scope",
+      "note": "The template receives prepared values from the host application, which owns data fetching and caching.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "isr": {
+      "status": "scope",
+      "note": "The template receives prepared values from the host application, which owns data fetching and caching.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "apiRoutes": {
+      "status": "scope",
+      "note": "The host application supplies the HTTP server and its request lifecycle.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "httpErrors": {
+      "status": "scope",
+      "note": "The host application supplies the HTTP server and its request lifecycle.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "actions": {
+      "status": "scope",
+      "note": "The host application supplies the HTTP server and its request lifecycle.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "forms": {
+      "status": "scope",
+      "note": "The host application supplies the HTTP server and its request lifecycle.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "middleware": {
+      "status": "scope",
+      "note": "The host application supplies the HTTP server and its request lifecycle.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "cookies": {
+      "status": "scope",
+      "note": "The host application supplies the HTTP server and its request lifecycle.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "cssModules": {
+      "status": "scope",
+      "note": "The template emits asset references and HTML. The host configures its CSS tooling.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "scopedCss": {
+      "status": "scope",
+      "note": "The template emits asset references and HTML. The host configures its CSS tooling.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "tailwind": {
+      "status": "scope",
+      "note": "The template emits asset references and HTML. The host configures its CSS tooling.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "cssInJs": {
+      "status": "scope",
+      "note": "The template emits asset references and HTML. The host configures its CSS tooling.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "images": {
+      "status": "scope",
+      "note": "The host supplies the asset build, optimization and delivery pipeline.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "fonts": {
+      "status": "scope",
+      "note": "The host supplies the asset build, optimization and delivery pipeline.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "scripts": {
+      "status": "scope",
+      "note": "The host supplies the asset build, optimization and delivery pipeline.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "assetPipeline": {
+      "status": "scope",
+      "note": "The host supplies the asset build, optimization and delivery pipeline.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "staticAssets": {
+      "status": "scope",
+      "note": "The host supplies the asset build, optimization and delivery pipeline.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "metadata": {
+      "status": "scope",
+      "note": "Templates can emit head markup and text files. The host supplies metadata or crawler configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "dynamicMetadata": {
+      "status": "scope",
+      "note": "Templates can emit head markup and text files. The host supplies metadata or crawler configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "metadataInheritance": {
+      "status": "scope",
+      "note": "Templates can emit head markup and text files. The host supplies metadata or crawler configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "metadataOverrides": {
+      "status": "scope",
+      "note": "Templates can emit head markup and text files. The host supplies metadata or crawler configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "titleTemplates": {
+      "status": "scope",
+      "note": "Templates can emit head markup and text files. The host supplies metadata or crawler configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "socialImages": {
+      "status": "scope",
+      "note": "Templates can emit head markup and text files. The host supplies metadata or crawler configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "sitemaps": {
+      "status": "scope",
+      "note": "Templates can emit head markup and text files. The host supplies metadata or crawler configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "robots": {
+      "status": "scope",
+      "note": "Templates can emit head markup and text files. The host supplies metadata or crawler configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "markdown": {
+      "status": "scope",
+      "note": "The host supplies content and its publishing workflow.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "collections": {
+      "status": "scope",
+      "note": "The host supplies content and its publishing workflow.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "draftMode": {
+      "status": "scope",
+      "note": "The host supplies content and its publishing workflow.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "translations": {
+      "status": "scope",
+      "note": "The core template API consumes supplied values and leaves this application workflow to the host.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "localeRouting": {
+      "status": "scope",
+      "note": "The core template API consumes supplied values and leaves this application workflow to the host.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "localeFormatting": {
+      "status": "scope",
+      "note": "The core template API consumes supplied values and leaves this application workflow to the host.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "auth": {
+      "status": "scope",
+      "note": "The host application supplies this security policy and enforcement.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "csp": {
+      "status": "scope",
+      "note": "The host application supplies this security policy and enforcement.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "cspNonce": {
+      "status": "scope",
+      "note": "The host application supplies this security policy and enforcement.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "csrf": {
+      "status": "scope",
+      "note": "The host application supplies this security policy and enforcement.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "environment": {
+      "status": "scope",
+      "note": "The host application supplies this security policy and enforcement.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "types": {
+      "status": "scope",
+      "note": "Application build and development tooling belong to the host.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "hmr": {
+      "status": "scope",
+      "note": "Application build and development tooling belong to the host.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "cli": {
+      "status": "scope",
+      "note": "Application build and development tooling belong to the host.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "bundleAnalysis": {
+      "status": "scope",
+      "note": "Application build and development tooling belong to the host.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "unitTests": {
+      "status": "scope",
+      "note": "Application testing and observability belong to the host.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "e2eTests": {
+      "status": "scope",
+      "note": "Application testing and observability belong to the host.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "observability": {
+      "status": "scope",
+      "note": "Application testing and observability belong to the host.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "errorHandling": {
+      "status": "scope",
+      "note": "Application testing and observability belong to the host.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "serverHosting": {
+      "status": "scope",
+      "note": "A host application combines this renderer with its own server and deployment configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "subpathProxy": {
+      "status": "scope",
+      "note": "A host application combines this renderer with its own server and deployment configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "staticHosting": {
+      "status": "scope",
+      "note": "A host application combines this renderer with its own server and deployment configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "separateAssetHosting": {
+      "status": "scope",
+      "note": "A host application combines this renderer with its own server and deployment configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "containers": {
+      "status": "scope",
+      "note": "A host application combines this renderer with its own server and deployment configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "edgeHosting": {
+      "status": "scope",
+      "note": "A host application combines this renderer with its own server and deployment configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "orm": {
+      "status": "scope",
+      "note": "Database access and persistence belong to the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "migrations": {
+      "status": "scope",
+      "note": "Database access and persistence belong to the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "transactions": {
+      "status": "scope",
+      "note": "Database access and persistence belong to the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "jobs": {
+      "status": "scope",
+      "note": "Backend services belong to the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "mail": {
+      "status": "scope",
+      "note": "Backend services belong to the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "uploads": {
+      "status": "scope",
+      "note": "Backend services belong to the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "realtime": {
+      "status": "scope",
+      "note": "Backend services belong to the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "xssEscaping": {
+      "status": "native",
+      "note": "The default environment enables HTML escaping for HTML template names. It escapes dynamic text and quoted attribute values. The safe filter bypasses encoding. URL schemes and script and style contexts require application handling.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/enum.AutoEscape.html#variant.Html",
+      "reviewedOn": "2026-12-01"
+    },
+    "htmlSanitization": {
+      "status": "scope",
+      "note": "The host application supplies this security policy and enforcement.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "authorization": {
+      "status": "scope",
+      "note": "The host application supplies this security policy and enforcement.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "rateLimiting": {
+      "status": "scope",
+      "note": "The host application supplies this security policy and enforcement.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "progressiveEnhancement": {
+      "status": "scope",
+      "note": "The host application supplies the HTTP server and its request lifecycle.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "optimisticUi": {
+      "status": "scope",
+      "note": "The template receives prepared values from the host application, which owns data fetching and caching.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "requestCancellation": {
+      "status": "scope",
+      "note": "The template receives prepared values from the host application, which owns data fetching and caching.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "typedLinks": {
+      "status": "scope",
+      "note": "URL routing and navigation are handled by the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "searchParams": {
+      "status": "scope",
+      "note": "URL routing and navigation are handled by the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "stateRestoration": {
+      "status": "scope",
+      "note": "URL routing and navigation are handled by the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "scrollRestoration": {
+      "status": "scope",
+      "note": "URL routing and navigation are handled by the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "navigationBlocking": {
+      "status": "scope",
+      "note": "URL routing and navigation are handled by the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "navigationAccessibility": {
+      "status": "scope",
+      "note": "Templates can emit accessible HTML. The host chooses navigation and accessibility tooling.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "a11yChecks": {
+      "status": "scope",
+      "note": "Templates can emit accessible HTML. The host chooses navigation and accessibility tooling.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "lazyActivation": {
+      "status": "scope",
+      "note": "MiniJinja supplies template evaluation. The host owns page generation and client behavior.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "codeSplitting": {
+      "status": "scope",
+      "note": "MiniJinja supplies template evaluation. The host owns page generation and client behavior.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "offline": {
+      "status": "scope",
+      "note": "A host application combines this renderer with its own server and deployment configuration.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "scheduling": {
+      "status": "scope",
+      "note": "Backend services belong to the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "notifications": {
+      "status": "scope",
+      "note": "Backend services belong to the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "searchIndex": {
+      "status": "scope",
+      "note": "Backend services belong to the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "fieldEncryption": {
+      "status": "scope",
+      "note": "Database access and persistence belong to the host application.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    },
+    "httpTests": {
+      "status": "scope",
+      "note": "Application testing and observability belong to the host.",
+      "url": "https://docs.rs/minijinja/3.1.0/minijinja/",
+      "reviewedOn": "2026-12-01"
+    }
+  }
+}

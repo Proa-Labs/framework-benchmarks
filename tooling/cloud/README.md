@@ -3,7 +3,7 @@
 ## SSR Rendering workload runs
 
 An SSR Rendering rerun can split the eight workloads across isolated matching
-C4 workers. Each worker must measure the **entire 21-renderer roster** for its
+C4 workers. Each worker must measure the **entire rendering roster** for its
 workload, sequentially, using the unchanged five-process warmup/sample policy.
 Build everything before measuring and pin the native processes to CPU 0, leaving
 its SMT sibling idle. Use the same source snapshot, campaign ID, toolchain

@@ -104,6 +104,14 @@
     "repository": "https://github.com/askama-rs/askama"
   },
   {
+    "id": "minijinja",
+    "kind": "Template engine",
+    "color": "var(--fw-fg)",
+    "homepage": "https://github.com/mitsuhiko/minijinja",
+    "colorSource": "logos/minijinja.svg",
+    "repository": "https://github.com/mitsuhiko/minijinja"
+  },
+  {
     "id": "sailfish",
     "kind": "Template engine",
     "color": "var(--fw-fg)",

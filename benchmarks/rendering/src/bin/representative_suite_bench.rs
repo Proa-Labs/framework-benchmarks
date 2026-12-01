@@ -7,6 +7,7 @@ use std::{
     time::{Instant, SystemTime, UNIX_EPOCH},
 };
 
+use proa_bench::canonical_template_engines;
 use proa_bench::representative_suite::{self, Workload, TABLE_ROW_COUNT};
 use proa_core::{RenderBuffer, WriteBuf};
 use serde::Serialize;
@@ -23,6 +24,7 @@ enum Implementation {
     Dioxus,
     Topcoat,
     Askama,
+    MiniJinja,
     Sailfish,
 }
 
@@ -36,6 +38,7 @@ impl Implementation {
             "dioxus" => Some(Self::Dioxus),
             "topcoat" => Some(Self::Topcoat),
             "askama" => Some(Self::Askama),
+            "minijinja" => Some(Self::MiniJinja),
             "sailfish" => Some(Self::Sailfish),
             _ => None,
         }
@@ -50,6 +53,7 @@ impl Implementation {
             Self::Dioxus => "dioxus",
             Self::Topcoat => "topcoat",
             Self::Askama => "askama",
+            Self::MiniJinja => "minijinja",
             Self::Sailfish => "sailfish",
         }
     }
@@ -63,6 +67,7 @@ impl Implementation {
             Self::Dioxus => "Dioxus",
             Self::Topcoat => "Topcoat",
             Self::Askama => "Askama",
+            Self::MiniJinja => "MiniJinja",
             Self::Sailfish => "Sailfish",
         }
     }
@@ -76,6 +81,7 @@ impl Implementation {
             | Self::Dioxus
             | Self::Topcoat
             | Self::Askama
+            | Self::MiniJinja
             | Self::Sailfish => "Rust",
         }
     }
@@ -91,6 +97,7 @@ impl Implementation {
             Self::Dioxus => "standard empty String with no caller capacity hint; fresh owned String",
             Self::Leptos => "fresh owned String",
             Self::Askama => "compiled Askama template; fresh owned String",
+            Self::MiniJinja => "precompiled MiniJinja template; fresh owned String; table/product presentation context built per render",
             Self::Sailfish => "compiled Sailfish template; fresh owned String",
         }
     }
@@ -104,6 +111,7 @@ impl Implementation {
             | Self::Dioxus
             | Self::Topcoat
             | Self::Askama
+            | Self::MiniJinja
             | Self::Sailfish => "renderer",
         }
     }
@@ -135,7 +143,7 @@ fn parse_args() -> Args {
                 let value = args.next().expect("--framework requires a value");
                 implementation = Some(Implementation::parse(&value).unwrap_or_else(|| {
                     panic!(
-                        "unknown framework `{value}`; expected memcpy|proa|proa-string|leptos|dioxus|topcoat|askama|sailfish"
+                        "unknown framework `{value}`; expected memcpy|proa|proa-string|leptos|dioxus|topcoat|askama|minijinja|sailfish"
                     )
                 }));
             }
@@ -232,6 +240,7 @@ fn render(implementation: Implementation, workload: Workload, cx: &Cx) -> Render
         Implementation::Dioxus => representative_suite::render_dioxus(workload),
         Implementation::Topcoat => representative_suite::render_topcoat(cx, workload),
         Implementation::Askama => representative_suite::render_askama(workload),
+        Implementation::MiniJinja => unreachable!("MiniJinja uses a prepared template"),
         Implementation::Sailfish => representative_suite::render_sailfish(workload),
     })
 }
@@ -328,7 +337,16 @@ fn main() {
         "--iterations must be greater than zero"
     );
     let cx = Cx::default();
-    let mut html = render(args.implementation, args.workload, &cx);
+    let mut environment =
+        matches!(args.implementation, Implementation::MiniJinja).then(minijinja::Environment::new);
+    let minijinja = environment
+        .as_mut()
+        .map(|env| canonical_template_engines::prepare_minijinja(env, args.workload));
+    let render_output = || match &minijinja {
+        Some(render) => RenderedOutput::Text(render()),
+        None => render(args.implementation, args.workload, &cx),
+    };
+    let mut html = render_output();
 
     if let Some(path) = &args.dump {
         if let Some(parent) = path.parent() {
@@ -354,6 +372,7 @@ fn main() {
         | Implementation::Dioxus
         | Implementation::Topcoat
         | Implementation::Askama
+        | Implementation::MiniJinja
         | Implementation::Sailfish => 1,
     };
     let mut samples = Vec::with_capacity(args.iterations);
@@ -379,15 +398,11 @@ fn main() {
         );
     } else {
         for _ in 0..args.warmup {
-            html = render(args.implementation, args.workload, &cx);
+            html = render_output();
             std::hint::black_box(&html);
         }
         for _ in 0..args.iterations {
-            record_owned_render(
-                &mut html,
-                || render(args.implementation, args.workload, &cx),
-                |elapsed| samples.push(elapsed),
-            );
+            record_owned_render(&mut html, render_output, |elapsed| samples.push(elapsed));
         }
     }
     // Retain capture-order observations; sorting and serialization are untimed.

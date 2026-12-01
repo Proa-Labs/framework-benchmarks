@@ -42,10 +42,15 @@ fn main() {
     let fixture = showcase::prepare_with_probe(id, option("--probe").unwrap_or("baseline"));
     let request =
         option("--request").unwrap_or(&fixture.data.texts[fixture.controls.request_index]);
+    let mut environment = (engine == "minijinja").then(minijinja::Environment::new);
+    let minijinja = environment
+        .as_mut()
+        .map(|env| showcase::prepare_minijinja(env, id, fixture.data, request));
     #[cfg(feature = "topcoat")]
     let cx = ::topcoat::context::Cx::default();
     let render = || match engine {
         "proa" => Output::Proa(showcase::render_proa(id, fixture.data, request)),
+        "minijinja" => Output::Text(minijinja.as_ref().expect("prepared MiniJinja renderer")()),
         "topcoat" => {
             #[cfg(feature = "topcoat")]
             {
@@ -93,6 +98,10 @@ fn main() {
         "askama" => (
             "Askama",
             "precompiled native Askama template; fresh owned HTML String",
+        ),
+        "minijinja" => (
+            "MiniJinja",
+            "precompiled MiniJinja template and prepared context; fresh owned HTML String",
         ),
         "sailfish" => (
             "Sailfish",
