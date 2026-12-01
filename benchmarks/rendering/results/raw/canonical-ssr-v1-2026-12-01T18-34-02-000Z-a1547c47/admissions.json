@@ -1,0 +1,74 @@
+[
+  {
+    "engine": "exact",
+    "version": "94b8671f70fe2e25b307a40e7fce66dc27c9f802",
+    "sourceSha256": "7354c822593f76f45ef799bb41cbf6f39f07667252d5ee55470ef129e1ae9b2f",
+    "host": {
+      "machineId": "d1f730eaffea9a1f82da06a7360af38e18dab3370970dcb1ebd53cdd2f4c423f",
+      "campaignId": "publication-590f48f0-18e3-43f3-9011-a99baf564998",
+      "campaignProtocol": "per-suite-host-v1",
+      "machineClass": "c4-standard-16-lssd",
+      "sourceRevision": "3c9e5fe804edd2207643f4039a80458a30ad0ec1",
+      "nodeName": "gke-proa-ci-runners-c4-7003fc0e-j2v5",
+      "platform": "linux",
+      "release": "6.12.105+",
+      "arch": "x64",
+      "cpuModel": "Intel(R) Xeon(R) 6985P-C CPU @ 2.30GHz",
+      "logicalCpuCount": 16,
+      "totalMemoryBytes": 63200763904,
+      "node": "v26.3.0",
+      "javascriptRuntime": "Bun 1.4.2",
+      "serverCpuAffinity": "0"
+    },
+    "cells": [
+      {
+        "workload": "cards",
+        "status": "unsupported",
+        "literalClass": "hero-section",
+        "diagnostic": "type-class-name"
+      },
+      {
+        "workload": "products",
+        "status": "unsupported",
+        "literalClass": "mx-auto w-full max-w-6xl px-4 py-10",
+        "diagnostic": "type-class-name"
+      },
+      {
+        "workload": "table",
+        "status": "unsupported",
+        "literalClass": "px-6 py-4 border-b",
+        "diagnostic": "type-class-name"
+      },
+      {
+        "workload": "airbnb-home",
+        "status": "unsupported",
+        "literalClass": "air-parity-header",
+        "diagnostic": "type-class-name"
+      },
+      {
+        "workload": "nike-catalog",
+        "status": "unsupported",
+        "literalClass": "nike-page",
+        "diagnostic": "type-class-name"
+      },
+      {
+        "workload": "github-pr",
+        "status": "unsupported",
+        "literalClass": "pr-shell",
+        "diagnostic": "type-class-name"
+      },
+      {
+        "workload": "sentry-otel",
+        "status": "unsupported",
+        "literalClass": "sentry-app",
+        "diagnostic": "type-class-name"
+      },
+      {
+        "workload": "espn",
+        "status": "unsupported",
+        "literalClass": "espn-header",
+        "diagnostic": "type-class-name"
+      }
+    ]
+  }
+]

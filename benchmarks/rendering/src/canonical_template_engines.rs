@@ -1,15 +1,24 @@
-//! Askama and Sailfish adapters for the canonical three-workload suite.
+//! Askama, MiniJinja, and Sailfish adapters for the canonical three-workload suite.
 //!
 //! The canonical data is constructed once by `representative_suite`. The small
 //! presentation view models below are rebuilt inside each timed render because
 //! formatting, branching, and attribute construction are part of rendering.
 
 use askama::Template;
+use minijinja::{context, value::Serde, Environment, UndefinedBehavior};
 use sailfish::TemplateOnce;
+use serde::Serialize;
 
-use crate::{askama_page, data_table_page::Row, sailfish_page, topcoat_product_grid::Product};
+use crate::{
+    askama_page,
+    data_table_page::Row,
+    representative_suite::{self, Workload},
+    sailfish_page,
+    topcoat_product_grid::Product,
+    CARDS_PER_SECTION, ITEMS_PER_CARD, NUM_SECTIONS,
+};
 
-#[derive(Debug)]
+#[derive(Debug, Serialize)]
 struct TableRowView<'a> {
     id: u32,
     name: &'a str,
@@ -27,7 +36,7 @@ struct TableRowView<'a> {
     tags: &'static [&'static str],
 }
 
-#[derive(Debug)]
+#[derive(Debug, Serialize)]
 struct ProductView<'a> {
     href: String,
     name: &'a str,
@@ -202,4 +211,38 @@ pub fn render_sailfish_products(products: &[Product]) -> String {
     }
     .render_once()
     .expect("canonical Sailfish products should render")
+}
+
+pub fn prepare_minijinja<'env>(
+    environment: &'env mut Environment<'static>,
+    workload: Workload,
+) -> impl Fn() -> String + use<'env> {
+    let source = match workload {
+        Workload::Cards => include_str!("../templates/minijinja_cards.html"),
+        Workload::Table => include_str!("../templates/canonical_table.html"),
+        Workload::Products => include_str!("../templates/minijinja_products.html"),
+    };
+    environment.set_undefined_behavior(UndefinedBehavior::Strict);
+    let template = environment
+        .template_from_named_str("canonical.html", source)
+        .expect("compile canonical MiniJinja template");
+    let cards = context! {
+        num_sections => NUM_SECTIONS,
+        cards_per_section => CARDS_PER_SECTION,
+        items_per_card => ITEMS_PER_CARD,
+    };
+    move || {
+        let context = match workload {
+            Workload::Cards => cards.clone(),
+            Workload::Table => {
+                context! { rows => Serde(table_view(representative_suite::table_rows())) }
+            }
+            Workload::Products => {
+                context! { products => Serde(product_view(representative_suite::products())) }
+            }
+        };
+        template
+            .render(context)
+            .expect("render canonical MiniJinja template")
+    }
 }

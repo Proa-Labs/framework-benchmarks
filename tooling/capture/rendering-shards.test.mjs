@@ -2,35 +2,31 @@ import { test } from "bun:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import workloads from "../../benchmarks/rendering/canonical/workloads.json" with {
-  type: "json",
-};
 import {
   memoryMetric,
   memoryScope,
   summarizeMemory,
 } from "./process-memory.mjs";
 import { readRawJson } from "./raw.mjs";
+import { capturedRenderingContract } from "./rendering-contract.mjs";
 import { mergeRenderingShards } from "./rendering-shards.mjs";
+
+const root = join(import.meta.dir, "../..");
+const base = JSON.parse(
+  readFileSync(join(root, "benchmarks/rendering/results/latest.json"), "utf8"),
+);
+const contract = capturedRenderingContract(root, base);
 
 // Controlled in-memory observations exercise aggregation and rejection. These
 // values are never written into benchmark captures or the site's source data.
 function fixture() {
-  const base = JSON.parse(
-    readFileSync(
-      new URL(
-        "../../benchmarks/rendering/results/latest.json",
-        import.meta.url,
-      ),
-    ),
-  );
   const artifact = base.raw_artifacts.find((a) =>
     /process summaries/i.test(a.label),
   );
   const raw = readRawJson(
     join(import.meta.dir, "../../benchmarks/rendering/results", artifact.path),
   );
-  return workloads.workloads.map((workload, i) => {
+  return contract.workloads.workloads.map((workload, i) => {
     const capture = structuredClone(base);
     capture.capture_id = `test-rendering-shard-${workload.id}`;
     capture.capture_kind = "engineering";
@@ -72,15 +68,21 @@ function fixture() {
 }
 test("rendering shards retain every host and native RSS observation without changing latency", () => {
   const entries = fixture();
-  const { result, runs } = mergeRenderingShards(entries);
+  const { result, runs } = mergeRenderingShards(entries, { contract });
   assert.equal(result.capture_kind, "canonical");
   assert.equal(
     result.host.machineId,
     null,
     "An aggregate must never pretend to be one physical host",
   );
-  assert.equal(Object.keys(result.host.workloadHosts).length, 8);
-  assert.equal(runs.length, 21 * 8 * 5);
+  assert.equal(
+    Object.keys(result.host.workloadHosts).length,
+    contract.workloads.workloads.length,
+  );
+  assert.equal(
+    runs.length,
+    contract.roster.renderers.length * contract.workloads.workloads.length * 5,
+  );
   assert.equal(
     result.measurements.proa.cards.p50_us,
     entries.find((e) => e.capture.workloads[0].id === "cards").capture
@@ -101,7 +103,7 @@ test("rendering shards reject missing competitors, changed policy, incomplete RS
   const mutate = (change, pattern) => {
     const entries = structuredClone(original);
     change(entries);
-    assert.throws(() => mergeRenderingShards(entries), pattern);
+    assert.throws(() => mergeRenderingShards(entries, { contract }), pattern);
   };
   mutate((e) => e.pop(), /Every rendering workload/);
   mutate((e) => (e[1] = e[0]), /Duplicate/);
@@ -146,7 +148,7 @@ test("retained rendering evidence detects changed shard bytes and changed aggreg
   const directory = mkdtempSync(join(tmpdir(), "rendering-shard-proof-"));
   try {
     const entries = fixture();
-    const { result, runs } = mergeRenderingShards(entries);
+    const { result, runs } = mergeRenderingShards(entries, { contract });
     mkdirSync(join(directory, "raw", result.capture_id, "shards"), {
       recursive: true,
     });
@@ -165,11 +167,11 @@ test("retained rendering evidence detects changed shard bytes and changed aggreg
           .digest("hex"),
       });
     }
-    verifyRenderingShardEvidence(result, directory);
+    verifyRenderingShardEvidence(result, directory, contract);
     const changed = structuredClone(result);
     changed.measurements.proa.cards.memory.peak_rss_bytes++;
     assert.throws(
-      () => verifyRenderingShardEvidence(changed, directory),
+      () => verifyRenderingShardEvidence(changed, directory, contract),
       /Aggregate measurements differs/,
     );
     writeFileSync(
@@ -177,7 +179,7 @@ test("retained rendering evidence detects changed shard bytes and changed aggreg
       "changed",
     );
     assert.throws(
-      () => verifyRenderingShardEvidence(result, directory),
+      () => verifyRenderingShardEvidence(result, directory, contract),
       /retained shard changed/,
     );
   } finally {

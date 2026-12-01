@@ -36,7 +36,7 @@ workload.
 
 | Renderer | Canonical entry point |
 | --- | --- |
-| Proa, Askama, Sailfish, Leptos, Dioxus, Topcoat | `benchmarks/rendering/src/bin/representative_suite_bench.rs` |
+| Proa, Askama, MiniJinja, Sailfish, Leptos, Dioxus, Topcoat | `benchmarks/rendering/src/bin/representative_suite_bench.rs` |
 | React | `benchmarks/rendering/external/react/suite_bench.mjs` |
 | Marko | `benchmarks/rendering/external/marko/suite_bench.mjs` |
 | Vue | `benchmarks/rendering/external/vue/suite_bench.mjs` |
@@ -49,7 +49,11 @@ workload.
 | Jinja2 | `benchmarks/rendering/external/jinja/suite_bench.py` |
 | PHP | `benchmarks/rendering/external/php/suite_bench.php` |
 
-The fixed-roster implementation queue is currently empty: all 17 adapters
-implement all three workloads. Generated coverage in the root README remains
-authoritative because a source port is not considered included until its
-capture passes parity and measurement completeness.
+MiniJinja compiles the selected template before timing. The table and product
+grid build and serialize their presentation values during each render, as part
+of rendering. The showcase runner prepares its context ahead of time, matching
+the showcase contract. Each render produces a fresh owned string, with output
+destruction outside the timer.
+
+Generated coverage in the root README reflects the retained capture and its
+parity and measurement checks.

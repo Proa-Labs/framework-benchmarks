@@ -2814,6 +2814,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "minijinja"
+version = "3.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "509eeb2603a84eccabb4d75f6ec8ba23b46bbf441aaeb863d6b83a5887fd51e4"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "mio"
 version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3421,6 +3430,7 @@ dependencies = [
  "hydration_context",
  "leptos",
  "libc",
+ "minijinja",
  "proa_core",
  "proa_framework_axum",
  "proa_macros",

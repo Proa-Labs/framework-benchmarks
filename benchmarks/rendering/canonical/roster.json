@@ -81,6 +81,12 @@
       "adapter": "rust"
     },
     {
+      "id": "minijinja",
+      "label": "MiniJinja",
+      "language": "Rust",
+      "adapter": "rust"
+    },
+    {
       "id": "sailfish",
       "label": "Sailfish",
       "language": "Rust",

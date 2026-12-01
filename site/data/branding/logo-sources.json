@@ -94,6 +94,14 @@
     "fallback": null
   },
   {
+    "id": "minijinja",
+    "source": "https://github.com/mitsuhiko/minijinja/blob/c1e7e23/playground/public/favicon.png",
+    "size": 3476,
+    "viewBox": "0 0 32 32",
+    "status": "saved",
+    "fallback": null
+  },
+  {
     "id": "jinja2",
     "source": "https://cdn.jsdelivr.net/npm/simple-icons@16.36.0/icons/jinja.svg",
     "size": 1470,

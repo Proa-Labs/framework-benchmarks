@@ -49,6 +49,9 @@ sailfish = "0.10"
 # Askama (type-safe compiled Jinja-like templates)
 askama = "0.15"
 
+# MiniJinja (runtime-compiled Jinja templates)
+minijinja = { version = "3.0", features = ["serde"] }
+
 # Topcoat (Tokio team's experimental full-stack SSR framework). Exact-pinned
 # because its public API is intentionally early-stage and changes quickly.
 topcoat = { version = "=0.3.1", default-features = false, features = ["view"], optional = true }

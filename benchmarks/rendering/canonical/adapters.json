@@ -121,6 +121,15 @@
     "command": "{root}/target/release/representative_suite_bench",
     "args": ["--framework", "{id}"]
   },
+  "minijinja": {
+    "id": "minijinja",
+    "label": "MiniJinja",
+    "language": "Rust",
+    "setup": "rust",
+    "cwd": ".",
+    "command": "{root}/target/release/representative_suite_bench",
+    "args": ["--framework", "{id}"]
+  },
   "sailfish": {
     "id": "sailfish",
     "label": "Sailfish",

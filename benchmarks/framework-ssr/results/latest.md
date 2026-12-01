@@ -2,58 +2,58 @@
 
 Production HTTP request, routing, SSR and framework response serialization to complete uncompressed HTML over loopback. Static fixture input is available locally; no database or external I/O. Full-document caching is disabled.
 
-Captured: 2026-11-25T09:05:51.996Z. publication.
+Captured: 2026-12-01T19:38:24.946Z. publication.
 
 | Workload | Framework | Runtime | Capacity (responses/s) | Equal-load P50 (ms) | Equal-load P99 (ms) |
 | --- | --- | --- | ---: | ---: | ---: |
-| Component page | Proa 367cc10ae520 | Rust / Tokio | 80053.3 | 0.397 | 0.890 |
-| Component page | Exact 94b8671f70fe | Bun 1.4.2 | 65.7 | 10.952 | 19.761 |
-| Component page | Next.js 16.4.6 | Bun 1.4.2 | 396.8 | 4.230 | 11.212 |
-| Component page | Astro 7.4.8 | Bun 1.4.2 | 7169.5 | 0.922 | 1.716 |
-| Component page | SvelteKit 3.1.0 | Bun 1.4.2 | 5867.2 | 0.841 | 1.415 |
-| Component page | Leptos 0.7.8 | Rust / Tokio | 28837.5 | 0.395 | 0.729 |
-| Product grid | Proa 367cc10ae520 | Rust / Tokio | 16065.6 | 0.625 | 1.208 |
-| Product grid | Exact 94b8671f70fe | Bun 1.4.2 | 25.6 | 29.873 | 46.890 |
-| Product grid | Next.js 16.4.6 | Bun 1.4.2 | 115.0 | 9.249 | 27.289 |
-| Product grid | Astro 7.4.8 | Bun 1.4.2 | 1983.8 | 1.375 | 3.248 |
-| Product grid | SvelteKit 3.1.0 | Bun 1.4.2 | 1218.3 | 1.648 | 4.322 |
-| Product grid | Leptos 0.7.8 | Rust / Tokio | 3383.8 | 0.881 | 1.172 |
-| 1,000-row table | Proa 367cc10ae520 | Rust / Tokio | 5076.9 | 1.316 | 1.846 |
-| 1,000-row table | Exact 94b8671f70fe | Bun 1.4.2 | 3.2 | 249.252 | 297.474 |
-| 1,000-row table | Next.js 16.4.6 | Bun 1.4.2 | 20.1 | 53.387 | 78.882 |
-| 1,000-row table | Astro 7.4.8 | Bun 1.4.2 | 282.8 | 6.065 | 9.218 |
-| 1,000-row table | SvelteKit 3.1.0 | Bun 1.4.2 | 267.1 | 6.254 | 7.122 |
-| 1,000-row table | Leptos 0.7.8 | Rust / Tokio | 710.4 | 2.482 | 2.572 |
-| Airbnb landing page | Proa 367cc10ae520 | Rust / Tokio | 30244.2 | 1.062 | 1.486 |
-| Airbnb landing page | Exact 94b8671f70fe | Bun 1.4.2 | 9.6 | 101.768 | 110.117 |
-| Airbnb landing page | Next.js 16.4.6 | Bun 1.4.2 | 120.0 | 18.562 | 25.506 |
-| Airbnb landing page | Astro 7.4.8 | Bun 1.4.2 | 1396.0 | 3.250 | 3.853 |
-| Airbnb landing page | SvelteKit 3.1.0 | Bun 1.4.2 | 303.5 | 6.095 | 9.295 |
-| Airbnb landing page | Leptos 0.7.8 | Rust / Tokio | 4721.6 | 1.376 | 1.763 |
-| Nike catalog | Proa 367cc10ae520 | Rust / Tokio | 26408.3 | 1.097 | 1.375 |
-| Nike catalog | Exact 94b8671f70fe | Bun 1.4.2 | 4.7 | 181.488 | 219.508 |
-| Nike catalog | Next.js 16.4.6 | Bun 1.4.2 | 115.4 | 19.563 | 32.155 |
-| Nike catalog | Astro 7.4.8 | Bun 1.4.2 | 971.9 | 3.535 | 4.435 |
-| Nike catalog | SvelteKit 3.1.0 | Bun 1.4.2 | 157.1 | 10.022 | 13.469 |
-| Nike catalog | Leptos 0.7.8 | Rust / Tokio | 2688.1 | 1.470 | 1.876 |
-| GitHub PR review | Proa 367cc10ae520 | Rust / Tokio | 4265.2 | 2.252 | 2.409 |
-| GitHub PR review | Exact 94b8671f70fe | Bun 1.4.2 | 1.1 | 791.494 | 871.841 |
-| GitHub PR review | Next.js 16.4.6 | Bun 1.4.2 | 28.3 | 55.203 | 93.061 |
-| GitHub PR review | Astro 7.4.8 | Bun 1.4.2 | 203.9 | 12.228 | 19.678 |
-| GitHub PR review | SvelteKit 3.1.0 | Bun 1.4.2 | 44.3 | 35.630 | 39.688 |
-| GitHub PR review | Leptos 0.7.8 | Rust / Tokio | 597.9 | 3.945 | 4.240 |
-| Sentry logs | Proa 367cc10ae520 | Rust / Tokio | 2506.9 | 2.841 | 3.696 |
-| Sentry logs | Exact 94b8671f70fe | Bun 1.4.2 | 0.3 | 2327.250 | 2423.927 |
-| Sentry logs | Next.js 16.4.6 | Bun 1.4.2 | 9.1 | 143.887 | 205.296 |
-| Sentry logs | Astro 7.4.8 | Bun 1.4.2 | 83.2 | 33.846 | 52.497 |
-| Sentry logs | SvelteKit 3.1.0 | Bun 1.4.2 | 20.2 | 66.445 | 69.597 |
-| Sentry logs | Leptos 0.7.8 | Rust / Tokio | 331.4 | 5.758 | 5.896 |
-| ESPN game page | Proa 367cc10ae520 | Rust / Tokio | 54575.4 | 0.976 | 1.263 |
-| ESPN game page | Exact 94b8671f70fe | Bun 1.4.2 | 14.0 | 71.964 | 84.316 |
-| ESPN game page | Next.js 16.4.6 | Bun 1.4.2 | 225.6 | 14.127 | 20.670 |
-| ESPN game page | Astro 7.4.8 | Bun 1.4.2 | 2523.1 | 2.559 | 3.108 |
-| ESPN game page | SvelteKit 3.1.0 | Bun 1.4.2 | 478.9 | 4.444 | 5.990 |
-| ESPN game page | Leptos 0.7.8 | Rust / Tokio | 11136.1 | 1.276 | 1.480 |
+| Component page | Proa 367cc10ae520 | Rust / Tokio | 75883.0 | 0.450 | 0.814 |
+| Component page | Exact 94b8671f70fe | Bun 1.4.2 | 62.5 | 11.498 | 19.871 |
+| Component page | Next.js 16.4.6 | Bun 1.4.2 | 371.2 | 5.654 | 12.847 |
+| Component page | Astro 7.4.8 | Bun 1.4.2 | 6359.0 | 1.310 | 2.448 |
+| Component page | SvelteKit 3.1.0 | Bun 1.4.2 | 5510.5 | 1.301 | 2.017 |
+| Component page | Leptos 0.7.8 | Rust / Tokio | 26417.8 | 0.521 | 0.833 |
+| Product grid | Proa 367cc10ae520 | Rust / Tokio | 15414.4 | 0.812 | 1.341 |
+| Product grid | Exact 94b8671f70fe | Bun 1.4.2 | 25.5 | 35.361 | 56.824 |
+| Product grid | Next.js 16.4.6 | Bun 1.4.2 | 108.7 | 14.326 | 33.111 |
+| Product grid | Astro 7.4.8 | Bun 1.4.2 | 1822.6 | 1.978 | 4.459 |
+| Product grid | SvelteKit 3.1.0 | Bun 1.4.2 | 1120.3 | 2.647 | 5.545 |
+| Product grid | Leptos 0.7.8 | Rust / Tokio | 2757.0 | 1.182 | 1.605 |
+| 1,000-row table | Proa 367cc10ae520 | Rust / Tokio | 4953.0 | 1.474 | 2.743 |
+| 1,000-row table | Exact 94b8671f70fe | Bun 1.4.2 | 3.2 | 261.762 | 314.504 |
+| 1,000-row table | Next.js 16.4.6 | Bun 1.4.2 | 19.2 | 46.685 | 75.320 |
+| 1,000-row table | Astro 7.4.8 | Bun 1.4.2 | 268.2 | 7.061 | 10.965 |
+| 1,000-row table | SvelteKit 3.1.0 | Bun 1.4.2 | 238.5 | 7.366 | 10.486 |
+| 1,000-row table | Leptos 0.7.8 | Rust / Tokio | 679.1 | 2.666 | 3.059 |
+| Airbnb landing page | Proa 367cc10ae520 | Rust / Tokio | 29138.9 | 1.038 | 1.148 |
+| Airbnb landing page | Exact 94b8671f70fe | Bun 1.4.2 | 9.6 | 100.801 | 122.085 |
+| Airbnb landing page | Next.js 16.4.6 | Bun 1.4.2 | 118.3 | 19.949 | 34.016 |
+| Airbnb landing page | Astro 7.4.8 | Bun 1.4.2 | 1313.8 | 3.187 | 3.823 |
+| Airbnb landing page | SvelteKit 3.1.0 | Bun 1.4.2 | 279.6 | 5.866 | 11.883 |
+| Airbnb landing page | Leptos 0.7.8 | Rust / Tokio | 4241.4 | 1.363 | 1.751 |
+| Nike catalog | Proa 367cc10ae520 | Rust / Tokio | 26785.3 | 1.078 | 1.269 |
+| Nike catalog | Exact 94b8671f70fe | Bun 1.4.2 | 5.0 | 178.439 | 227.236 |
+| Nike catalog | Next.js 16.4.6 | Bun 1.4.2 | 117.1 | 19.899 | 40.070 |
+| Nike catalog | Astro 7.4.8 | Bun 1.4.2 | 955.1 | 3.611 | 5.119 |
+| Nike catalog | SvelteKit 3.1.0 | Bun 1.4.2 | 157.6 | 9.615 | 11.438 |
+| Nike catalog | Leptos 0.7.8 | Rust / Tokio | 2700.7 | 1.495 | 1.877 |
+| GitHub PR review | Proa 367cc10ae520 | Rust / Tokio | 4217.5 | 2.076 | 2.378 |
+| GitHub PR review | Exact 94b8671f70fe | Bun 1.4.2 | 1.1 | 745.663 | 936.954 |
+| GitHub PR review | Next.js 16.4.6 | Bun 1.4.2 | 27.8 | 53.794 | 82.603 |
+| GitHub PR review | Astro 7.4.8 | Bun 1.4.2 | 204.8 | 12.582 | 19.915 |
+| GitHub PR review | SvelteKit 3.1.0 | Bun 1.4.2 | 43.8 | 33.683 | 36.403 |
+| GitHub PR review | Leptos 0.7.8 | Rust / Tokio | 558.4 | 3.843 | 4.089 |
+| Sentry logs | Proa 367cc10ae520 | Rust / Tokio | 2514.4 | 2.920 | 3.370 |
+| Sentry logs | Exact 94b8671f70fe | Bun 1.4.2 | 0.3 | 2431.734 | 2549.855 |
+| Sentry logs | Next.js 16.4.6 | Bun 1.4.2 | 8.5 | 168.476 | 224.988 |
+| Sentry logs | Astro 7.4.8 | Bun 1.4.2 | 78.8 | 32.010 | 63.786 |
+| Sentry logs | SvelteKit 3.1.0 | Bun 1.4.2 | 19.1 | 68.598 | 73.510 |
+| Sentry logs | Leptos 0.7.8 | Rust / Tokio | 320.5 | 5.861 | 6.508 |
+| ESPN game page | Proa 367cc10ae520 | Rust / Tokio | 55017.5 | 0.741 | 1.198 |
+| ESPN game page | Exact 94b8671f70fe | Bun 1.4.2 | 14.0 | 67.283 | 78.738 |
+| ESPN game page | Next.js 16.4.6 | Bun 1.4.2 | 246.4 | 9.944 | 16.957 |
+| ESPN game page | Astro 7.4.8 | Bun 1.4.2 | 2499.2 | 1.854 | 2.615 |
+| ESPN game page | SvelteKit 3.1.0 | Bun 1.4.2 | 493.2 | 3.520 | 3.962 |
+| ESPN game page | Leptos 0.7.8 | Rust / Tokio | 10879.5 | 0.971 | 1.209 |
 
 Equal load by workload: Component page: 10 requests/s; Product grid: 5 requests/s; 1,000-row table: 1 requests/s; Airbnb landing page: 1 requests/s; Nike catalog: 1 requests/s; GitHub PR review: 1 requests/s; Sentry logs: 0.25 requests/s; ESPN game page: 1 requests/s. 3 independent server starts per phase kind. No errors or generator-limited phases.
 

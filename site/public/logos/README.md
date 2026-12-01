@@ -15,6 +15,8 @@ white only when necessary to maintain 4.5:1 text contrast on the hover surface.
 The logo, name and total share that shade. Support-bar colors continue to mean
 built-in, official package and third-party package; they do not change by tool.
 
+MiniJinja's upstream PNG favicon is embedded unchanged in an SVG wrapper.
+
 Collection license notices are retained in `/licenses/devicon.txt` (MIT) and
 `/licenses/simple-icons.txt` (CC0). Individual project names and marks remain
 subject to their owners’ trademark and brand policies.

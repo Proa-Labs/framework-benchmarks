@@ -6,9 +6,9 @@ Seventeen renderers turn the same prepared data into the same three pages, and t
 
 <!-- canonical-scoreboard:start -->
 
-**November 25, 2026 · Intel(R) Xeon(R) 6985P-C CPU @ 2.30GHz · linux**
+**December 1, 2026 · Intel(R) Xeon(R) 6985P-C CPU @ 2.30GHz · linux**
 
-On these workloads, the November 25, 2026 capture on Intel(R) Xeon(R) 6985P-C CPU @ 2.30GHz measured Proa rendering the component page 89.6× faster than React, the 1,000-row table 53.4× faster than React, and the product grid 44.0× faster than React. These ratios describe this capture, not every application.
+On these workloads, the December 1, 2026 capture on Intel(R) Xeon(R) 6985P-C CPU @ 2.30GHz measured Proa rendering the component page 91.2× faster than React, the 1,000-row table 60.1× faster than React, and the product grid 47.5× faster than React. These ratios describe this capture, not every application.
 
 > Lower is better. Strict rows pass unchanged DOM/class parity. Exact† uses an explicitly adapted fixture with equivalent content and native styles; its HTML differs. See [adaptation details](../../benchmarks/rendering/external/exact/README.md).
 
@@ -16,27 +16,28 @@ Each cell is `P50 render time · relative to Proa`.
 
 | Renderer | Component page | 1,000-row table | Product grid | Airbnb landing page | Nike catalog | GitHub PR review | Sentry logs | ESPN game page |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Proa | 0.001 ms · 1.00× | 0.19 ms · 1.00× | 0.010 ms · 1.00× | 0.009 ms · 1.00× | 0.011 ms · 1.00× | 0.097 ms · 1.00× | 0.22 ms · 1.00× | 0.005 ms · 1.00× |
-| Marko | 0.010 ms · 10.5× | 1.50 ms · 7.89× | 0.12 ms · 11.5× | 0.18 ms · 20.2× | 0.23 ms · 19.9× | 5.23 ms · 53.7× | 11.5 ms · 52.0× | 0.098 ms · 21.3× |
-| React | 0.088 ms · 89.6× | 10.1 ms · 53.4× | 0.45 ms · 44.0× | 0.61 ms · 67.8× | 0.67 ms · 58.1× | 3.60 ms · 36.9× | 10.8 ms · 48.9× | 0.27 ms · 58.6× |
-| Vue | 0.010 ms · 9.86× | 1.64 ms · 8.63× | 0.094 ms · 9.29× | 0.10 ms · 11.2× | 0.13 ms · 11.3× | 1.14 ms · 11.7× | 3.74 ms · 16.9× | 0.066 ms · 14.4× |
-| Svelte | 0.009 ms · 9.28× | 1.52 ms · 8.01× | 0.099 ms · 9.78× | 0.12 ms · 13.0× | 0.14 ms · 12.2× | 0.82 ms · 8.45× | 3.09 ms · 14.0× | 0.085 ms · 18.4× |
-| Rails | 0.081 ms · 82.5× | 9.23 ms · 48.6× | 0.49 ms · 48.6× | 0.64 ms · 70.6× | 0.90 ms · 78.9× | 5.44 ms · 55.8× | 12.4 ms · 55.9× | 0.33 ms · 71.0× |
-| jte | 0.016 ms · 16.4× | 6.81 ms · 35.9× | 0.64 ms · 62.8× | 0.15 ms · 16.2× | 0.28 ms · 24.1× | 2.17 ms · 22.3× | 5.41 ms · 24.5× | 0.082 ms · 17.9× |
-| Rocker | 0.037 ms · 37.6× | 10.8 ms · 56.9× | 0.78 ms · 76.7× | 0.51 ms · 56.7× | 0.72 ms · 63.2× | 5.35 ms · 54.9× | 5.74 ms · 26.0× | 0.26 ms · 56.7× |
-| Handlebars | 0.032 ms · 32.4× | 4.24 ms · 22.3× | 0.22 ms · 21.7× | 0.51 ms · 56.7× | 1.04 ms · 90.7× | 18.1 ms · 186× | 14.6 ms · 65.8× | 0.37 ms · 80.6× |
-| Go html/template | 0.14 ms · 144× | 14.3 ms · 75.4× | 1.17 ms · 116× | 2.66 ms · 295× | 5.28 ms · 461× | 32.9 ms · 338× | 71.4 ms · 323× | 1.35 ms · 294× |
-| Jinja2 | 0.11 ms · 111× | 19.6 ms · 103× | 1.44 ms · 142× | 1.01 ms · 112× | 1.84 ms · 161× | 11.4 ms · 117× | 25.2 ms · 114× | 0.58 ms · 125× |
-| PHP | 0.034 ms · 34.3× | 1.82 ms · 9.57× | 0.099 ms · 9.74× | 0.46 ms · 51.2× | 0.41 ms · 36.1× | 2.92 ms · 30.0× | 6.12 ms · 27.7× | 0.29 ms · 62.1× |
-| Askama | 0.001 ms · 1.29× | 0.74 ms · 3.90× | 0.025 ms · 2.42× | 0.024 ms · 2.64× | 0.039 ms · 3.42× | 0.24 ms · 2.43× | 0.44 ms · 2.01× | 0.008 ms · 1.75× |
-| Sailfish | 0.002 ms · 1.89× | 0.65 ms · 3.40× | 0.024 ms · 2.38× | 0.011 ms · 1.20× | 0.016 ms · 1.37× | 0.11 ms · 1.17× | 0.27 ms · 1.22× | 0.005 ms · 0.99× |
-| Leptos | 0.019 ms · 19.4× | 1.69 ms · 8.93× | 0.22 ms · 21.9× | 0.11 ms · 11.8× | 0.20 ms · 17.0× | 0.92 ms · 9.44× | 1.48 ms · 6.68× | 0.037 ms · 8.00× |
-| Dioxus | 0.17 ms · 168× | 3.56 ms · 18.8× | 0.44 ms · 43.0× | 0.93 ms · 103× | 2.35 ms · 205× | 17.3 ms · 178× | 23.8 ms · 108× | 0.61 ms · 132× |
-| Topcoat | 0.016 ms · 16.3× | 1.48 ms · 7.78× | 0.20 ms · 19.3× | 0.35 ms · 38.6× | 0.51 ms · 44.8× | 2.74 ms · 28.1× | 4.64 ms · 21.0× | 0.13 ms · 29.3× |
-| Astro | 0.051 ms · 51.7× | 3.03 ms · 16.0× | 0.30 ms · 29.7× | 0.63 ms · 70.0× | 0.80 ms · 70.1× | 5.70 ms · 58.5× | 18.9 ms · 85.5× | 0.34 ms · 73.3× |
-| SvelteKit | 0.012 ms · 11.8× | 1.61 ms · 8.49× | 0.094 ms · 9.30× | 0.089 ms · 9.84× | 0.16 ms · 13.7× | 0.82 ms · 8.39× | 3.35 ms · 15.1× | 0.057 ms · 12.3× |
-| Next.js | 0.077 ms · 78.0× | 5.41 ms · 28.5× | 0.45 ms · 44.7× | 0.60 ms · 67.0× | 0.69 ms · 60.3× | 3.77 ms · 38.6× | 10.9 ms · 49.3× | 0.30 ms · 66.1× |
-| Exact† | 5.63 ms · 5726× | 153 ms · 808× | 17.6 ms · 1736× | 61.4 ms · 6806× | 101 ms · 8845× | 462 ms · 4743× | 1470 ms · 6647× | 44.9 ms · 9764× |
+| Proa | 0.001 ms · 1.00× | 0.19 ms · 1.00× | 0.010 ms · 1.00× | 0.009 ms · 1.00× | 0.011 ms · 1.00× | 0.096 ms · 1.00× | 0.22 ms · 1.00× | 0.004 ms · 1.00× |
+| Marko | 0.011 ms · 11.4× | 1.60 ms · 8.49× | 0.12 ms · 11.5× | 0.18 ms · 19.6× | 0.24 ms · 21.0× | 5.31 ms · 55.0× | 11.0 ms · 50.1× | 0.10 ms · 22.8× |
+| React | 0.089 ms · 91.2× | 11.3 ms · 60.1× | 0.48 ms · 47.5× | 0.66 ms · 72.4× | 0.72 ms · 62.4× | 3.97 ms · 41.1× | 11.9 ms · 54.0× | 0.30 ms · 68.0× |
+| Vue | 0.011 ms · 10.9× | 1.76 ms · 9.32× | 0.099 ms · 9.69× | 0.10 ms · 11.0× | 0.13 ms · 11.7× | 1.25 ms · 13.0× | 3.70 ms · 16.8× | 0.064 ms · 14.5× |
+| Svelte | 0.010 ms · 10.3× | 1.70 ms · 9.02× | 0.11 ms · 10.3× | 0.11 ms · 12.6× | 0.14 ms · 12.5× | 0.86 ms · 8.92× | 2.91 ms · 13.2× | 0.081 ms · 18.3× |
+| Rails | 0.080 ms · 82.3× | 9.54 ms · 50.6× | 0.56 ms · 54.3× | 0.65 ms · 70.8× | 0.92 ms · 79.8× | 5.45 ms · 56.5× | 12.7 ms · 57.6× | 0.34 ms · 75.8× |
+| jte | 0.023 ms · 24.0× | 7.23 ms · 38.4× | 0.64 ms · 63.0× | 0.15 ms · 16.4× | 0.30 ms · 26.0× | 2.57 ms · 26.6× | 5.21 ms · 23.7× | 0.080 ms · 17.9× |
+| Rocker | 0.037 ms · 38.2× | 10.9 ms · 58.1× | 0.77 ms · 75.6× | 0.52 ms · 57.2× | 0.68 ms · 59.2× | 5.53 ms · 57.3× | 5.95 ms · 27.0× | 0.29 ms · 66.3× |
+| Handlebars | 0.027 ms · 27.7× | 4.47 ms · 23.7× | 0.22 ms · 21.1× | 0.54 ms · 58.5× | 1.13 ms · 98.3× | 18.6 ms · 193× | 16.6 ms · 75.4× | 0.42 ms · 93.5× |
+| Go html/template | 0.14 ms · 148× | 14.7 ms · 78.1× | 1.18 ms · 116× | 2.72 ms · 297× | 5.31 ms · 463× | 33.4 ms · 347× | 73.7 ms · 335× | 1.34 ms · 302× |
+| Jinja2 | 0.11 ms · 112× | 19.9 ms · 106× | 1.47 ms · 144× | 1.02 ms · 112× | 1.86 ms · 162× | 11.7 ms · 121× | 25.3 ms · 115× | 0.57 ms · 129× |
+| PHP | 0.034 ms · 34.7× | 1.86 ms · 9.86× | 0.096 ms · 9.43× | 0.47 ms · 50.9× | 0.42 ms · 36.2× | 2.92 ms · 30.3× | 6.13 ms · 27.8× | 0.28 ms · 64.0× |
+| Askama | 0.001 ms · 1.31× | 0.76 ms · 4.04× | 0.025 ms · 2.41× | 0.019 ms · 2.05× | 0.034 ms · 2.98× | 0.22 ms · 2.28× | 0.42 ms · 1.93× | 0.008 ms · 1.70× |
+| MiniJinja | 0.056 ms · 57.6× | 2.38 ms · 12.7× | 0.18 ms · 17.6× | 0.23 ms · 24.8× | 0.56 ms · 48.4× | 3.08 ms · 32.0× | 6.74 ms · 30.6× | 0.16 ms · 36.0× |
+| Sailfish | 0.002 ms · 1.96× | 0.65 ms · 3.43× | 0.024 ms · 2.34× | 0.011 ms · 1.23× | 0.016 ms · 1.43× | 0.12 ms · 1.22× | 0.27 ms · 1.22× | 0.005 ms · 1.08× |
+| Leptos | 0.018 ms · 18.8× | 1.85 ms · 9.82× | 0.27 ms · 26.5× | 0.097 ms · 10.6× | 0.18 ms · 15.9× | 0.85 ms · 8.85× | 1.46 ms · 6.63× | 0.036 ms · 8.11× |
+| Dioxus | 0.17 ms · 171× | 3.61 ms · 19.2× | 0.45 ms · 44.3× | 0.94 ms · 102× | 2.35 ms · 205× | 17.5 ms · 181× | 24.2 ms · 110× | 0.61 ms · 138× |
+| Topcoat | 0.016 ms · 16.9× | 1.51 ms · 8.01× | 0.20 ms · 19.5× | 0.35 ms · 38.5× | 0.52 ms · 45.0× | 2.73 ms · 28.3× | 4.66 ms · 21.2× | 0.14 ms · 30.6× |
+| Astro | 0.052 ms · 53.7× | 3.14 ms · 16.7× | 0.32 ms · 31.2× | 0.70 ms · 77.0× | 0.83 ms · 72.2× | 5.85 ms · 60.7× | 19.9 ms · 90.6× | 0.36 ms · 81.4× |
+| SvelteKit | 0.012 ms · 12.6× | 1.88 ms · 9.97× | 0.098 ms · 9.59× | 0.10 ms · 11.3× | 0.16 ms · 14.2× | 0.84 ms · 8.69× | 3.33 ms · 15.2× | 0.060 ms · 13.6× |
+| Next.js | 0.079 ms · 80.8× | 6.03 ms · 32.0× | 0.48 ms · 47.0× | 0.72 ms · 78.1× | 0.78 ms · 67.9× | 3.95 ms · 41.0× | 11.8 ms · 53.7× | 0.34 ms · 77.5× |
+| Exact† | 5.74 ms · 5881× | 158 ms · 838× | 18.1 ms · 1768× | 64.6 ms · 7056× | 106 ms · 9217× | 483 ms · 5010× | 1511 ms · 6864× | 46.3 ms · 10408× |
 
 Rows use the fixed order in [the canonical roster](../../benchmarks/rendering/canonical/roster.json); columns are never ranked independently.
 <!-- canonical-scoreboard:end -->
@@ -121,6 +122,7 @@ impl<B: WriteBuf, L: DataLoader> WebRenderSync<L, B> for ProaProductCard<'_> {
 | Jinja2 | Included | All 8 workloads passed parity in this capture. |
 | PHP | Included | All 8 workloads passed parity in this capture. |
 | Askama | Included | All 8 workloads passed parity in this capture. |
+| MiniJinja | Included | All 8 workloads passed parity in this capture. |
 | Sailfish | Included | All 8 workloads passed parity in this capture. |
 | Leptos | Included | All 8 workloads passed parity in this capture. |
 | Dioxus | Included | All 8 workloads passed parity in this capture. |
@@ -144,242 +146,245 @@ The scoreboard's own result JSON generates this section.
 <!-- canonical-details:start -->
 ### Capture metadata
 
-- Capture: `canonical-ssr-v1-2026-11-25T08-06-25-695Z-cd348917`
-- Captured: 2026-11-25T08:06:25.695Z
-- Completed: 2026-11-25T08:46:08.675Z
-- Host: Intel(R) Xeon(R) 6985P-C CPU @ 2.30GHz, 16 logical CPUs, 63200768000 bytes RAM
+- Capture: `canonical-ssr-v1-2026-12-01T18-34-02-000Z-a1547c47`
+- Captured: 2026-12-01T18:34:02.000Z
+- Completed: 2026-12-01T19:15:13.968Z
+- Host: Intel(R) Xeon(R) 6985P-C CPU @ 2.30GHz, 16 logical CPUs, 63200763904 bytes RAM
 - OS: linux (6.12.105+), x64
 - Proa output: Fresh owned RenderBuffer per iteration. Allocation and rendering are timed; flattening/copying, encoding, parity, hashing and output destruction are outside the render timer.
-- Harness commit: `7cc21f85d34bd52785a6607d576fe196023ba159`
-- Canonical source SHA-256: `7530016dc02e56572bcb69aedc76badd35a5050b076c8a3d4179859e3e1229dc`
+- Harness commit: `3c9e5fe804edd2207643f4039a80458a30ad0ec1`
+- Canonical source SHA-256: `7354c822593f76f45ef799bb41cbf6f39f07667252d5ee55470ef129e1ae9b2f`
 
 ### Detailed measurements
 
 | Renderer | Workload | P50 | P95 | P99 | Mean | Process P50 range | Processes | Samples/process | Warmups/process | Payload bytes | Payload Δ vs Proa | Parity |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Proa | Component page | 0.984 µs | 1.016 µs | 1.142 µs | 1.019 µs | 0.960 µs–1.143 µs | 5 | 2000 | 200 | 25,108 | +0 | semantic DOM pass |
-| Proa | 1,000-row table | 189.765 µs | 205.478 µs | 212.616 µs | 192.422 µs | 187.987 µs–189.895 µs | 5 | 200 | 20 | 988,509 | +0 | semantic DOM pass |
-| Proa | Product grid | 10.134 µs | 10.418 µs | 14.335 µs | 10.316 µs | 9.991 µs–10.277 µs | 5 | 500 | 50 | 284,908 | +0 | semantic DOM pass |
-| Proa | Airbnb landing page | 9.023 µs | 9.528 µs | 10.889 µs | 9.150 µs | 8.777 µs–9.067 µs | 5 | 200 | 20 | 117,176 | +0 | shared showcase DOM/CSS pass |
-| Proa | Nike catalog | 11.468 µs | 11.989 µs | 13.142 µs | 11.565 µs | 11.439 µs–11.880 µs | 5 | 200 | 20 | 127,711 | +0 | shared showcase DOM/CSS pass |
-| Proa | GitHub PR review | 97.441 µs | 115.851 µs | 124.861 µs | 99.644 µs | 96.638 µs–104.072 µs | 5 | 100 | 10 | 597,831 | +0 | shared showcase DOM/CSS pass |
-| Proa | Sentry logs | 221.172 µs | 245.244 µs | 255.287 µs | 225.547 µs | 219.498 µs–235.004 µs | 5 | 50 | 5 | 875,860 | +0 | shared showcase DOM/CSS pass |
-| Proa | ESPN game page | 4.596 µs | 4.930 µs | 5.227 µs | 4.679 µs | 4.185 µs–4.617 µs | 5 | 200 | 20 | 32,846 | +0 | shared showcase DOM/CSS pass |
-| Marko | Component page | 10.354 µs | 24.252 µs | 36.872 µs | 26.573 µs | 10.213 µs–11.100 µs | 5 | 2000 | 200 | 24,038 | -1,070 | semantic DOM pass |
-| Marko | 1,000-row table | 1.497 ms | 4.539 ms | 8.869 ms | 2.117 ms | 1.377 ms–1.669 ms | 5 | 200 | 20 | 983,187 | -5,322 | semantic DOM pass |
-| Marko | Product grid | 116.679 µs | 198.310 µs | 3.185 ms | 210.713 µs | 113.969 µs–119.579 µs | 5 | 500 | 50 | 282,604 | -2,304 | semantic DOM pass |
-| Marko | Airbnb landing page | 182.414 µs | 3.415 ms | 6.369 ms | 515.063 µs | 158.407 µs–182.921 µs | 5 | 200 | 20 | 114,155 | -3,021 | shared showcase DOM/CSS pass |
-| Marko | Nike catalog | 228.677 µs | 3.519 ms | 6.367 ms | 691.146 µs | 218.649 µs–243.690 µs | 5 | 200 | 20 | 121,831 | -5,880 | shared showcase DOM/CSS pass |
-| Marko | GitHub PR review | 5.230 ms | 12.029 ms | 42.674 ms | 6.839 ms | 5.173 ms–5.373 ms | 5 | 100 | 10 | 577,769 | -20,062 | shared showcase DOM/CSS pass |
-| Marko | Sentry logs | 11.496 ms | 19.280 ms | 89.339 ms | 14.413 ms | 11.097 ms–11.764 ms | 5 | 50 | 5 | 866,496 | -9,364 | shared showcase DOM/CSS pass |
-| Marko | ESPN game page | 98.025 µs | 219.017 µs | 6.250 ms | 318.984 µs | 96.179 µs–107.956 µs | 5 | 200 | 20 | 32,321 | -525 | shared showcase DOM/CSS pass |
-| React | Component page | 88.166 µs | 589.357 µs | 3.295 ms | 217.644 µs | 84.291 µs–90.786 µs | 5 | 2000 | 200 | 25,202 | +94 | semantic DOM pass |
-| React | 1,000-row table | 10.141 ms | 20.615 ms | 27.789 ms | 10.644 ms | 9.913 ms–11.539 ms | 5 | 200 | 20 | 990,695 | +2,186 | semantic DOM pass |
-| React | Product grid | 445.986 µs | 3.253 ms | 10.916 ms | 1.191 ms | 428.588 µs–477.067 µs | 5 | 500 | 50 | 285,868 | +960 | semantic DOM pass |
-| React | Airbnb landing page | 611.748 µs | 6.698 ms | 37.117 ms | 2.219 ms | 574.223 µs–646.172 µs | 5 | 200 | 20 | 117,862 | +686 | shared showcase DOM/CSS pass |
-| React | Nike catalog | 665.946 µs | 6.975 ms | 25.094 ms | 2.264 ms | 606.260 µs–717.459 µs | 5 | 200 | 20 | 128,853 | +1,142 | shared showcase DOM/CSS pass |
-| React | GitHub PR review | 3.596 ms | 17.741 ms | 40.673 ms | 6.941 ms | 3.398 ms–3.873 ms | 5 | 100 | 10 | 601,633 | +3,802 | shared showcase DOM/CSS pass |
-| React | Sentry logs | 10.811 ms | 51.929 ms | 98.675 ms | 21.206 ms | 9.749 ms–15.016 ms | 5 | 50 | 5 | 875,888 | +28 | shared showcase DOM/CSS pass |
-| React | ESPN game page | 269.380 µs | 4.661 ms | 7.550 ms | 1.069 ms | 256.440 µs–335.410 µs | 5 | 200 | 20 | 33,334 | +488 | shared showcase DOM/CSS pass |
-| Vue | Component page | 9.707 µs | 22.177 µs | 40.543 µs | 33.160 µs | 9.383 µs–10.268 µs | 5 | 2000 | 200 | 25,700 | +592 | semantic DOM pass |
-| Vue | 1,000-row table | 1.638 ms | 5.114 ms | 9.496 ms | 2.527 ms | 1.583 ms–1.675 ms | 5 | 200 | 20 | 1,006,523 | +18,014 | semantic DOM pass |
-| Vue | Product grid | 94.150 µs | 367.617 µs | 5.177 ms | 297.677 µs | 93.573 µs–109.821 µs | 5 | 500 | 50 | 287,420 | +2,512 | semantic DOM pass |
-| Vue | Airbnb landing page | 101.238 µs | 205.169 µs | 6.296 ms | 320.233 µs | 95.533 µs–102.127 µs | 5 | 200 | 20 | 120,269 | +3,093 | shared showcase DOM/CSS pass |
-| Vue | Nike catalog | 129.591 µs | 2.114 ms | 5.382 ms | 478.581 µs | 120.925 µs–132.432 µs | 5 | 200 | 20 | 154,091 | +26,380 | shared showcase DOM/CSS pass |
-| Vue | GitHub PR review | 1.137 ms | 10.924 ms | 52.850 ms | 6.434 ms | 1.045 ms–1.286 ms | 5 | 100 | 10 | 855,405 | +257,574 | shared showcase DOM/CSS pass |
-| Vue | Sentry logs | 3.739 ms | 9.469 ms | 13.017 ms | 4.437 ms | 2.971 ms–4.690 ms | 5 | 50 | 5 | 1,053,797 | +177,937 | shared showcase DOM/CSS pass |
-| Vue | ESPN game page | 66.236 µs | 158.641 µs | 6.284 ms | 225.562 µs | 61.528 µs–80.031 µs | 5 | 200 | 20 | 36,340 | +3,494 | shared showcase DOM/CSS pass |
-| Svelte | Component page | 9.133 µs | 28.039 µs | 45.588 µs | 24.865 µs | 9.028 µs–9.550 µs | 5 | 2000 | 200 | 25,748 | +640 | semantic DOM pass |
-| Svelte | 1,000-row table | 1.520 ms | 5.095 ms | 9.419 ms | 2.505 ms | 1.487 ms–1.599 ms | 5 | 200 | 20 | 1,003,227 | +14,718 | semantic DOM pass |
-| Svelte | Product grid | 99.126 µs | 223.345 µs | 3.165 ms | 233.447 µs | 92.823 µs–111.344 µs | 5 | 500 | 50 | 286,476 | +1,568 | semantic DOM pass |
-| Svelte | Airbnb landing page | 117.082 µs | 275.970 µs | 5.224 ms | 304.733 µs | 82.439 µs–131.058 µs | 5 | 200 | 20 | 119,765 | +2,589 | shared showcase DOM/CSS pass |
-| Svelte | Nike catalog | 139.864 µs | 1.023 ms | 3.865 ms | 311.609 µs | 128.810 µs–144.445 µs | 5 | 200 | 20 | 147,241 | +19,530 | shared showcase DOM/CSS pass |
-| Svelte | GitHub PR review | 823.061 µs | 3.729 ms | 6.254 ms | 1.347 ms | 780.956 µs–902.412 µs | 5 | 100 | 10 | 675,234 | +77,403 | shared showcase DOM/CSS pass |
-| Svelte | Sentry logs | 3.093 ms | 7.893 ms | 9.898 ms | 3.738 ms | 2.705 ms–3.454 ms | 5 | 50 | 5 | 1,118,535 | +242,675 | shared showcase DOM/CSS pass |
-| Svelte | ESPN game page | 84.613 µs | 146.526 µs | 5.453 ms | 216.225 µs | 80.739 µs–86.114 µs | 5 | 200 | 20 | 36,180 | +3,334 | shared showcase DOM/CSS pass |
-| Rails | Component page | 81.153 µs | 111.034 µs | 531.935 µs | 96.786 µs | 79.037 µs–83.183 µs | 5 | 2000 | 200 | 35,839 | +10,731 | semantic DOM pass |
-| Rails | 1,000-row table | 9.229 ms | 9.808 ms | 10.105 ms | 9.053 ms | 9.134 ms–9.359 ms | 5 | 200 | 20 | 1,228,793 | +240,284 | semantic DOM pass |
-| Rails | Product grid | 492.661 µs | 816.981 µs | 2.201 ms | 574.142 µs | 472.193 µs–532.247 µs | 5 | 500 | 50 | 296,823 | +11,915 | semantic DOM pass |
-| Rails | Airbnb landing page | 636.734 µs | 936.301 µs | 1.593 ms | 693.311 µs | 634.083 µs–647.131 µs | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
-| Rails | Nike catalog | 904.428 µs | 1.130 ms | 1.620 ms | 960.678 µs | 888.285 µs–915.521 µs | 5 | 200 | 20 | 128,143 | +432 | shared showcase DOM/CSS pass |
-| Rails | GitHub PR review | 5.436 ms | 6.384 ms | 6.912 ms | 5.593 ms | 5.408 ms–5.576 ms | 5 | 100 | 10 | 601,500 | +3,669 | shared showcase DOM/CSS pass |
-| Rails | Sentry logs | 12.362 ms | 13.027 ms | 14.815 ms | 12.537 ms | 12.205 ms–12.722 ms | 5 | 50 | 5 | 875,884 | +24 | shared showcase DOM/CSS pass |
-| Rails | ESPN game page | 326.212 µs | 394.705 µs | 1.268 ms | 375.874 µs | 321.639 µs–335.441 µs | 5 | 200 | 20 | 32,857 | +11 | shared showcase DOM/CSS pass |
-| jte | Component page | 16.122 µs | 22.027 µs | 54.173 µs | 40.268 µs | 14.994 µs–24.423 µs | 5 | 2000 | 200 | 25,109 | +1 | semantic DOM pass |
-| jte | 1,000-row table | 6.805 ms | 21.638 ms | 29.749 ms | 8.846 ms | 6.069 ms–8.302 ms | 5 | 200 | 20 | 988,510 | +1 | semantic DOM pass |
-| jte | Product grid | 636.917 µs | 3.774 ms | 4.400 ms | 1.257 ms | 630.208 µs–656.591 µs | 5 | 500 | 50 | 284,909 | +1 | semantic DOM pass |
-| jte | Airbnb landing page | 146.475 µs | 2.168 ms | 5.281 ms | 440.484 µs | 137.800 µs–161.565 µs | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
-| jte | Nike catalog | 276.816 µs | 3.375 ms | 4.440 ms | 623.839 µs | 259.050 µs–291.966 µs | 5 | 200 | 20 | 127,753 | +42 | shared showcase DOM/CSS pass |
-| jte | GitHub PR review | 2.170 ms | 7.710 ms | 8.748 ms | 3.673 ms | 2.052 ms–3.191 ms | 5 | 100 | 10 | 598,870 | +1,039 | shared showcase DOM/CSS pass |
-| jte | Sentry logs | 5.414 ms | 8.581 ms | 9.187 ms | 5.522 ms | 5.285 ms–5.604 ms | 5 | 50 | 5 | 875,884 | +24 | shared showcase DOM/CSS pass |
-| jte | ESPN game page | 82.465 µs | 177.244 µs | 5.277 ms | 261.398 µs | 76.351 µs–82.593 µs | 5 | 200 | 20 | 32,853 | +7 | shared showcase DOM/CSS pass |
-| Rocker | Component page | 37.018 µs | 47.804 µs | 3.052 ms | 78.888 µs | 36.022 µs–37.328 µs | 5 | 2000 | 200 | 25,109 | +1 | semantic DOM pass |
-| Rocker | 1,000-row table | 10.796 ms | 24.102 ms | 36.455 ms | 11.151 ms | 7.947 ms–10.968 ms | 5 | 200 | 20 | 990,508 | +1,999 | semantic DOM pass |
-| Rocker | Product grid | 776.931 µs | 4.150 ms | 5.033 ms | 1.631 ms | 647.187 µs–820.818 µs | 5 | 500 | 50 | 285,869 | +961 | semantic DOM pass |
-| Rocker | Airbnb landing page | 512.025 µs | 4.344 ms | 6.892 ms | 1.103 ms | 495.433 µs–522.792 µs | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
-| Rocker | Nike catalog | 724.950 µs | 4.456 ms | 5.840 ms | 1.403 ms | 677.021 µs–775.471 µs | 5 | 200 | 20 | 128,143 | +432 | shared showcase DOM/CSS pass |
-| Rocker | GitHub PR review | 5.353 ms | 11.546 ms | 15.359 ms | 6.197 ms | 5.331 ms–5.599 ms | 5 | 100 | 10 | 601,500 | +3,669 | shared showcase DOM/CSS pass |
-| Rocker | Sentry logs | 5.743 ms | 15.333 ms | 18.712 ms | 7.551 ms | 5.392 ms–6.193 ms | 5 | 50 | 5 | 875,884 | +24 | shared showcase DOM/CSS pass |
-| Rocker | ESPN game page | 260.401 µs | 4.385 ms | 6.309 ms | 953.335 µs | 238.992 µs–262.957 µs | 5 | 200 | 20 | 32,857 | +11 | shared showcase DOM/CSS pass |
-| Handlebars | Component page | 31.848 µs | 51.109 µs | 176.867 µs | 54.518 µs | 29.175 µs–36.034 µs | 5 | 2000 | 200 | 25,108 | +0 | semantic DOM pass |
-| Handlebars | 1,000-row table | 4.240 ms | 6.382 ms | 13.112 ms | 4.977 ms | 4.164 ms–4.307 ms | 5 | 200 | 20 | 990,694 | +2,185 | semantic DOM pass |
-| Handlebars | Product grid | 220.064 µs | 665.733 µs | 3.392 ms | 434.105 µs | 211.983 µs–277.740 µs | 5 | 500 | 50 | 285,868 | +960 | semantic DOM pass |
-| Handlebars | Airbnb landing page | 511.512 µs | 3.088 ms | 4.050 ms | 798.926 µs | 485.409 µs–520.116 µs | 5 | 200 | 20 | 117,822 | +646 | shared showcase DOM/CSS pass |
-| Handlebars | Nike catalog | 1.040 ms | 4.353 ms | 9.699 ms | 1.677 ms | 1.013 ms–1.122 ms | 5 | 200 | 20 | 128,247 | +536 | shared showcase DOM/CSS pass |
-| Handlebars | GitHub PR review | 18.125 ms | 38.451 ms | 54.755 ms | 20.789 ms | 17.958 ms–19.237 ms | 5 | 100 | 10 | 602,885 | +5,054 | shared showcase DOM/CSS pass |
-| Handlebars | Sentry logs | 14.553 ms | 49.254 ms | 60.240 ms | 20.618 ms | 14.442 ms–15.545 ms | 5 | 50 | 5 | 875,899 | +39 | shared showcase DOM/CSS pass |
-| Handlebars | ESPN game page | 370.586 µs | 2.273 ms | 5.467 ms | 633.658 µs | 366.374 µs–433.001 µs | 5 | 200 | 20 | 32,868 | +22 | shared showcase DOM/CSS pass |
-| Go html/template | Component page | 142.001 µs | 224.716 µs | 235.765 µs | 161.573 µs | 140.788 µs–145.447 µs | 5 | 2000 | 200 | 25,108 | +0 | semantic DOM pass |
-| Go html/template | 1,000-row table | 14.309 ms | 14.925 ms | 15.248 ms | 14.332 ms | 14.185 ms–14.608 ms | 5 | 200 | 20 | 990,509 | +2,000 | semantic DOM pass |
-| Go html/template | Product grid | 1.174 ms | 1.238 ms | 1.358 ms | 1.178 ms | 1.164 ms–1.179 ms | 5 | 500 | 50 | 285,676 | +768 | semantic DOM pass |
-| Go html/template | Airbnb landing page | 2.663 ms | 3.168 ms | 3.290 ms | 2.677 ms | 2.620 ms–2.687 ms | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
-| Go html/template | Nike catalog | 5.282 ms | 5.601 ms | 5.651 ms | 5.219 ms | 5.268 ms–5.303 ms | 5 | 200 | 20 | 129,559 | +1,848 | shared showcase DOM/CSS pass |
-| Go html/template | GitHub PR review | 32.940 ms | 34.345 ms | 34.787 ms | 32.971 ms | 32.408 ms–33.087 ms | 5 | 100 | 10 | 605,634 | +7,803 | shared showcase DOM/CSS pass |
-| Go html/template | Sentry logs | 71.378 ms | 73.559 ms | 74.513 ms | 71.247 ms | 70.026 ms–72.298 ms | 5 | 50 | 5 | 875,884 | +24 | shared showcase DOM/CSS pass |
-| Go html/template | ESPN game page | 1.350 ms | 1.965 ms | 2.012 ms | 1.443 ms | 1.287 ms–1.357 ms | 5 | 200 | 20 | 32,857 | +11 | shared showcase DOM/CSS pass |
-| Jinja2 | Component page | 108.930 µs | 115.939 µs | 119.306 µs | 109.321 µs | 105.883 µs–111.975 µs | 5 | 2000 | 200 | 25,108 | +0 | semantic DOM pass |
-| Jinja2 | 1,000-row table | 19.640 ms | 21.154 ms | 24.637 ms | 19.855 ms | 19.162 ms–20.007 ms | 5 | 200 | 20 | 990,257 | +1,748 | semantic DOM pass |
-| Jinja2 | Product grid | 1.435 ms | 1.510 ms | 1.535 ms | 1.440 ms | 1.425 ms–1.490 ms | 5 | 500 | 50 | 285,676 | +768 | semantic DOM pass |
-| Jinja2 | Airbnb landing page | 1.008 ms | 1.053 ms | 1.074 ms | 1.012 ms | 989.813 µs–1.053 ms | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
-| Jinja2 | Nike catalog | 1.845 ms | 1.906 ms | 1.928 ms | 1.847 ms | 1.803 ms–1.896 ms | 5 | 200 | 20 | 128,133 | +422 | shared showcase DOM/CSS pass |
-| Jinja2 | GitHub PR review | 11.353 ms | 12.078 ms | 16.361 ms | 11.587 ms | 11.008 ms–11.493 ms | 5 | 100 | 10 | 600,990 | +3,159 | shared showcase DOM/CSS pass |
-| Jinja2 | Sentry logs | 25.155 ms | 35.121 ms | 36.066 ms | 26.395 ms | 25.061 ms–25.339 ms | 5 | 50 | 5 | 875,884 | +24 | shared showcase DOM/CSS pass |
-| Jinja2 | ESPN game page | 575.956 µs | 603.349 µs | 616.708 µs | 577.574 µs | 558.135 µs–579.010 µs | 5 | 200 | 20 | 32,857 | +11 | shared showcase DOM/CSS pass |
-| PHP | Component page | 33.751 µs | 37.331 µs | 40.401 µs | 34.062 µs | 33.361 µs–34.344 µs | 5 | 2000 | 200 | 25,108 | +0 | semantic DOM pass |
-| PHP | 1,000-row table | 1.816 ms | 1.872 ms | 1.887 ms | 1.817 ms | 1.800 ms–1.887 ms | 5 | 200 | 20 | 990,694 | +2,185 | semantic DOM pass |
-| PHP | Product grid | 98.684 µs | 106.610 µs | 114.227 µs | 100.426 µs | 95.180 µs–102.221 µs | 5 | 500 | 50 | 285,868 | +960 | semantic DOM pass |
-| PHP | Airbnb landing page | 461.963 µs | 474.624 µs | 484.721 µs | 464.309 µs | 453.934 µs–485.839 µs | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
-| PHP | Nike catalog | 413.621 µs | 430.564 µs | 447.527 µs | 415.901 µs | 409.404 µs–433.101 µs | 5 | 200 | 20 | 128,247 | +536 | shared showcase DOM/CSS pass |
-| PHP | GitHub PR review | 2.921 ms | 2.994 ms | 3.125 ms | 2.919 ms | 2.857 ms–2.969 ms | 5 | 100 | 10 | 601,520 | +3,689 | shared showcase DOM/CSS pass |
-| PHP | Sentry logs | 6.119 ms | 6.685 ms | 6.752 ms | 6.132 ms | 6.067 ms–6.188 ms | 5 | 50 | 5 | 875,884 | +24 | shared showcase DOM/CSS pass |
-| PHP | ESPN game page | 285.281 µs | 296.376 µs | 309.958 µs | 287.090 µs | 284.907 µs–289.974 µs | 5 | 200 | 20 | 32,858 | +12 | shared showcase DOM/CSS pass |
-| Askama | Component page | 1.266 µs | 1.299 µs | 1.320 µs | 1.282 µs | 1.225 µs–1.269 µs | 5 | 2000 | 200 | 44,849 | +19,741 | semantic DOM pass |
-| Askama | 1,000-row table | 739.226 µs | 764.417 µs | 782.848 µs | 743.010 µs | 728.552 µs–741.216 µs | 5 | 200 | 20 | 991,007 | +2,498 | semantic DOM pass |
-| Askama | Product grid | 24.541 µs | 25.224 µs | 32.850 µs | 24.888 µs | 24.166 µs–25.952 µs | 5 | 500 | 50 | 285,676 | +768 | semantic DOM pass |
-| Askama | Airbnb landing page | 23.819 µs | 24.541 µs | 30.772 µs | 24.077 µs | 23.151 µs–24.822 µs | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
-| Askama | Nike catalog | 39.188 µs | 42.006 µs | 47.443 µs | 39.664 µs | 38.868 µs–41.520 µs | 5 | 200 | 20 | 128,133 | +422 | shared showcase DOM/CSS pass |
-| Askama | GitHub PR review | 237.154 µs | 260.907 µs | 273.883 µs | 240.425 µs | 232.671 µs–243.495 µs | 5 | 100 | 10 | 601,061 | +3,230 | shared showcase DOM/CSS pass |
-| Askama | Sentry logs | 444.844 µs | 469.469 µs | 481.721 µs | 449.019 µs | 439.275 µs–465.506 µs | 5 | 50 | 5 | 875,885 | +25 | shared showcase DOM/CSS pass |
-| Askama | ESPN game page | 8.032 µs | 8.505 µs | 9.907 µs | 8.127 µs | 7.947 µs–8.211 µs | 5 | 200 | 20 | 32,857 | +11 | shared showcase DOM/CSS pass |
-| Sailfish | Component page | 1.857 µs | 1.953 µs | 2.036 µs | 1.899 µs | 1.834 µs–1.996 µs | 5 | 2000 | 200 | 44,849 | +19,741 | semantic DOM pass |
-| Sailfish | 1,000-row table | 645.811 µs | 672.372 µs | 694.246 µs | 647.135 µs | 632.098 µs–649.642 µs | 5 | 200 | 20 | 990,694 | +2,185 | semantic DOM pass |
-| Sailfish | Product grid | 24.098 µs | 25.043 µs | 31.550 µs | 24.402 µs | 23.950 µs–25.393 µs | 5 | 500 | 50 | 285,868 | +960 | semantic DOM pass |
-| Sailfish | Airbnb landing page | 10.860 µs | 11.497 µs | 12.860 µs | 11.019 µs | 10.669 µs–11.064 µs | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
-| Sailfish | Nike catalog | 15.753 µs | 17.270 µs | 22.347 µs | 15.964 µs | 15.534 µs–17.271 µs | 5 | 200 | 20 | 128,247 | +536 | shared showcase DOM/CSS pass |
-| Sailfish | GitHub PR review | 114.302 µs | 134.178 µs | 141.721 µs | 119.431 µs | 111.698 µs–118.483 µs | 5 | 100 | 10 | 601,520 | +3,689 | shared showcase DOM/CSS pass |
-| Sailfish | Sentry logs | 269.875 µs | 295.313 µs | 467.097 µs | 279.747 µs | 267.576 µs–276.254 µs | 5 | 50 | 5 | 875,884 | +24 | shared showcase DOM/CSS pass |
-| Sailfish | ESPN game page | 4.572 µs | 4.734 µs | 4.918 µs | 4.632 µs | 4.499 µs–6.526 µs | 5 | 200 | 20 | 32,858 | +12 | shared showcase DOM/CSS pass |
-| Leptos | Component page | 19.056 µs | 19.704 µs | 25.328 µs | 19.263 µs | 18.567 µs–19.188 µs | 5 | 2000 | 200 | 25,219 | +111 | semantic DOM pass |
-| Leptos | 1,000-row table | 1.695 ms | 1.748 ms | 1.799 ms | 1.702 ms | 1.683 ms–1.712 ms | 5 | 200 | 20 | 991,512 | +3,003 | semantic DOM pass |
-| Leptos | Product grid | 221.690 µs | 231.627 µs | 241.146 µs | 224.525 µs | 220.197 µs–232.864 µs | 5 | 500 | 50 | 286,063 | +1,155 | semantic DOM pass |
-| Leptos | Airbnb landing page | 106.550 µs | 128.966 µs | 139.318 µs | 109.536 µs | 103.778 µs–108.907 µs | 5 | 200 | 20 | 118,086 | +910 | shared showcase DOM/CSS pass |
-| Leptos | Nike catalog | 195.024 µs | 228.468 µs | 238.655 µs | 203.720 µs | 193.500 µs–204.844 µs | 5 | 200 | 20 | 129,155 | +1,444 | shared showcase DOM/CSS pass |
-| Leptos | GitHub PR review | 919.793 µs | 1.083 ms | 1.130 ms | 939.813 µs | 902.534 µs–925.919 µs | 5 | 100 | 10 | 603,135 | +5,304 | shared showcase DOM/CSS pass |
-| Leptos | Sentry logs | 1.478 ms | 1.559 ms | 1.670 ms | 1.477 ms | 1.457 ms–1.492 ms | 5 | 50 | 5 | 884,362 | +8,502 | shared showcase DOM/CSS pass |
-| Leptos | ESPN game page | 36.755 µs | 41.065 µs | 46.680 µs | 36.556 µs | 36.288 µs–36.767 µs | 5 | 200 | 20 | 33,105 | +259 | shared showcase DOM/CSS pass |
-| Dioxus | Component page | 165.304 µs | 175.969 µs | 179.805 µs | 165.339 µs | 162.325 µs–166.679 µs | 5 | 2000 | 200 | 25,141 | +33 | semantic DOM pass |
-| Dioxus | 1,000-row table | 3.560 ms | 3.753 ms | 3.823 ms | 3.559 ms | 3.551 ms–3.605 ms | 5 | 200 | 20 | 990,695 | +2,186 | semantic DOM pass |
-| Dioxus | Product grid | 435.365 µs | 491.669 µs | 501.054 µs | 444.502 µs | 422.915 µs–447.849 µs | 5 | 500 | 50 | 285,868 | +960 | semantic DOM pass |
-| Dioxus | Airbnb landing page | 930.117 µs | 966.347 µs | 1.009 ms | 935.656 µs | 912.804 µs–956.084 µs | 5 | 200 | 20 | 118,037 | +861 | shared showcase DOM/CSS pass |
-| Dioxus | Nike catalog | 2.355 ms | 2.425 ms | 2.470 ms | 2.354 ms | 2.349 ms–2.375 ms | 5 | 200 | 20 | 128,297 | +586 | shared showcase DOM/CSS pass |
-| Dioxus | GitHub PR review | 17.298 ms | 18.066 ms | 18.738 ms | 17.360 ms | 17.198 ms–17.376 ms | 5 | 100 | 10 | 601,612 | +3,781 | shared showcase DOM/CSS pass |
-| Dioxus | Sentry logs | 23.808 ms | 24.637 ms | 25.163 ms | 23.890 ms | 23.721 ms–25.148 ms | 5 | 50 | 5 | 875,922 | +62 | shared showcase DOM/CSS pass |
-| Dioxus | ESPN game page | 607.856 µs | 625.683 µs | 699.031 µs | 610.401 µs | 598.135 µs–614.140 µs | 5 | 200 | 20 | 32,877 | +31 | shared showcase DOM/CSS pass |
-| Topcoat | Component page | 16.009 µs | 16.639 µs | 20.913 µs | 16.066 µs | 15.938 µs–16.344 µs | 5 | 2000 | 200 | 25,108 | +0 | semantic DOM pass |
-| Topcoat | 1,000-row table | 1.477 ms | 1.788 ms | 1.814 ms | 1.565 ms | 1.466 ms–1.496 ms | 5 | 200 | 20 | 988,509 | +0 | semantic DOM pass |
-| Topcoat | Product grid | 195.144 µs | 202.699 µs | 210.255 µs | 197.042 µs | 194.519 µs–195.843 µs | 5 | 500 | 50 | 284,908 | +0 | semantic DOM pass |
-| Topcoat | Airbnb landing page | 348.284 µs | 363.110 µs | 399.896 µs | 351.056 µs | 343.053 µs–362.291 µs | 5 | 200 | 20 | 117,883 | +707 | shared showcase DOM/CSS pass |
-| Topcoat | Nike catalog | 513.995 µs | 552.429 µs | 599.011 µs | 521.362 µs | 504.507 µs–520.277 µs | 5 | 200 | 20 | 127,822 | +111 | shared showcase DOM/CSS pass |
-| Topcoat | GitHub PR review | 2.740 ms | 3.123 ms | 3.194 ms | 2.807 ms | 2.702 ms–2.750 ms | 5 | 100 | 10 | 598,922 | +1,091 | shared showcase DOM/CSS pass |
-| Topcoat | Sentry logs | 4.641 ms | 5.017 ms | 5.346 ms | 4.703 ms | 4.608 ms–4.747 ms | 5 | 50 | 5 | 875,888 | +28 | shared showcase DOM/CSS pass |
-| Topcoat | ESPN game page | 134.619 µs | 145.570 µs | 151.106 µs | 136.118 µs | 133.792 µs–136.737 µs | 5 | 200 | 20 | 32,868 | +22 | shared showcase DOM/CSS pass |
-| Astro | Component page | 50.826 µs | 84.765 µs | 720.169 µs | 106.901 µs | 49.697 µs–51.349 µs | 5 | 2000 | 200 | 25,108 | +0 | semantic DOM pass |
-| Astro | 1,000-row table | 3.033 ms | 6.620 ms | 13.302 ms | 3.825 ms | 2.897 ms–3.092 ms | 5 | 200 | 20 | 990,507 | +1,998 | semantic DOM pass |
-| Astro | Product grid | 301.166 µs | 1.174 ms | 4.418 ms | 557.874 µs | 292.754 µs–332.789 µs | 5 | 500 | 50 | 285,868 | +960 | semantic DOM pass |
-| Astro | Airbnb landing page | 631.740 µs | 5.651 ms | 12.090 ms | 1.523 ms | 608.586 µs–655.181 µs | 5 | 200 | 20 | 117,707 | +531 | shared showcase DOM/CSS pass |
-| Astro | Nike catalog | 803.633 µs | 3.965 ms | 6.074 ms | 1.321 ms | 742.808 µs–810.361 µs | 5 | 200 | 20 | 128,069 | +358 | shared showcase DOM/CSS pass |
-| Astro | GitHub PR review | 5.704 ms | 16.595 ms | 40.352 ms | 7.361 ms | 5.106 ms–6.148 ms | 5 | 100 | 10 | 601,482 | +3,651 | shared showcase DOM/CSS pass |
-| Astro | Sentry logs | 18.901 ms | 40.559 ms | 63.342 ms | 22.047 ms | 18.004 ms–20.900 ms | 5 | 50 | 5 | 875,869 | +9 | shared showcase DOM/CSS pass |
-| Astro | ESPN game page | 336.909 µs | 4.673 ms | 6.963 ms | 875.038 µs | 314.001 µs–383.233 µs | 5 | 200 | 20 | 32,821 | -25 | shared showcase DOM/CSS pass |
-| SvelteKit | Component page | 11.590 µs | 19.163 µs | 31.387 µs | 30.963 µs | 11.297 µs–12.230 µs | 5 | 2000 | 200 | 25,770 | +662 | semantic DOM pass |
-| SvelteKit | 1,000-row table | 1.612 ms | 5.114 ms | 11.412 ms | 2.606 ms | 1.570 ms–1.707 ms | 5 | 200 | 20 | 1,003,248 | +14,739 | semantic DOM pass |
-| SvelteKit | Product grid | 94.216 µs | 183.430 µs | 3.499 ms | 240.439 µs | 92.851 µs–104.924 µs | 5 | 500 | 50 | 286,476 | +1,568 | semantic DOM pass |
-| SvelteKit | Airbnb landing page | 88.772 µs | 213.809 µs | 4.646 ms | 282.354 µs | 79.658 µs–91.459 µs | 5 | 200 | 20 | 119,786 | +2,610 | shared showcase DOM/CSS pass |
-| SvelteKit | Nike catalog | 156.986 µs | 596.396 µs | 3.641 ms | 304.796 µs | 145.864 µs–160.060 µs | 5 | 200 | 20 | 147,261 | +19,550 | shared showcase DOM/CSS pass |
-| SvelteKit | GitHub PR review | 817.787 µs | 4.284 ms | 8.064 ms | 1.679 ms | 777.120 µs–828.185 µs | 5 | 100 | 10 | 675,254 | +77,423 | shared showcase DOM/CSS pass |
-| SvelteKit | Sentry logs | 3.349 ms | 9.674 ms | 12.499 ms | 4.043 ms | 3.161 ms–3.519 ms | 5 | 50 | 5 | 1,118,556 | +242,696 | shared showcase DOM/CSS pass |
-| SvelteKit | ESPN game page | 56.645 µs | 143.379 µs | 5.275 ms | 210.252 µs | 53.662 µs–58.941 µs | 5 | 200 | 20 | 36,201 | +3,355 | shared showcase DOM/CSS pass |
-| Next.js | Component page | 76.794 µs | 127.661 µs | 1.439 ms | 151.740 µs | 74.728 µs–78.072 µs | 5 | 2000 | 200 | 25,201 | +93 | semantic DOM pass |
-| Next.js | 1,000-row table | 5.409 ms | 20.693 ms | 28.273 ms | 8.403 ms | 5.320 ms–5.671 ms | 5 | 200 | 20 | 990,694 | +2,185 | semantic DOM pass |
-| Next.js | Product grid | 453.313 µs | 2.552 ms | 4.592 ms | 847.039 µs | 433.281 µs–474.794 µs | 5 | 500 | 50 | 285,868 | +960 | semantic DOM pass |
-| Next.js | Airbnb landing page | 604.551 µs | 5.890 ms | 36.530 ms | 2.272 ms | 571.429 µs–714.813 µs | 5 | 200 | 20 | 117,862 | +686 | shared showcase DOM/CSS pass |
-| Next.js | Nike catalog | 691.370 µs | 6.832 ms | 21.614 ms | 2.195 ms | 664.219 µs–716.942 µs | 5 | 200 | 20 | 128,853 | +1,142 | shared showcase DOM/CSS pass |
-| Next.js | GitHub PR review | 3.766 ms | 17.269 ms | 44.068 ms | 6.514 ms | 3.369 ms–4.312 ms | 5 | 100 | 10 | 601,633 | +3,802 | shared showcase DOM/CSS pass |
-| Next.js | Sentry logs | 10.903 ms | 54.700 ms | 93.013 ms | 21.507 ms | 9.286 ms–12.864 ms | 5 | 50 | 5 | 875,888 | +28 | shared showcase DOM/CSS pass |
-| Next.js | ESPN game page | 303.911 µs | 5.447 ms | 9.511 ms | 1.195 ms | 287.464 µs–362.613 µs | 5 | 200 | 20 | 33,334 | +488 | shared showcase DOM/CSS pass |
-| Exact | Component page | 5.634 ms | 18.515 ms | 30.010 ms | 7.477 ms | 5.573 ms–5.687 ms | 5 | 2000 | 200 | 34,637 | +9,529 | adapted content and styles pass |
-| Exact | 1,000-row table | 153.239 ms | 664.938 ms | 920.330 ms | 239.188 ms | 150.664 ms–158.552 ms | 5 | 200 | 20 | 1,025,844 | +37,335 | adapted content and styles pass |
-| Exact | Product grid | 17.589 ms | 64.225 ms | 92.007 ms | 23.404 ms | 17.532 ms–17.745 ms | 5 | 500 | 50 | 261,879 | -23,029 | adapted content and styles pass |
-| Exact | Airbnb landing page | 61.410 ms | 162.389 ms | 229.053 ms | 75.800 ms | 61.335 ms–61.840 ms | 5 | 200 | 20 | 634,312 | +517,136 | adapted business content and compiled native styles pass |
-| Exact | Nike catalog | 101.440 ms | 278.092 ms | 364.542 ms | 127.915 ms | 100.856 ms–103.449 ms | 5 | 200 | 20 | 666,162 | +538,451 | adapted business content and compiled native styles pass |
-| Exact | GitHub PR review | 462.156 ms | 1336.425 ms | 1548.102 ms | 592.319 ms | 455.349 ms–475.437 ms | 5 | 100 | 10 | 2,187,104 | +1,589,273 | adapted business content and compiled native styles pass |
-| Exact | Sentry logs | 1470.205 ms | 5401.418 ms | 6825.508 ms | 2139.621 ms | 1449.126 ms–1521.401 ms | 5 | 50 | 5 | 8,959,674 | +8,083,814 | adapted business content and compiled native styles pass |
-| Exact | ESPN game page | 44.876 ms | 130.019 ms | 191.866 ms | 56.645 ms | 44.142 ms–45.191 ms | 5 | 200 | 20 | 477,355 | +444,509 | adapted business content and compiled native styles pass |
+| Proa | Component page | 0.976 µs | 0.998 µs | 1.022 µs | 1.000 µs | 0.974 µs–0.985 µs | 5 | 2000 | 200 | 25,108 | +0 | semantic DOM pass |
+| Proa | 1,000-row table | 188.411 µs | 204.771 µs | 217.674 µs | 191.446 µs | 187.501 µs–193.857 µs | 5 | 200 | 20 | 988,509 | +0 | semantic DOM pass |
+| Proa | Product grid | 10.219 µs | 10.413 µs | 14.362 µs | 10.322 µs | 10.214 µs–10.388 µs | 5 | 500 | 50 | 284,908 | +0 | semantic DOM pass |
+| Proa | Airbnb landing page | 9.154 µs | 9.939 µs | 13.068 µs | 9.448 µs | 8.998 µs–9.768 µs | 5 | 200 | 20 | 117,176 | +0 | shared showcase DOM/CSS pass |
+| Proa | Nike catalog | 11.479 µs | 11.885 µs | 16.717 µs | 11.611 µs | 11.296 µs–11.513 µs | 5 | 200 | 20 | 127,711 | +0 | shared showcase DOM/CSS pass |
+| Proa | GitHub PR review | 96.447 µs | 114.143 µs | 117.399 µs | 98.462 µs | 95.252 µs–97.072 µs | 5 | 100 | 10 | 597,831 | +0 | shared showcase DOM/CSS pass |
+| Proa | Sentry logs | 220.067 µs | 245.731 µs | 255.982 µs | 225.647 µs | 217.852 µs–224.320 µs | 5 | 50 | 5 | 875,860 | +0 | shared showcase DOM/CSS pass |
+| Proa | ESPN game page | 4.444 µs | 4.867 µs | 5.562 µs | 4.556 µs | 4.378 µs–4.697 µs | 5 | 200 | 20 | 32,846 | +0 | shared showcase DOM/CSS pass |
+| Marko | Component page | 11.129 µs | 24.777 µs | 38.572 µs | 27.664 µs | 10.564 µs–11.171 µs | 5 | 2000 | 200 | 24,038 | -1,070 | semantic DOM pass |
+| Marko | 1,000-row table | 1.599 ms | 5.169 ms | 7.970 ms | 2.283 ms | 1.543 ms–1.624 ms | 5 | 200 | 20 | 983,187 | -5,322 | semantic DOM pass |
+| Marko | Product grid | 117.809 µs | 195.038 µs | 3.195 ms | 215.637 µs | 115.868 µs–122.136 µs | 5 | 500 | 50 | 282,604 | -2,304 | semantic DOM pass |
+| Marko | Airbnb landing page | 179.353 µs | 3.470 ms | 6.487 ms | 548.039 µs | 159.214 µs–185.908 µs | 5 | 200 | 20 | 114,155 | -3,021 | shared showcase DOM/CSS pass |
+| Marko | Nike catalog | 241.448 µs | 4.709 ms | 7.871 ms | 790.174 µs | 239.206 µs–250.376 µs | 5 | 200 | 20 | 121,831 | -5,880 | shared showcase DOM/CSS pass |
+| Marko | GitHub PR review | 5.305 ms | 15.510 ms | 48.414 ms | 7.749 ms | 5.296 ms–5.348 ms | 5 | 100 | 10 | 577,769 | -20,062 | shared showcase DOM/CSS pass |
+| Marko | Sentry logs | 11.034 ms | 19.125 ms | 124.053 ms | 15.072 ms | 10.948 ms–11.757 ms | 5 | 50 | 5 | 866,496 | -9,364 | shared showcase DOM/CSS pass |
+| Marko | ESPN game page | 101.303 µs | 232.915 µs | 6.356 ms | 338.217 µs | 97.832 µs–105.505 µs | 5 | 200 | 20 | 32,321 | -525 | shared showcase DOM/CSS pass |
+| React | Component page | 89.059 µs | 637.001 µs | 3.223 ms | 233.793 µs | 86.618 µs–96.578 µs | 5 | 2000 | 200 | 25,202 | +94 | semantic DOM pass |
+| React | 1,000-row table | 11.331 ms | 21.550 ms | 37.904 ms | 11.461 ms | 9.139 ms–11.467 ms | 5 | 200 | 20 | 990,695 | +2,186 | semantic DOM pass |
+| React | Product grid | 484.904 µs | 3.193 ms | 10.421 ms | 1.237 ms | 467.996 µs–510.865 µs | 5 | 500 | 50 | 285,868 | +960 | semantic DOM pass |
+| React | Airbnb landing page | 662.311 µs | 6.583 ms | 25.996 ms | 2.249 ms | 615.668 µs–695.221 µs | 5 | 200 | 20 | 117,862 | +686 | shared showcase DOM/CSS pass |
+| React | Nike catalog | 716.125 µs | 6.842 ms | 25.295 ms | 2.145 ms | 688.354 µs–760.055 µs | 5 | 200 | 20 | 128,853 | +1,142 | shared showcase DOM/CSS pass |
+| React | GitHub PR review | 3.965 ms | 19.007 ms | 38.063 ms | 7.390 ms | 3.357 ms–4.392 ms | 5 | 100 | 10 | 601,633 | +3,802 | shared showcase DOM/CSS pass |
+| React | Sentry logs | 11.882 ms | 50.932 ms | 78.319 ms | 21.266 ms | 10.750 ms–13.428 ms | 5 | 50 | 5 | 875,888 | +28 | shared showcase DOM/CSS pass |
+| React | ESPN game page | 302.354 µs | 4.693 ms | 7.830 ms | 1.010 ms | 288.322 µs–312.899 µs | 5 | 200 | 20 | 33,334 | +488 | shared showcase DOM/CSS pass |
+| Vue | Component page | 10.672 µs | 23.114 µs | 43.839 µs | 34.091 µs | 10.503 µs–11.192 µs | 5 | 2000 | 200 | 25,700 | +592 | semantic DOM pass |
+| Vue | 1,000-row table | 1.756 ms | 4.807 ms | 7.853 ms | 2.342 ms | 1.689 ms–1.896 ms | 5 | 200 | 20 | 1,006,523 | +18,014 | semantic DOM pass |
+| Vue | Product grid | 98.978 µs | 240.862 µs | 5.155 ms | 298.039 µs | 97.827 µs–104.570 µs | 5 | 500 | 50 | 287,420 | +2,512 | semantic DOM pass |
+| Vue | Airbnb landing page | 100.536 µs | 223.823 µs | 6.276 ms | 339.482 µs | 99.629 µs–102.756 µs | 5 | 200 | 20 | 120,269 | +3,093 | shared showcase DOM/CSS pass |
+| Vue | Nike catalog | 134.094 µs | 3.116 ms | 5.356 ms | 505.644 µs | 126.158 µs–143.907 µs | 5 | 200 | 20 | 154,091 | +26,380 | shared showcase DOM/CSS pass |
+| Vue | GitHub PR review | 1.251 ms | 12.072 ms | 39.078 ms | 5.175 ms | 1.112 ms–1.360 ms | 5 | 100 | 10 | 855,405 | +257,574 | shared showcase DOM/CSS pass |
+| Vue | Sentry logs | 3.702 ms | 8.986 ms | 14.255 ms | 4.541 ms | 2.992 ms–4.624 ms | 5 | 50 | 5 | 1,053,797 | +177,937 | shared showcase DOM/CSS pass |
+| Vue | ESPN game page | 64.439 µs | 143.600 µs | 6.195 ms | 212.801 µs | 62.759 µs–67.223 µs | 5 | 200 | 20 | 36,340 | +3,494 | shared showcase DOM/CSS pass |
+| Svelte | Component page | 10.014 µs | 26.616 µs | 46.070 µs | 27.256 µs | 9.496 µs–10.370 µs | 5 | 2000 | 200 | 25,748 | +640 | semantic DOM pass |
+| Svelte | 1,000-row table | 1.700 ms | 6.217 ms | 9.930 ms | 2.847 ms | 1.674 ms–1.966 ms | 5 | 200 | 20 | 1,003,227 | +14,718 | semantic DOM pass |
+| Svelte | Product grid | 105.591 µs | 219.975 µs | 3.147 ms | 248.533 µs | 102.432 µs–109.764 µs | 5 | 500 | 50 | 286,476 | +1,568 | semantic DOM pass |
+| Svelte | Airbnb landing page | 114.937 µs | 300.402 µs | 4.216 ms | 307.908 µs | 104.332 µs–116.834 µs | 5 | 200 | 20 | 119,765 | +2,589 | shared showcase DOM/CSS pass |
+| Svelte | Nike catalog | 143.746 µs | 1.019 ms | 3.860 ms | 319.358 µs | 137.815 µs–156.585 µs | 5 | 200 | 20 | 147,241 | +19,530 | shared showcase DOM/CSS pass |
+| Svelte | GitHub PR review | 860.570 µs | 4.310 ms | 7.025 ms | 1.452 ms | 827.281 µs–895.591 µs | 5 | 100 | 10 | 675,234 | +77,403 | shared showcase DOM/CSS pass |
+| Svelte | Sentry logs | 2.906 ms | 8.108 ms | 12.237 ms | 3.793 ms | 2.546 ms–3.292 ms | 5 | 50 | 5 | 1,118,535 | +242,675 | shared showcase DOM/CSS pass |
+| Svelte | ESPN game page | 81.130 µs | 150.865 µs | 4.804 ms | 202.364 µs | 71.132 µs–90.392 µs | 5 | 200 | 20 | 36,180 | +3,334 | shared showcase DOM/CSS pass |
+| Rails | Component page | 80.366 µs | 108.315 µs | 770.144 µs | 99.200 µs | 80.083 µs–82.097 µs | 5 | 2000 | 200 | 35,839 | +10,731 | semantic DOM pass |
+| Rails | 1,000-row table | 9.543 ms | 10.065 ms | 10.250 ms | 9.394 ms | 9.497 ms–9.789 ms | 5 | 200 | 20 | 1,228,793 | +240,284 | semantic DOM pass |
+| Rails | Product grid | 555.269 µs | 930.024 µs | 3.458 ms | 655.729 µs | 509.590 µs–574.623 µs | 5 | 500 | 50 | 296,823 | +11,915 | semantic DOM pass |
+| Rails | Airbnb landing page | 648.309 µs | 959.033 µs | 1.744 ms | 712.786 µs | 645.611 µs–669.944 µs | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
+| Rails | Nike catalog | 916.158 µs | 1.168 ms | 1.714 ms | 979.035 µs | 910.031 µs–937.282 µs | 5 | 200 | 20 | 128,143 | +432 | shared showcase DOM/CSS pass |
+| Rails | GitHub PR review | 5.450 ms | 6.530 ms | 6.844 ms | 5.624 ms | 5.422 ms–5.588 ms | 5 | 100 | 10 | 601,500 | +3,669 | shared showcase DOM/CSS pass |
+| Rails | Sentry logs | 12.680 ms | 13.168 ms | 18.331 ms | 12.910 ms | 12.513 ms–12.794 ms | 5 | 50 | 5 | 875,884 | +24 | shared showcase DOM/CSS pass |
+| Rails | ESPN game page | 336.746 µs | 392.475 µs | 1.347 ms | 387.860 µs | 329.589 µs–342.535 µs | 5 | 200 | 20 | 32,857 | +11 | shared showcase DOM/CSS pass |
+| jte | Component page | 23.415 µs | 29.641 µs | 214.378 µs | 53.991 µs | 15.142 µs–24.047 µs | 5 | 2000 | 200 | 25,109 | +1 | semantic DOM pass |
+| jte | 1,000-row table | 7.228 ms | 19.563 ms | 29.544 ms | 9.133 ms | 6.867 ms–7.745 ms | 5 | 200 | 20 | 988,510 | +1 | semantic DOM pass |
+| jte | Product grid | 643.677 µs | 3.757 ms | 4.418 ms | 1.275 ms | 636.331 µs–662.822 µs | 5 | 500 | 50 | 284,909 | +1 | semantic DOM pass |
+| jte | Airbnb landing page | 149.944 µs | 3.164 ms | 5.349 ms | 442.521 µs | 139.679 µs–157.709 µs | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
+| jte | Nike catalog | 298.633 µs | 3.386 ms | 4.416 ms | 676.633 µs | 267.076 µs–490.159 µs | 5 | 200 | 20 | 127,753 | +42 | shared showcase DOM/CSS pass |
+| jte | GitHub PR review | 2.566 ms | 8.314 ms | 9.003 ms | 3.810 ms | 2.113 ms–2.765 ms | 5 | 100 | 10 | 598,870 | +1,039 | shared showcase DOM/CSS pass |
+| jte | Sentry logs | 5.209 ms | 8.628 ms | 10.067 ms | 5.449 ms | 5.131 ms–5.650 ms | 5 | 50 | 5 | 875,884 | +24 | shared showcase DOM/CSS pass |
+| jte | ESPN game page | 79.590 µs | 178.444 µs | 5.195 ms | 258.559 µs | 76.966 µs–84.743 µs | 5 | 200 | 20 | 32,853 | +7 | shared showcase DOM/CSS pass |
+| Rocker | Component page | 37.245 µs | 47.677 µs | 3.058 ms | 77.259 µs | 37.050 µs–37.724 µs | 5 | 2000 | 200 | 25,109 | +1 | semantic DOM pass |
+| Rocker | 1,000-row table | 10.945 ms | 18.991 ms | 31.018 ms | 10.027 ms | 10.205 ms–10.994 ms | 5 | 200 | 20 | 990,508 | +1,999 | semantic DOM pass |
+| Rocker | Product grid | 772.755 µs | 4.140 ms | 5.230 ms | 1.628 ms | 738.414 µs–798.438 µs | 5 | 500 | 50 | 285,869 | +961 | semantic DOM pass |
+| Rocker | Airbnb landing page | 523.801 µs | 4.473 ms | 6.264 ms | 1.153 ms | 478.068 µs–535.879 µs | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
+| Rocker | Nike catalog | 679.153 µs | 4.428 ms | 5.650 ms | 1.272 ms | 663.920 µs–886.282 µs | 5 | 200 | 20 | 128,143 | +432 | shared showcase DOM/CSS pass |
+| Rocker | GitHub PR review | 5.529 ms | 11.765 ms | 14.621 ms | 6.173 ms | 5.169 ms–6.136 ms | 5 | 100 | 10 | 601,500 | +3,669 | shared showcase DOM/CSS pass |
+| Rocker | Sentry logs | 5.945 ms | 14.469 ms | 18.981 ms | 7.738 ms | 5.593 ms–6.479 ms | 5 | 50 | 5 | 875,884 | +24 | shared showcase DOM/CSS pass |
+| Rocker | ESPN game page | 294.587 µs | 4.536 ms | 5.740 ms | 817.203 µs | 277.533 µs–324.717 µs | 5 | 200 | 20 | 32,857 | +11 | shared showcase DOM/CSS pass |
+| Handlebars | Component page | 27.032 µs | 45.089 µs | 189.403 µs | 53.214 µs | 26.637 µs–32.578 µs | 5 | 2000 | 200 | 25,108 | +0 | semantic DOM pass |
+| Handlebars | 1,000-row table | 4.468 ms | 7.792 ms | 15.343 ms | 5.251 ms | 4.412 ms–5.821 ms | 5 | 200 | 20 | 990,694 | +2,185 | semantic DOM pass |
+| Handlebars | Product grid | 215.631 µs | 634.911 µs | 3.390 ms | 430.531 µs | 210.508 µs–257.891 µs | 5 | 500 | 50 | 285,868 | +960 | semantic DOM pass |
+| Handlebars | Airbnb landing page | 535.067 µs | 3.521 ms | 4.630 ms | 846.840 µs | 518.965 µs–556.831 µs | 5 | 200 | 20 | 117,822 | +646 | shared showcase DOM/CSS pass |
+| Handlebars | Nike catalog | 1.129 ms | 4.331 ms | 13.411 ms | 1.788 ms | 1.094 ms–1.177 ms | 5 | 200 | 20 | 128,247 | +536 | shared showcase DOM/CSS pass |
+| Handlebars | GitHub PR review | 18.613 ms | 38.920 ms | 58.566 ms | 21.246 ms | 18.473 ms–19.495 ms | 5 | 100 | 10 | 602,885 | +5,054 | shared showcase DOM/CSS pass |
+| Handlebars | Sentry logs | 16.583 ms | 51.913 ms | 58.494 ms | 21.841 ms | 15.432 ms–17.553 ms | 5 | 50 | 5 | 875,899 | +39 | shared showcase DOM/CSS pass |
+| Handlebars | ESPN game page | 415.566 µs | 2.618 ms | 4.459 ms | 665.352 µs | 376.425 µs–424.008 µs | 5 | 200 | 20 | 32,868 | +22 | shared showcase DOM/CSS pass |
+| Go html/template | Component page | 144.575 µs | 227.531 µs | 237.193 µs | 164.204 µs | 143.815 µs–144.627 µs | 5 | 2000 | 200 | 25,108 | +0 | semantic DOM pass |
+| Go html/template | 1,000-row table | 14.708 ms | 15.713 ms | 16.383 ms | 14.749 ms | 14.653 ms–14.898 ms | 5 | 200 | 20 | 990,509 | +2,000 | semantic DOM pass |
+| Go html/template | Product grid | 1.180 ms | 1.239 ms | 1.331 ms | 1.183 ms | 1.179 ms–1.182 ms | 5 | 500 | 50 | 285,676 | +768 | semantic DOM pass |
+| Go html/template | Airbnb landing page | 2.715 ms | 3.231 ms | 3.522 ms | 2.721 ms | 2.676 ms–2.719 ms | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
+| Go html/template | Nike catalog | 5.312 ms | 5.670 ms | 5.724 ms | 5.260 ms | 5.298 ms–5.392 ms | 5 | 200 | 20 | 129,559 | +1,848 | shared showcase DOM/CSS pass |
+| Go html/template | GitHub PR review | 33.431 ms | 35.103 ms | 35.513 ms | 33.640 ms | 33.378 ms–34.015 ms | 5 | 100 | 10 | 605,634 | +7,803 | shared showcase DOM/CSS pass |
+| Go html/template | Sentry logs | 73.720 ms | 75.462 ms | 76.330 ms | 73.526 ms | 72.655 ms–74.859 ms | 5 | 50 | 5 | 875,884 | +24 | shared showcase DOM/CSS pass |
+| Go html/template | ESPN game page | 1.344 ms | 1.945 ms | 2.017 ms | 1.426 ms | 1.338 ms–1.350 ms | 5 | 200 | 20 | 32,857 | +11 | shared showcase DOM/CSS pass |
+| Jinja2 | Component page | 109.405 µs | 116.570 µs | 121.269 µs | 109.821 µs | 106.875 µs–110.852 µs | 5 | 2000 | 200 | 25,108 | +0 | semantic DOM pass |
+| Jinja2 | 1,000-row table | 19.913 ms | 21.507 ms | 25.227 ms | 20.223 ms | 19.845 ms–20.042 ms | 5 | 200 | 20 | 990,257 | +1,748 | semantic DOM pass |
+| Jinja2 | Product grid | 1.468 ms | 1.491 ms | 1.529 ms | 1.469 ms | 1.441 ms–1.491 ms | 5 | 500 | 50 | 285,676 | +768 | semantic DOM pass |
+| Jinja2 | Airbnb landing page | 1.021 ms | 1.069 ms | 1.090 ms | 1.026 ms | 1.011 ms–1.044 ms | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
+| Jinja2 | Nike catalog | 1.862 ms | 1.931 ms | 1.976 ms | 1.871 ms | 1.847 ms–1.883 ms | 5 | 200 | 20 | 128,133 | +422 | shared showcase DOM/CSS pass |
+| Jinja2 | GitHub PR review | 11.661 ms | 12.341 ms | 18.179 ms | 12.011 ms | 11.377 ms–11.824 ms | 5 | 100 | 10 | 600,990 | +3,159 | shared showcase DOM/CSS pass |
+| Jinja2 | Sentry logs | 25.262 ms | 36.139 ms | 36.991 ms | 26.525 ms | 25.191 ms–25.496 ms | 5 | 50 | 5 | 875,884 | +24 | shared showcase DOM/CSS pass |
+| Jinja2 | ESPN game page | 573.957 µs | 599.315 µs | 610.814 µs | 576.146 µs | 568.110 µs–595.714 µs | 5 | 200 | 20 | 32,857 | +11 | shared showcase DOM/CSS pass |
+| PHP | Component page | 33.862 µs | 37.560 µs | 41.536 µs | 34.531 µs | 33.791 µs–34.728 µs | 5 | 2000 | 200 | 25,108 | +0 | semantic DOM pass |
+| PHP | 1,000-row table | 1.859 ms | 1.932 ms | 1.980 ms | 1.866 ms | 1.840 ms–1.874 ms | 5 | 200 | 20 | 990,694 | +2,185 | semantic DOM pass |
+| PHP | Product grid | 96.371 µs | 105.608 µs | 111.315 µs | 98.187 µs | 96.149 µs–99.341 µs | 5 | 500 | 50 | 285,868 | +960 | semantic DOM pass |
+| PHP | Airbnb landing page | 465.904 µs | 488.799 µs | 504.029 µs | 472.799 µs | 463.707 µs–478.659 µs | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
+| PHP | Nike catalog | 415.707 µs | 431.015 µs | 439.671 µs | 415.941 µs | 411.860 µs–437.678 µs | 5 | 200 | 20 | 128,247 | +536 | shared showcase DOM/CSS pass |
+| PHP | GitHub PR review | 2.921 ms | 2.980 ms | 3.025 ms | 2.919 ms | 2.906 ms–2.947 ms | 5 | 100 | 10 | 601,520 | +3,689 | shared showcase DOM/CSS pass |
+| PHP | Sentry logs | 6.127 ms | 6.706 ms | 6.739 ms | 6.120 ms | 6.080 ms–6.570 ms | 5 | 50 | 5 | 875,884 | +24 | shared showcase DOM/CSS pass |
+| PHP | ESPN game page | 284.251 µs | 294.611 µs | 308.226 µs | 286.790 µs | 282.693 µs–292.067 µs | 5 | 200 | 20 | 32,858 | +12 | shared showcase DOM/CSS pass |
+| Askama | Component page | 1.274 µs | 1.310 µs | 1.336 µs | 1.286 µs | 1.236 µs–1.299 µs | 5 | 2000 | 200 | 44,849 | +19,741 | semantic DOM pass |
+| Askama | 1,000-row table | 760.309 µs | 787.403 µs | 804.850 µs | 761.212 µs | 741.649 µs–783.019 µs | 5 | 200 | 20 | 991,007 | +2,498 | semantic DOM pass |
+| Askama | Product grid | 24.591 µs | 25.331 µs | 32.411 µs | 25.033 µs | 24.368 µs–25.367 µs | 5 | 500 | 50 | 285,676 | +768 | semantic DOM pass |
+| Askama | Airbnb landing page | 18.789 µs | 19.770 µs | 25.853 µs | 19.058 µs | 18.323 µs–19.622 µs | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
+| Askama | Nike catalog | 34.235 µs | 37.709 µs | 43.666 µs | 34.693 µs | 33.855 µs–36.154 µs | 5 | 200 | 20 | 128,133 | +422 | shared showcase DOM/CSS pass |
+| Askama | GitHub PR review | 219.999 µs | 240.149 µs | 249.067 µs | 222.404 µs | 218.432 µs–226.420 µs | 5 | 100 | 10 | 601,061 | +3,230 | shared showcase DOM/CSS pass |
+| Askama | Sentry logs | 423.981 µs | 445.071 µs | 455.357 µs | 425.815 µs | 420.646 µs–443.667 µs | 5 | 50 | 5 | 875,885 | +25 | shared showcase DOM/CSS pass |
+| Askama | ESPN game page | 7.559 µs | 8.060 µs | 8.854 µs | 7.676 µs | 7.264 µs–7.627 µs | 5 | 200 | 20 | 32,857 | +11 | shared showcase DOM/CSS pass |
+| MiniJinja | Component page | 56.191 µs | 62.607 µs | 65.636 µs | 57.049 µs | 56.076 µs–58.329 µs | 5 | 2000 | 200 | 44,849 | +19,741 | semantic DOM pass |
+| MiniJinja | 1,000-row table | 2.384 ms | 2.471 ms | 2.505 ms | 2.389 ms | 2.371 ms–2.394 ms | 5 | 200 | 20 | 990,694 | +2,185 | semantic DOM pass |
+| MiniJinja | Product grid | 179.537 µs | 187.683 µs | 197.200 µs | 181.174 µs | 178.862 µs–183.375 µs | 5 | 500 | 50 | 286,828 | +1,920 | semantic DOM pass |
+| MiniJinja | Airbnb landing page | 226.986 µs | 236.298 µs | 251.857 µs | 230.770 µs | 225.679 µs–236.671 µs | 5 | 200 | 20 | 121,952 | +4,776 | shared showcase DOM/CSS pass |
+| MiniJinja | Nike catalog | 555.538 µs | 578.060 µs | 691.135 µs | 561.228 µs | 552.622 µs–570.769 µs | 5 | 200 | 20 | 132,442 | +4,731 | shared showcase DOM/CSS pass |
+| MiniJinja | GitHub PR review | 3.082 ms | 3.112 ms | 3.225 ms | 3.087 ms | 3.071 ms–3.144 ms | 5 | 100 | 10 | 603,225 | +5,394 | shared showcase DOM/CSS pass |
+| MiniJinja | Sentry logs | 6.743 ms | 6.858 ms | 7.040 ms | 6.762 ms | 6.714 ms–6.823 ms | 5 | 50 | 5 | 885,899 | +10,039 | shared showcase DOM/CSS pass |
+| MiniJinja | ESPN game page | 160.031 µs | 167.035 µs | 174.175 µs | 160.480 µs | 157.296 µs–161.358 µs | 5 | 200 | 20 | 33,023 | +177 | shared showcase DOM/CSS pass |
+| Sailfish | Component page | 1.912 µs | 2.017 µs | 2.104 µs | 1.946 µs | 1.885 µs–1.919 µs | 5 | 2000 | 200 | 44,849 | +19,741 | semantic DOM pass |
+| Sailfish | 1,000-row table | 646.124 µs | 676.457 µs | 700.472 µs | 650.384 µs | 640.543 µs–651.129 µs | 5 | 200 | 20 | 990,694 | +2,185 | semantic DOM pass |
+| Sailfish | Product grid | 23.890 µs | 24.773 µs | 31.851 µs | 24.288 µs | 23.736 µs–24.453 µs | 5 | 500 | 50 | 285,868 | +960 | semantic DOM pass |
+| Sailfish | Airbnb landing page | 11.220 µs | 11.778 µs | 15.943 µs | 11.374 µs | 11.160 µs–11.745 µs | 5 | 200 | 20 | 117,812 | +636 | shared showcase DOM/CSS pass |
+| Sailfish | Nike catalog | 16.433 µs | 18.380 µs | 23.459 µs | 17.204 µs | 15.880 µs–17.209 µs | 5 | 200 | 20 | 128,247 | +536 | shared showcase DOM/CSS pass |
+| Sailfish | GitHub PR review | 117.429 µs | 137.584 µs | 146.845 µs | 120.574 µs | 116.953 µs–121.797 µs | 5 | 100 | 10 | 601,520 | +3,689 | shared showcase DOM/CSS pass |
+| Sailfish | Sentry logs | 268.813 µs | 289.897 µs | 304.543 µs | 273.645 µs | 267.979 µs–274.092 µs | 5 | 50 | 5 | 875,884 | +24 | shared showcase DOM/CSS pass |
+| Sailfish | ESPN game page | 4.813 µs | 4.935 µs | 5.338 µs | 4.898 µs | 4.688 µs–4.934 µs | 5 | 200 | 20 | 32,858 | +12 | shared showcase DOM/CSS pass |
+| Leptos | Component page | 18.324 µs | 18.728 µs | 24.816 µs | 18.702 µs | 18.229 µs–18.666 µs | 5 | 2000 | 200 | 25,219 | +111 | semantic DOM pass |
+| Leptos | 1,000-row table | 1.851 ms | 1.886 ms | 1.942 ms | 1.855 ms | 1.846 ms–1.854 ms | 5 | 200 | 20 | 991,512 | +3,003 | semantic DOM pass |
+| Leptos | Product grid | 270.447 µs | 280.702 µs | 293.935 µs | 273.325 µs | 269.808 µs–274.752 µs | 5 | 500 | 50 | 286,063 | +1,155 | semantic DOM pass |
+| Leptos | Airbnb landing page | 96.994 µs | 118.018 µs | 129.504 µs | 99.015 µs | 95.640 µs–100.500 µs | 5 | 200 | 20 | 118,086 | +910 | shared showcase DOM/CSS pass |
+| Leptos | Nike catalog | 182.867 µs | 214.153 µs | 228.682 µs | 189.904 µs | 182.462 µs–190.840 µs | 5 | 200 | 20 | 129,155 | +1,444 | shared showcase DOM/CSS pass |
+| Leptos | GitHub PR review | 853.495 µs | 1.027 ms | 1.065 ms | 877.579 µs | 850.226 µs–877.764 µs | 5 | 100 | 10 | 603,135 | +5,304 | shared showcase DOM/CSS pass |
+| Leptos | Sentry logs | 1.459 ms | 1.535 ms | 1.780 ms | 1.446 ms | 1.427 ms–1.526 ms | 5 | 50 | 5 | 884,362 | +8,502 | shared showcase DOM/CSS pass |
+| Leptos | ESPN game page | 36.037 µs | 40.675 µs | 48.719 µs | 36.092 µs | 35.896 µs–38.116 µs | 5 | 200 | 20 | 33,105 | +259 | shared showcase DOM/CSS pass |
+| Dioxus | Component page | 166.942 µs | 180.047 µs | 192.739 µs | 168.256 µs | 165.384 µs–171.046 µs | 5 | 2000 | 200 | 25,141 | +33 | semantic DOM pass |
+| Dioxus | 1,000-row table | 3.611 ms | 3.793 ms | 3.866 ms | 3.619 ms | 3.507 ms–3.648 ms | 5 | 200 | 20 | 990,695 | +2,186 | semantic DOM pass |
+| Dioxus | Product grid | 452.755 µs | 533.763 µs | 538.577 µs | 467.205 µs | 427.005 µs–454.315 µs | 5 | 500 | 50 | 285,868 | +960 | semantic DOM pass |
+| Dioxus | Airbnb landing page | 935.788 µs | 983.939 µs | 1.071 ms | 941.380 µs | 929.495 µs–961.399 µs | 5 | 200 | 20 | 118,037 | +861 | shared showcase DOM/CSS pass |
+| Dioxus | Nike catalog | 2.353 ms | 2.401 ms | 2.547 ms | 2.357 ms | 2.337 ms–2.753 ms | 5 | 200 | 20 | 128,297 | +586 | shared showcase DOM/CSS pass |
+| Dioxus | GitHub PR review | 17.487 ms | 18.452 ms | 19.136 ms | 17.605 ms | 17.301 ms–18.111 ms | 5 | 100 | 10 | 601,612 | +3,781 | shared showcase DOM/CSS pass |
+| Dioxus | Sentry logs | 24.205 ms | 25.094 ms | 25.731 ms | 24.275 ms | 23.767 ms–25.637 ms | 5 | 50 | 5 | 875,922 | +62 | shared showcase DOM/CSS pass |
+| Dioxus | ESPN game page | 614.994 µs | 636.652 µs | 718.608 µs | 617.147 µs | 603.569 µs–632.755 µs | 5 | 200 | 20 | 32,877 | +31 | shared showcase DOM/CSS pass |
+| Topcoat | Component page | 16.465 µs | 17.163 µs | 21.974 µs | 16.483 µs | 16.394 µs–16.538 µs | 5 | 2000 | 200 | 25,108 | +0 | semantic DOM pass |
+| Topcoat | 1,000-row table | 1.510 ms | 1.805 ms | 1.832 ms | 1.589 ms | 1.501 ms–1.519 ms | 5 | 200 | 20 | 988,509 | +0 | semantic DOM pass |
+| Topcoat | Product grid | 198.871 µs | 206.337 µs | 218.649 µs | 200.807 µs | 197.399 µs–203.341 µs | 5 | 500 | 50 | 284,908 | +0 | semantic DOM pass |
+| Topcoat | Airbnb landing page | 352.283 µs | 382.477 µs | 444.786 µs | 369.417 µs | 347.442 µs–366.026 µs | 5 | 200 | 20 | 117,883 | +707 | shared showcase DOM/CSS pass |
+| Topcoat | Nike catalog | 516.060 µs | 550.242 µs | 625.597 µs | 524.289 µs | 513.019 µs–525.086 µs | 5 | 200 | 20 | 127,822 | +111 | shared showcase DOM/CSS pass |
+| Topcoat | GitHub PR review | 2.733 ms | 3.126 ms | 3.164 ms | 2.806 ms | 2.712 ms–2.837 ms | 5 | 100 | 10 | 598,922 | +1,091 | shared showcase DOM/CSS pass |
+| Topcoat | Sentry logs | 4.663 ms | 5.054 ms | 5.182 ms | 4.730 ms | 4.649 ms–4.707 ms | 5 | 50 | 5 | 875,888 | +28 | shared showcase DOM/CSS pass |
+| Topcoat | ESPN game page | 136.149 µs | 146.928 µs | 154.170 µs | 137.607 µs | 134.181 µs–138.412 µs | 5 | 200 | 20 | 32,868 | +22 | shared showcase DOM/CSS pass |
+| Astro | Component page | 52.454 µs | 93.218 µs | 786.552 µs | 108.169 µs | 51.043 µs–53.282 µs | 5 | 2000 | 200 | 25,108 | +0 | semantic DOM pass |
+| Astro | 1,000-row table | 3.145 ms | 8.102 ms | 11.609 ms | 3.996 ms | 2.981 ms–3.334 ms | 5 | 200 | 20 | 990,507 | +1,998 | semantic DOM pass |
+| Astro | Product grid | 318.490 µs | 1.327 ms | 4.049 ms | 572.372 µs | 303.228 µs–347.246 µs | 5 | 500 | 50 | 285,868 | +960 | semantic DOM pass |
+| Astro | Airbnb landing page | 704.792 µs | 5.764 ms | 8.379 ms | 1.494 ms | 652.273 µs–740.350 µs | 5 | 200 | 20 | 117,707 | +531 | shared showcase DOM/CSS pass |
+| Astro | Nike catalog | 828.800 µs | 4.022 ms | 7.131 ms | 1.334 ms | 811.489 µs–880.231 µs | 5 | 200 | 20 | 128,069 | +358 | shared showcase DOM/CSS pass |
+| Astro | GitHub PR review | 5.854 ms | 14.940 ms | 32.946 ms | 7.529 ms | 5.643 ms–6.176 ms | 5 | 100 | 10 | 601,482 | +3,651 | shared showcase DOM/CSS pass |
+| Astro | Sentry logs | 19.933 ms | 54.173 ms | 79.347 ms | 23.932 ms | 19.510 ms–21.094 ms | 5 | 50 | 5 | 875,869 | +9 | shared showcase DOM/CSS pass |
+| Astro | ESPN game page | 361.797 µs | 4.278 ms | 6.806 ms | 869.915 µs | 344.938 µs–392.441 µs | 5 | 200 | 20 | 32,821 | -25 | shared showcase DOM/CSS pass |
+| SvelteKit | Component page | 12.284 µs | 20.312 µs | 33.487 µs | 34.330 µs | 11.671 µs–12.854 µs | 5 | 2000 | 200 | 25,770 | +662 | semantic DOM pass |
+| SvelteKit | 1,000-row table | 1.878 ms | 6.386 ms | 7.347 ms | 2.840 ms | 1.683 ms–1.975 ms | 5 | 200 | 20 | 1,003,248 | +14,739 | semantic DOM pass |
+| SvelteKit | Product grid | 98.005 µs | 223.898 µs | 3.337 ms | 248.171 µs | 92.293 µs–103.230 µs | 5 | 500 | 50 | 286,476 | +1,568 | semantic DOM pass |
+| SvelteKit | Airbnb landing page | 103.227 µs | 227.604 µs | 4.188 ms | 304.613 µs | 93.775 µs–122.483 µs | 5 | 200 | 20 | 119,786 | +2,610 | shared showcase DOM/CSS pass |
+| SvelteKit | Nike catalog | 162.778 µs | 727.517 µs | 4.338 ms | 318.868 µs | 155.649 µs–165.676 µs | 5 | 200 | 20 | 147,261 | +19,550 | shared showcase DOM/CSS pass |
+| SvelteKit | GitHub PR review | 838.015 µs | 4.325 ms | 7.572 ms | 1.734 ms | 795.917 µs–895.005 µs | 5 | 100 | 10 | 675,254 | +77,423 | shared showcase DOM/CSS pass |
+| SvelteKit | Sentry logs | 3.334 ms | 8.514 ms | 13.400 ms | 4.182 ms | 3.052 ms–3.580 ms | 5 | 50 | 5 | 1,118,556 | +242,696 | shared showcase DOM/CSS pass |
+| SvelteKit | ESPN game page | 60.261 µs | 148.458 µs | 5.118 ms | 211.324 µs | 54.704 µs–62.526 µs | 5 | 200 | 20 | 36,201 | +3,355 | shared showcase DOM/CSS pass |
+| Next.js | Component page | 78.827 µs | 151.657 µs | 2.914 ms | 166.530 µs | 75.477 µs–81.975 µs | 5 | 2000 | 200 | 25,201 | +93 | semantic DOM pass |
+| Next.js | 1,000-row table | 6.026 ms | 21.178 ms | 32.556 ms | 9.229 ms | 5.857 ms–6.327 ms | 5 | 200 | 20 | 990,694 | +2,185 | semantic DOM pass |
+| Next.js | Product grid | 480.154 µs | 2.466 ms | 5.192 ms | 861.036 µs | 470.260 µs–525.462 µs | 5 | 500 | 50 | 285,868 | +960 | semantic DOM pass |
+| Next.js | Airbnb landing page | 715.056 µs | 6.833 ms | 36.985 ms | 2.533 ms | 630.665 µs–749.991 µs | 5 | 200 | 20 | 117,862 | +686 | shared showcase DOM/CSS pass |
+| Next.js | Nike catalog | 778.889 µs | 7.173 ms | 32.096 ms | 2.424 ms | 727.062 µs–884.494 µs | 5 | 200 | 20 | 128,853 | +1,142 | shared showcase DOM/CSS pass |
+| Next.js | GitHub PR review | 3.950 ms | 16.919 ms | 50.638 ms | 6.542 ms | 3.652 ms–5.254 ms | 5 | 100 | 10 | 601,633 | +3,802 | shared showcase DOM/CSS pass |
+| Next.js | Sentry logs | 11.826 ms | 58.098 ms | 93.078 ms | 22.409 ms | 11.406 ms–14.721 ms | 5 | 50 | 5 | 875,888 | +28 | shared showcase DOM/CSS pass |
+| Next.js | ESPN game page | 344.382 µs | 5.734 ms | 12.580 ms | 1.299 ms | 321.266 µs–367.202 µs | 5 | 200 | 20 | 33,334 | +488 | shared showcase DOM/CSS pass |
+| Exact | Component page | 5.740 ms | 19.745 ms | 30.139 ms | 8.136 ms | 5.701 ms–5.793 ms | 5 | 2000 | 200 | 34,637 | +9,529 | adapted content and styles pass |
+| Exact | 1,000-row table | 157.904 ms | 658.040 ms | 864.898 ms | 242.891 ms | 156.217 ms–162.537 ms | 5 | 200 | 20 | 1,025,844 | +37,335 | adapted content and styles pass |
+| Exact | Product grid | 18.071 ms | 66.048 ms | 95.818 ms | 24.259 ms | 17.870 ms–18.435 ms | 5 | 500 | 50 | 261,879 | -23,029 | adapted content and styles pass |
+| Exact | Airbnb landing page | 64.586 ms | 171.842 ms | 242.723 ms | 80.669 ms | 63.285 ms–66.976 ms | 5 | 200 | 20 | 634,312 | +517,136 | adapted business content and compiled native styles pass |
+| Exact | Nike catalog | 105.795 ms | 292.189 ms | 386.391 ms | 133.914 ms | 104.172 ms–108.003 ms | 5 | 200 | 20 | 666,162 | +538,451 | adapted business content and compiled native styles pass |
+| Exact | GitHub PR review | 483.244 ms | 1372.147 ms | 1593.053 ms | 624.531 ms | 473.490 ms–501.192 ms | 5 | 100 | 10 | 2,187,104 | +1,589,273 | adapted business content and compiled native styles pass |
+| Exact | Sentry logs | 1510.510 ms | 5464.659 ms | 6899.537 ms | 2136.482 ms | 1470.610 ms–1532.905 ms | 5 | 50 | 5 | 8,959,674 | +8,083,814 | adapted business content and compiled native styles pass |
+| Exact | ESPN game page | 46.260 ms | 135.810 ms | 196.304 ms | 59.051 ms | 45.874 ms–47.887 ms | 5 | 200 | 20 | 477,355 | +444,509 | adapted business content and compiled native styles pass |
 
 ### Tail observations
 
 The report flags every cell whose process-median P95 is at least 3× its P50:
 
-- Marko's 1,000-row table P95 was 3.03× its P50 (4.539 ms versus 1.497 ms).
-- Marko's airbnb landing page P95 was 18.7× its P50 (3.415 ms versus 182.414 µs).
-- Marko's nike catalog P95 was 15.4× its P50 (3.519 ms versus 228.677 µs).
-- React's component page P95 was 6.68× its P50 (589.357 µs versus 88.166 µs).
-- React's product grid P95 was 7.29× its P50 (3.253 ms versus 445.986 µs).
-- React's airbnb landing page P95 was 10.9× its P50 (6.698 ms versus 611.748 µs).
-- React's nike catalog P95 was 10.5× its P50 (6.975 ms versus 665.946 µs).
-- React's github pr review P95 was 4.93× its P50 (17.741 ms versus 3.596 ms).
-- React's sentry logs P95 was 4.80× its P50 (51.929 ms versus 10.811 ms).
-- React's espn game page P95 was 17.3× its P50 (4.661 ms versus 269.380 µs).
-- Vue's 1,000-row table P95 was 3.12× its P50 (5.114 ms versus 1.638 ms).
-- Vue's product grid P95 was 3.90× its P50 (367.617 µs versus 94.150 µs).
-- Vue's nike catalog P95 was 16.3× its P50 (2.114 ms versus 129.591 µs).
-- Vue's github pr review P95 was 9.61× its P50 (10.924 ms versus 1.137 ms).
-- Svelte's component page P95 was 3.07× its P50 (28.039 µs versus 9.133 µs).
-- Svelte's 1,000-row table P95 was 3.35× its P50 (5.095 ms versus 1.520 ms).
-- Svelte's nike catalog P95 was 7.32× its P50 (1.023 ms versus 139.864 µs).
-- Svelte's github pr review P95 was 4.53× its P50 (3.729 ms versus 823.061 µs).
-- jte's 1,000-row table P95 was 3.18× its P50 (21.638 ms versus 6.805 ms).
-- jte's product grid P95 was 5.93× its P50 (3.774 ms versus 636.917 µs).
-- jte's airbnb landing page P95 was 14.8× its P50 (2.168 ms versus 146.475 µs).
-- jte's nike catalog P95 was 12.2× its P50 (3.375 ms versus 276.816 µs).
-- jte's github pr review P95 was 3.55× its P50 (7.710 ms versus 2.170 ms).
-- Rocker's product grid P95 was 5.34× its P50 (4.150 ms versus 776.931 µs).
-- Rocker's airbnb landing page P95 was 8.48× its P50 (4.344 ms versus 512.025 µs).
-- Rocker's nike catalog P95 was 6.15× its P50 (4.456 ms versus 724.950 µs).
-- Rocker's espn game page P95 was 16.8× its P50 (4.385 ms versus 260.401 µs).
-- Handlebars's product grid P95 was 3.03× its P50 (665.733 µs versus 220.064 µs).
-- Handlebars's airbnb landing page P95 was 6.04× its P50 (3.088 ms versus 511.512 µs).
-- Handlebars's nike catalog P95 was 4.19× its P50 (4.353 ms versus 1.040 ms).
-- Handlebars's sentry logs P95 was 3.38× its P50 (49.254 ms versus 14.553 ms).
-- Handlebars's espn game page P95 was 6.13× its P50 (2.273 ms versus 370.586 µs).
-- Astro's product grid P95 was 3.90× its P50 (1.174 ms versus 301.166 µs).
-- Astro's airbnb landing page P95 was 8.94× its P50 (5.651 ms versus 631.740 µs).
-- Astro's nike catalog P95 was 4.93× its P50 (3.965 ms versus 803.633 µs).
-- Astro's espn game page P95 was 13.9× its P50 (4.673 ms versus 336.909 µs).
-- SvelteKit's 1,000-row table P95 was 3.17× its P50 (5.114 ms versus 1.612 ms).
-- SvelteKit's nike catalog P95 was 3.80× its P50 (596.396 µs versus 156.986 µs).
-- SvelteKit's github pr review P95 was 5.24× its P50 (4.284 ms versus 817.787 µs).
-- Next.js's 1,000-row table P95 was 3.83× its P50 (20.693 ms versus 5.409 ms).
-- Next.js's product grid P95 was 5.63× its P50 (2.552 ms versus 453.313 µs).
-- Next.js's airbnb landing page P95 was 9.74× its P50 (5.890 ms versus 604.551 µs).
-- Next.js's nike catalog P95 was 9.88× its P50 (6.832 ms versus 691.370 µs).
-- Next.js's github pr review P95 was 4.59× its P50 (17.269 ms versus 3.766 ms).
-- Next.js's sentry logs P95 was 5.02× its P50 (54.700 ms versus 10.903 ms).
-- Next.js's espn game page P95 was 17.9× its P50 (5.447 ms versus 303.911 µs).
-- Exact's component page P95 was 3.29× its P50 (18.515 ms versus 5.634 ms).
-- Exact's 1,000-row table P95 was 4.34× its P50 (664.938 ms versus 153.239 ms).
-- Exact's product grid P95 was 3.65× its P50 (64.225 ms versus 17.589 ms).
-- Exact's sentry logs P95 was 3.67× its P50 (5401.418 ms versus 1470.205 ms).
+- Marko's 1,000-row table P95 was 3.23× its P50 (5.169 ms versus 1.599 ms).
+- Marko's airbnb landing page P95 was 19.3× its P50 (3.470 ms versus 179.353 µs).
+- Marko's nike catalog P95 was 19.5× its P50 (4.709 ms versus 241.448 µs).
+- React's component page P95 was 7.15× its P50 (637.001 µs versus 89.059 µs).
+- React's product grid P95 was 6.58× its P50 (3.193 ms versus 484.904 µs).
+- React's airbnb landing page P95 was 9.94× its P50 (6.583 ms versus 662.311 µs).
+- React's nike catalog P95 was 9.55× its P50 (6.842 ms versus 716.125 µs).
+- React's github pr review P95 was 4.79× its P50 (19.007 ms versus 3.965 ms).
+- React's sentry logs P95 was 4.29× its P50 (50.932 ms versus 11.882 ms).
+- React's espn game page P95 was 15.5× its P50 (4.693 ms versus 302.354 µs).
+- Vue's nike catalog P95 was 23.2× its P50 (3.116 ms versus 134.094 µs).
+- Vue's github pr review P95 was 9.65× its P50 (12.072 ms versus 1.251 ms).
+- Svelte's 1,000-row table P95 was 3.66× its P50 (6.217 ms versus 1.700 ms).
+- Svelte's nike catalog P95 was 7.09× its P50 (1.019 ms versus 143.746 µs).
+- Svelte's github pr review P95 was 5.01× its P50 (4.310 ms versus 860.570 µs).
+- jte's product grid P95 was 5.84× its P50 (3.757 ms versus 643.677 µs).
+- jte's airbnb landing page P95 was 21.1× its P50 (3.164 ms versus 149.944 µs).
+- jte's nike catalog P95 was 11.3× its P50 (3.386 ms versus 298.633 µs).
+- jte's github pr review P95 was 3.24× its P50 (8.314 ms versus 2.566 ms).
+- Rocker's product grid P95 was 5.36× its P50 (4.140 ms versus 772.755 µs).
+- Rocker's airbnb landing page P95 was 8.54× its P50 (4.473 ms versus 523.801 µs).
+- Rocker's nike catalog P95 was 6.52× its P50 (4.428 ms versus 679.153 µs).
+- Rocker's espn game page P95 was 15.4× its P50 (4.536 ms versus 294.587 µs).
+- Handlebars's airbnb landing page P95 was 6.58× its P50 (3.521 ms versus 535.067 µs).
+- Handlebars's nike catalog P95 was 3.84× its P50 (4.331 ms versus 1.129 ms).
+- Handlebars's sentry logs P95 was 3.13× its P50 (51.913 ms versus 16.583 ms).
+- Handlebars's espn game page P95 was 6.30× its P50 (2.618 ms versus 415.566 µs).
+- Astro's product grid P95 was 4.17× its P50 (1.327 ms versus 318.490 µs).
+- Astro's airbnb landing page P95 was 8.18× its P50 (5.764 ms versus 704.792 µs).
+- Astro's nike catalog P95 was 4.85× its P50 (4.022 ms versus 828.800 µs).
+- Astro's espn game page P95 was 11.8× its P50 (4.278 ms versus 361.797 µs).
+- SvelteKit's 1,000-row table P95 was 3.40× its P50 (6.386 ms versus 1.878 ms).
+- SvelteKit's nike catalog P95 was 4.47× its P50 (727.517 µs versus 162.778 µs).
+- SvelteKit's github pr review P95 was 5.16× its P50 (4.325 ms versus 838.015 µs).
+- Next.js's 1,000-row table P95 was 3.51× its P50 (21.178 ms versus 6.026 ms).
+- Next.js's product grid P95 was 5.14× its P50 (2.466 ms versus 480.154 µs).
+- Next.js's airbnb landing page P95 was 9.56× its P50 (6.833 ms versus 715.056 µs).
+- Next.js's nike catalog P95 was 9.21× its P50 (7.173 ms versus 778.889 µs).
+- Next.js's github pr review P95 was 4.28× its P50 (16.919 ms versus 3.950 ms).
+- Next.js's sentry logs P95 was 4.91× its P50 (58.098 ms versus 11.826 ms).
+- Next.js's espn game page P95 was 16.6× its P50 (5.734 ms versus 344.382 µs).
+- Exact's component page P95 was 3.44× its P50 (19.745 ms versus 5.740 ms).
+- Exact's 1,000-row table P95 was 4.17× its P50 (658.040 ms versus 157.904 ms).
+- Exact's product grid P95 was 3.65× its P50 (66.048 ms versus 18.071 ms).
+- Exact's sentry logs P95 was 3.62× its P50 (5464.659 ms versus 1510.510 ms).
 
 ### Parity
 
@@ -387,14 +392,14 @@ Chromium parses every untimed dump. The gate requires identical elements, non-cl
 
 | Workload | Canonical DOM SHA-256 | Exact-byte matches |
 | --- | --- | ---: |
-| Component page | `43c50a97024231d49639400a5bfb18df7dbe5e94068cd42a732cea26ed0188b4` | 7/21 |
-| 1,000-row table | `ba9bb6481cefab9898ff8c7d6c31405f3379c3ddaede2690e5c70ef46473356b` | 2/21 |
-| Product grid | `5c89ccf8708043183838767b4bf61a68d9afc8bbf78830dc8886a851be162cfe` | 2/21 |
-| Airbnb landing page | `2dcff4a961e752772ab464d4472f2ac158e9be0a13bcdf6add9462fb60325b56` | 1/21 |
-| Nike catalog | `45c5220d4bc5999001d33a0cb1970d5e6682454c6557b6ea1c6deb38e86b8ce3` | 1/21 |
-| GitHub PR review | `26f3cfd6b1d9f0f0d4c3903f5d0acd999b8c2fbba03d146a12c51ddc7eb4f581` | 1/21 |
-| Sentry logs | `cb883e069423fa107f03a276629a1b3bcfe9eca728f7a1ee274999d83dd7ab49` | 1/21 |
-| ESPN game page | `74b37bf1d8c5744d552f3ca62b938c2398a2d37d2f6f8fb7aff57b813def92fd` | 1/21 |
+| Component page | `43c50a97024231d49639400a5bfb18df7dbe5e94068cd42a732cea26ed0188b4` | 7/22 |
+| 1,000-row table | `ba9bb6481cefab9898ff8c7d6c31405f3379c3ddaede2690e5c70ef46473356b` | 2/22 |
+| Product grid | `5c89ccf8708043183838767b4bf61a68d9afc8bbf78830dc8886a851be162cfe` | 2/22 |
+| Airbnb landing page | `2dcff4a961e752772ab464d4472f2ac158e9be0a13bcdf6add9462fb60325b56` | 1/22 |
+| Nike catalog | `45c5220d4bc5999001d33a0cb1970d5e6682454c6557b6ea1c6deb38e86b8ce3` | 1/22 |
+| GitHub PR review | `26f3cfd6b1d9f0f0d4c3903f5d0acd999b8c2fbba03d146a12c51ddc7eb4f581` | 1/22 |
+| Sentry logs | `cb883e069423fa107f03a276629a1b3bcfe9eca728f7a1ee274999d83dd7ab49` | 1/22 |
+| ESPN game page | `74b37bf1d8c5744d552f3ca62b938c2398a2d37d2f6f8fb7aff57b813def92fd` | 1/22 |
 
 ### Renderer and runtime versions
 
@@ -413,6 +418,7 @@ Chromium parses every untimed dump. The gate requires identical elements, non-cl
 | Jinja2 | 3.1.6 / Python 3.13.18 |
 | PHP | PHP 8.3.6 (cli) (built: Nov 18 2026 23:42:07) (NTS) |
 | Askama | 0.15.6 / rustc 1.95.0 (59807616e 2026-04-14) |
+| MiniJinja | 3.1.0 / rustc 1.95.0 (59807616e 2026-04-14) |
 | Sailfish | 0.10.2 / rustc 1.95.0 (59807616e 2026-04-14) |
 | Leptos | 0.7.8 / rustc 1.95.0 (59807616e 2026-04-14) |
 | Dioxus | 0.6.3 + dioxus-ssr 0.6.2 / rustc 1.95.0 (59807616e 2026-04-14) |
@@ -452,17 +458,17 @@ Full commands recorded by the capture:
 
 ### Raw and related evidence
 
-- [Per-process summaries](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-11-25T08-06-25-695Z-cd348917/process-summaries.json.gz)
+- [Per-process summaries](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-12-01T18-34-02-000Z-a1547c47/process-summaries.json.gz)
 - [Result-table migration map](../../benchmarks/rendering/MIGRATION.md)
-- [Exact adapted cards stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-11-25T08-06-25-695Z-cd348917/cards-exact.css)
-- [Exact adapted table stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-11-25T08-06-25-695Z-cd348917/table-exact.css)
-- [Exact adapted products stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-11-25T08-06-25-695Z-cd348917/products-exact.css)
-- [Exact adapted airbnb-home stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-11-25T08-06-25-695Z-cd348917/airbnb-home-exact.css)
-- [Exact adapted nike-catalog stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-11-25T08-06-25-695Z-cd348917/nike-catalog-exact.css)
-- [Exact adapted github-pr stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-11-25T08-06-25-695Z-cd348917/github-pr-exact.css)
-- [Exact adapted sentry-otel stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-11-25T08-06-25-695Z-cd348917/sentry-otel-exact.css)
-- [Exact adapted espn stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-11-25T08-06-25-695Z-cd348917/espn-exact.css)
-- [Unchanged fixture admission checks](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-11-25T08-06-25-695Z-cd348917/admissions.json)
+- [Exact adapted cards stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-12-01T18-34-02-000Z-a1547c47/cards-exact.css)
+- [Exact adapted table stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-12-01T18-34-02-000Z-a1547c47/table-exact.css)
+- [Exact adapted products stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-12-01T18-34-02-000Z-a1547c47/products-exact.css)
+- [Exact adapted airbnb-home stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-12-01T18-34-02-000Z-a1547c47/airbnb-home-exact.css)
+- [Exact adapted nike-catalog stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-12-01T18-34-02-000Z-a1547c47/nike-catalog-exact.css)
+- [Exact adapted github-pr stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-12-01T18-34-02-000Z-a1547c47/github-pr-exact.css)
+- [Exact adapted sentry-otel stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-12-01T18-34-02-000Z-a1547c47/sentry-otel-exact.css)
+- [Exact adapted espn stylesheet](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-12-01T18-34-02-000Z-a1547c47/espn-exact.css)
+- [Unchanged fixture admission checks](../../benchmarks/rendering/results/raw/canonical-ssr-v1-2026-12-01T18-34-02-000Z-a1547c47/admissions.json)
 
 Allocation measurements and construction-path controls remain separate from this renderer scoreboard. See the [engineering report](engineering.md) and [mechanism-specific notes](../engineering/README.md).
 

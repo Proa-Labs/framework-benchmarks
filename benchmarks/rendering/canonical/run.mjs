@@ -488,6 +488,7 @@ async function parityGate(temporaryDirectory, activeWorkloads = workloads) {
             : [
                   "proa",
                   "askama",
+                  "minijinja",
                   "sailfish",
                   "leptos",
                   "dioxus",
@@ -1062,6 +1063,7 @@ function metadata(capturedAt, fingerprint, browserVersion) {
       Jinja2: `${jinja} / ${python}`,
       PHP: php,
       Askama: `${cargoPackage("askama").version} / ${rust}`,
+      MiniJinja: `${cargoPackage("minijinja").version} / ${rust}`,
       Sailfish: `${cargoPackage("sailfish").version} / ${rust}`,
       Leptos: `${cargoPackage("leptos").version} / ${rust}`,
       Dioxus: `${cargoPackage("dioxus").version} + dioxus-ssr ${

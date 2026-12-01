@@ -21,6 +21,7 @@ const value = (key) => {
 const nativeRust = new Set([
   "proa",
   "askama",
+  "minijinja",
   "sailfish",
   "leptos",
   "dioxus",

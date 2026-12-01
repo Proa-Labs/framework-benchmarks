@@ -1,6 +1,7 @@
 //! Shared prepared showcase data. Every measured backend executes native code
 //! generated from the same fixed layout, branches and collection records.
-use serde::Deserialize;
+use minijinja::{context, value::Serde, Environment, UndefinedBehavior};
+use serde::{Deserialize, Serialize};
 
 pub const IDS: [&str; 5] = [
     "airbnb-home",
@@ -9,7 +10,7 @@ pub const IDS: [&str; 5] = [
     "sentry-otel",
     "espn",
 ];
-#[derive(Debug)]
+#[derive(Debug, Serialize)]
 pub struct Data {
     pub texts: Vec<String>,
     pub groups: Vec<Vec<&'static Data>>,
@@ -122,6 +123,28 @@ pub fn prepare_with_probe(id: &str, probe: &str) -> Fixture {
     }
 }
 include!(concat!(env!("OUT_DIR"), "/showcase_generated.rs"));
+
+pub fn prepare_minijinja<'env>(
+    environment: &'env mut Environment<'static>,
+    id: &str,
+    data: &'static Data,
+    request: &str,
+) -> impl Fn() -> String + use<'env> {
+    let (_, source, styles) = MINIJINJA_TEMPLATES
+        .iter()
+        .find(|(name, _, _)| *name == id)
+        .expect("unknown MiniJinja showcase fixture");
+    environment.set_undefined_behavior(UndefinedBehavior::Strict);
+    let template = environment
+        .template_from_named_str("showcase.html", source)
+        .expect("compile MiniJinja showcase template");
+    let context = context! { data => Serde(data), request => request, styles => Serde(styles) };
+    move || {
+        template
+            .render(context.clone())
+            .expect("render MiniJinja showcase")
+    }
+}
 
 pub fn render_proa(id: &str, data: &'static Data, request: &str) -> proa_core::RenderBuffer {
     match id {

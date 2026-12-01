@@ -7,11 +7,11 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateProaRenderRun } from "../../benchmarks/rendering/canonical/render-contract.mjs";
 import { validateCanonicalResult } from "../../benchmarks/rendering/canonical/report.mjs";
-import roster from "../../benchmarks/rendering/canonical/roster.json" with {
+import currentRoster from "../../benchmarks/rendering/canonical/roster.json" with {
   type: "json",
 };
 import { renderingSourceFiles } from "../../benchmarks/rendering/canonical/source_fingerprint.mjs";
-import workloadManifest from "../../benchmarks/rendering/canonical/workloads.json" with {
+import currentWorkloads from "../../benchmarks/rendering/canonical/workloads.json" with {
   type: "json",
 };
 import { summarize } from "../stats.mjs";
@@ -30,7 +30,14 @@ const profile = (h) => [
 ];
 const digest = (path) =>
   createHash("sha256").update(readFileSync(path)).digest("hex");
-export function mergeRenderingShards(entries, { aggregateId } = {}) {
+export function mergeRenderingShards(
+  entries,
+  {
+    aggregateId,
+    contract = { roster: currentRoster, workloads: currentWorkloads },
+  } = {},
+) {
+  const { roster, workloads: workloadManifest } = contract;
   assert.equal(
     entries.length,
     workloadManifest.workloads.length,
@@ -225,7 +232,7 @@ export function mergeRenderingShards(entries, { aggregateId } = {}) {
       ...first.limitations.filter(
         (s) => !s.startsWith("This capture describes one machine"),
       ),
-      "Each workload compares all 21 renderers sequentially on one isolated physical GCP C4 host. Workloads use matching hardware/OS profiles on separate hosts; see workloadCaptures for their identities and dates.",
+      `Each workload compares all ${roster.renderers.length} renderers sequentially on one isolated physical GCP C4 host. Workloads use matching hardware/OS profiles on separate hosts; see workloadCaptures for their identities and dates.`,
       "Peak RSS is the OS native-process lifetime high-water mark, including startup, prepared data, template initialization, warmup, rendering and output verification/destruction. It is not allocation per render. Each headline is the median of five independent process peaks.",
     ],
     raw_artifacts: [
@@ -302,10 +309,10 @@ export function retainRenderingShards(root, paths) {
   return result;
 }
 
-export function verifyRenderingShardEvidence(result, directory) {
+export function verifyRenderingShardEvidence(result, directory, contract) {
   if (result.host.campaignProtocol !== "per-workload-render-host-v1") return;
   assert.match(result.capture_id, /^[a-zA-Z0-9-]+$/);
-  const entries = workloadManifest.workloads.map(({ id }) => {
+  const entries = contract.workloads.workloads.map(({ id }) => {
     const proof = result.workloadCaptures[id];
     const artifact = `raw/${result.capture_id}/shards/${id}.json.gz`;
     assert.equal(proof.artifact, artifact);
@@ -321,6 +328,7 @@ export function verifyRenderingShardEvidence(result, directory) {
   });
   const expected = mergeRenderingShards(entries, {
     aggregateId: result.capture_id,
+    contract,
   });
   for (const key of [
     "status",

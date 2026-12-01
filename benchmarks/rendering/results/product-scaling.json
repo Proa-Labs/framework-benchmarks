@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
   "benchmark_version": "product-scaling-v1",
-  "capture_id": "product-scaling-v1-2026-11-25T08-46-19-059Z-814b6390",
+  "capture_id": "product-scaling-v1-2026-12-01T19-15-24-645Z-5306173f",
   "capture_kind": "engineering",
   "status": "pass",
-  "captured_at": "2026-11-25T08:46:19.059Z",
-  "completed_at": "2026-11-25T08:52:27.522Z",
+  "captured_at": "2026-12-01T19:15:24.645Z",
+  "completed_at": "2026-12-01T19:21:45.533Z",
   "host": {
-    "machineId": "c6b7f93f0887d2eccf739195441b0249b15f993a346b884066a5f637fedce223",
-    "campaignId": "publication-38e9a0ce-2440-4415-b8a7-5b845ab38200",
+    "machineId": "d1f730eaffea9a1f82da06a7360af38e18dab3370970dcb1ebd53cdd2f4c423f",
+    "campaignId": "publication-590f48f0-18e3-43f3-9011-a99baf564998",
     "campaignProtocol": "per-suite-host-v1",
     "machineClass": "c4-standard-16-lssd",
-    "sourceRevision": "7cc21f85d34bd52785a6607d576fe196023ba159",
-    "nodeName": "gke-proa-ci-runners-c4-7003fc0e-5gdq",
+    "sourceRevision": "3c9e5fe804edd2207643f4039a80458a30ad0ec1",
+    "nodeName": "gke-proa-ci-runners-c4-7003fc0e-j2v5",
     "platform": "linux",
     "release": "6.12.105+",
     "arch": "x64",
     "cpuModel": "Intel(R) Xeon(R) 6985P-C CPU @ 2.30GHz",
     "logicalCpuCount": 16,
-    "totalMemoryBytes": 63200768000,
+    "totalMemoryBytes": 63200763904,
     "node": "v26.3.0",
     "javascriptRuntime": "Bun 1.4.2",
     "serverCpuAffinity": "0",
     "cpu_model": "Intel(R) Xeon(R) 6985P-C CPU @ 2.30GHz",
-    "cloud": "GCP C4 c4-standard-16-lssd · gke-proa-ci-runners-c4-7003fc0e-5gdq · isolated node",
+    "cloud": "GCP C4 c4-standard-16-lssd · gke-proa-ci-runners-c4-7003fc0e-j2v5 · isolated node",
     "server_cpu_affinity": "0",
     "logical_cpus": 16,
-    "memory_bytes": 63200768000,
+    "memory_bytes": 63200763904,
     "architecture": "x64",
     "os_name": "linux",
     "os_release": "6.12.105+"
@@ -100,6 +100,11 @@
     {
       "id": "askama",
       "label": "Askama",
+      "language": "Rust"
+    },
+    {
+      "id": "minijinja",
+      "label": "MiniJinja",
       "language": "Rust"
     },
     {
@@ -483,6 +488,32 @@
         "byte_equal_to_proa": false
       }
     },
+    "minijinja": {
+      "12": {
+        "status": "pass",
+        "mode": "semantic DOM",
+        "canonical_sha256": "cedfa2bdfa342851075aad871140281e8e7bb9a12063db87be58c2150c06a9b8",
+        "output_bytes": 36002,
+        "payload_delta_bytes": 240,
+        "byte_equal_to_proa": false
+      },
+      "96": {
+        "status": "pass",
+        "mode": "semantic DOM",
+        "canonical_sha256": "5c89ccf8708043183838767b4bf61a68d9afc8bbf78830dc8886a851be162cfe",
+        "output_bytes": 286828,
+        "payload_delta_bytes": 1920,
+        "byte_equal_to_proa": false
+      },
+      "768": {
+        "status": "pass",
+        "mode": "semantic DOM",
+        "canonical_sha256": "c017778d3d9d5022c3794d0b82b45ff76397ec774f7b84088c2d9ce6c43adaf9",
+        "output_bytes": 2294076,
+        "payload_delta_bytes": 15360,
+        "byte_equal_to_proa": false
+      }
+    },
     "sailfish": {
       "12": {
         "status": "pass",
@@ -710,12 +741,12 @@
   "measurements": {
     "proa": {
       "12": {
-        "p50_us": 1.389,
-        "p95_us": 1.4440000000000002,
-        "p99_us": 1.4810100000000002,
-        "mean_us": 1.4055639999999907,
-        "process_p50_min_us": 1.375,
-        "process_p50_max_us": 1.409,
+        "p50_us": 1.434,
+        "p95_us": 1.5010499999999998,
+        "p99_us": 1.64112,
+        "mean_us": 1.4651130000000006,
+        "process_p50_min_us": 1.3820000000000001,
+        "process_p50_max_us": 1.8675,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -725,23 +756,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 2899968,
+          "peak_rss_bytes": 3567616,
           "process_peak_rss_bytes": [
-            2895872,
-            2899968,
-            2945024,
-            2990080,
-            2813952
+            3477504,
+            3571712,
+            3502080,
+            3567616,
+            3567616
           ]
         }
       },
       "96": {
-        "p50_us": 10.254999999999999,
-        "p95_us": 10.4843,
-        "p99_us": 15.542229999999998,
-        "mean_us": 10.391632,
-        "process_p50_min_us": 10.2455,
-        "process_p50_max_us": 10.9245,
+        "p50_us": 10.2425,
+        "p95_us": 10.462100000000001,
+        "p99_us": 14.44240999999999,
+        "mean_us": 10.376061999999997,
+        "process_p50_min_us": 10.139999999999999,
+        "process_p50_max_us": 10.2865,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -751,23 +782,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 3424256,
+          "peak_rss_bytes": 3932160,
           "process_peak_rss_bytes": [
-            3473408,
-            3477504,
-            3407872,
-            3424256,
-            3395584
+            3948544,
+            3846144,
+            3948544,
+            3932160,
+            3903488
           ]
         }
       },
       "768": {
-        "p50_us": 222.147,
-        "p95_us": 334.5094,
-        "p99_us": 354.7118100000002,
-        "mean_us": 218.1752999999999,
-        "process_p50_min_us": 221.0475,
-        "process_p50_max_us": 226.1415,
+        "p50_us": 224.6655,
+        "p95_us": 335.3267,
+        "p99_us": 347.6991500000006,
+        "mean_us": 219.12011,
+        "process_p50_min_us": 221.83749999999998,
+        "process_p50_max_us": 235.08499999999998,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -777,25 +808,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 7614464,
+          "peak_rss_bytes": 7995392,
           "process_peak_rss_bytes": [
-            7651328,
-            7614464,
-            7438336,
-            7708672,
-            7520256
+            7995392,
+            7897088,
+            7970816,
+            8146944,
+            7995392
           ]
         }
       }
     },
     "marko": {
       "12": {
-        "p50_us": 17.636000000000003,
-        "p95_us": 28.975949999999997,
-        "p99_us": 52.50219999999997,
-        "mean_us": 44.8919495,
-        "process_p50_min_us": 17.0015,
-        "process_p50_max_us": 18.2675,
+        "p50_us": 18.0845,
+        "p95_us": 29.6883,
+        "p99_us": 56.54422,
+        "mean_us": 42.967332999999996,
+        "process_p50_min_us": 17.802500000000002,
+        "process_p50_max_us": 18.563499999999998,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -805,23 +836,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 121065472,
+          "peak_rss_bytes": 122585088,
           "process_peak_rss_bytes": [
-            120131584,
-            120672256,
-            121065472,
-            122089472,
-            121716736
+            120541184,
+            121925632,
+            124076032,
+            122585088,
+            123068416
           ]
         }
       },
       "96": {
-        "p50_us": 112.505,
-        "p95_us": 202.16354999999984,
-        "p99_us": 3168.84622,
-        "mean_us": 203.85744799999995,
-        "process_p50_min_us": 111.3015,
-        "process_p50_max_us": 123.259,
+        "p50_us": 117.722,
+        "p95_us": 202.59849999999992,
+        "p99_us": 3180.8827999999985,
+        "mean_us": 213.010066,
+        "process_p50_min_us": 114.2215,
+        "process_p50_max_us": 123.9425,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -831,23 +862,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 121733120,
+          "peak_rss_bytes": 122089472,
           "process_peak_rss_bytes": [
-            123682816,
-            123256832,
-            121085952,
-            120311808,
-            121733120
+            122089472,
+            122114048,
+            120942592,
+            121462784,
+            122286080
           ]
         }
       },
       "768": {
-        "p50_us": 905.5345,
-        "p95_us": 4047.225449999999,
-        "p99_us": 7881.060530000028,
-        "mean_us": 1466.4678999999999,
-        "process_p50_min_us": 842.865,
-        "process_p50_max_us": 950.403,
+        "p50_us": 925.1514999999999,
+        "p95_us": 4345.5636,
+        "p99_us": 7456.094120000042,
+        "mean_us": 1552.7201100000002,
+        "process_p50_min_us": 872.0145,
+        "process_p50_max_us": 957.328,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -857,25 +888,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 140193792,
+          "peak_rss_bytes": 140144640,
           "process_peak_rss_bytes": [
-            133959680,
-            140251136,
-            140193792,
-            135098368,
-            141021184
+            138346496,
+            140144640,
+            142110720,
+            138960896,
+            142729216
           ]
         }
       }
     },
     "react": {
       "12": {
-        "p50_us": 62.9415,
-        "p95_us": 112.15749999999998,
-        "p99_us": 3584.479899999999,
-        "mean_us": 182.60414400000005,
-        "process_p50_min_us": 61.206,
-        "process_p50_max_us": 65.024,
+        "p50_us": 62.340500000000006,
+        "p95_us": 136.05084999999994,
+        "p99_us": 3019.9607499999993,
+        "mean_us": 159.1858310000001,
+        "process_p50_min_us": 61.3815,
+        "process_p50_max_us": 63.299499999999995,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -885,23 +916,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 91623424,
+          "peak_rss_bytes": 89706496,
           "process_peak_rss_bytes": [
-            91357184,
-            91623424,
-            89841664,
-            93888512,
-            92942336
+            90529792,
+            89944064,
+            87547904,
+            86327296,
+            89706496
           ]
         }
       },
       "96": {
-        "p50_us": 457.58299999999997,
-        "p95_us": 3203.50065,
-        "p99_us": 10584.590769999983,
-        "mean_us": 1189.2950219999993,
-        "process_p50_min_us": 437.922,
-        "process_p50_max_us": 469.089,
+        "p50_us": 467.054,
+        "p95_us": 3198.5161999999996,
+        "p99_us": 11671.306029999965,
+        "mean_us": 1255.969478,
+        "process_p50_min_us": 460.87649999999996,
+        "process_p50_max_us": 477.6955,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -911,23 +942,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 95793152,
+          "peak_rss_bytes": 94568448,
           "process_peak_rss_bytes": [
-            100691968,
-            91455488,
-            95690752,
-            95793152,
-            99434496
+            94568448,
+            97497088,
+            92692480,
+            95186944,
+            93868032
           ]
         }
       },
       "768": {
-        "p50_us": 8401.8125,
-        "p95_us": 25480.260349999997,
-        "p99_us": 38413.3846600001,
-        "mean_us": 11323.223289999996,
-        "process_p50_min_us": 7139.5815,
-        "process_p50_max_us": 9150.087,
+        "p50_us": 7746.8475,
+        "p95_us": 24898.81175,
+        "p99_us": 41195.561660000036,
+        "mean_us": 11570.545040000003,
+        "process_p50_min_us": 7010.5085,
+        "process_p50_max_us": 9126.493,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -937,25 +968,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 155602944,
+          "peak_rss_bytes": 156041216,
           "process_peak_rss_bytes": [
-            152010752,
-            198082560,
-            167002112,
-            151592960,
-            155602944
+            164020224,
+            155226112,
+            184647680,
+            156041216,
+            155578368
           ]
         }
       }
     },
     "vue": {
       "12": {
-        "p50_us": 15.773,
-        "p95_us": 36.77005,
-        "p99_us": 71.84663,
-        "mean_us": 51.98131350000002,
-        "process_p50_min_us": 14.8845,
-        "process_p50_max_us": 17.351,
+        "p50_us": 16.929499999999997,
+        "p95_us": 36.4584,
+        "p99_us": 77.51805999999986,
+        "mean_us": 55.65642400000002,
+        "process_p50_min_us": 14.781500000000001,
+        "process_p50_max_us": 18.133,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -965,23 +996,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 66809856,
+          "peak_rss_bytes": 69881856,
           "process_peak_rss_bytes": [
-            68562944,
-            66809856,
-            70615040,
-            66670592,
-            66535424
+            76582912,
+            69709824,
+            69881856,
+            69652480,
+            70664192
           ]
         }
       },
       "96": {
-        "p50_us": 96.461,
-        "p95_us": 344.3878499999988,
-        "p99_us": 4628.624979999995,
-        "mean_us": 292.413194,
-        "process_p50_min_us": 93.4745,
-        "process_p50_max_us": 97.2615,
+        "p50_us": 99.3155,
+        "p95_us": 408.95705,
+        "p99_us": 5224.85485,
+        "mean_us": 298.042916,
+        "process_p50_min_us": 96.3695,
+        "process_p50_max_us": 103.9485,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -991,23 +1022,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 78307328,
+          "peak_rss_bytes": 76554240,
           "process_peak_rss_bytes": [
-            78114816,
-            79921152,
-            76992512,
-            78307328,
-            81547264
+            75624448,
+            76554240,
+            78745600,
+            78376960,
+            75214848
           ]
         }
       },
       "768": {
-        "p50_us": 839.287,
-        "p95_us": 5172.195449999999,
-        "p99_us": 9976.84858000009,
-        "mean_us": 1807.3283900000004,
-        "process_p50_min_us": 812.6965,
-        "process_p50_max_us": 857.078,
+        "p50_us": 841.2665,
+        "p95_us": 5198.6606,
+        "p99_us": 12235.346510000054,
+        "mean_us": 1876.5086399999998,
+        "process_p50_min_us": 813.9970000000001,
+        "process_p50_max_us": 885.4480000000001,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -1017,25 +1048,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 100937728,
+          "peak_rss_bytes": 98861056,
           "process_peak_rss_bytes": [
-            103616512,
-            100937728,
-            97312768,
-            96092160,
-            103833600
+            98861056,
+            99049472,
+            97497088,
+            95698944,
+            104587264
           ]
         }
       }
     },
     "svelte": {
       "12": {
-        "p50_us": 14.293,
-        "p95_us": 37.597799999999985,
-        "p99_us": 57.707379999999986,
-        "mean_us": 31.140091000000005,
-        "process_p50_min_us": 12.9235,
-        "process_p50_max_us": 14.781,
+        "p50_us": 14.1325,
+        "p95_us": 39.43234999999998,
+        "p99_us": 55.92403999999995,
+        "mean_us": 30.963403500000002,
+        "process_p50_min_us": 13.9495,
+        "process_p50_max_us": 16.002000000000002,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -1045,23 +1076,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 79884288,
+          "peak_rss_bytes": 78856192,
           "process_peak_rss_bytes": [
-            80486400,
-            78508032,
-            80261120,
-            79097856,
-            79884288
+            79478784,
+            79306752,
+            78729216,
+            78856192,
+            78303232
           ]
         }
       },
       "96": {
-        "p50_us": 96.0115,
-        "p95_us": 258.0068499999993,
-        "p99_us": 3203.79699,
-        "mean_us": 234.22015799999988,
-        "process_p50_min_us": 91.49199999999999,
-        "process_p50_max_us": 99.511,
+        "p50_us": 99.346,
+        "p95_us": 264.5161499999999,
+        "p99_us": 3261.514349999999,
+        "mean_us": 237.73224599999998,
+        "process_p50_min_us": 96.5925,
+        "process_p50_max_us": 103.0985,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -1071,23 +1102,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 95571968,
+          "peak_rss_bytes": 95961088,
           "process_peak_rss_bytes": [
-            95199232,
-            95571968,
-            100839424,
-            94543872,
-            97312768
+            83976192,
+            101486592,
+            95961088,
+            99434496,
+            85929984
           ]
         }
       },
       "768": {
-        "p50_us": 846.678,
-        "p95_us": 4251.01325,
-        "p99_us": 5734.926100000002,
-        "mean_us": 1497.1889700000002,
-        "process_p50_min_us": 844.7705000000001,
-        "process_p50_max_us": 901.646,
+        "p50_us": 877.2785,
+        "p95_us": 4343.217849999999,
+        "p99_us": 4984.669240000005,
+        "mean_us": 1527.6441899999998,
+        "process_p50_min_us": 848.8045,
+        "process_p50_max_us": 935.741,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -1097,25 +1128,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 127016960,
+          "peak_rss_bytes": 125988864,
           "process_peak_rss_bytes": [
-            127016960,
-            122286080,
-            128733184,
-            128155648,
-            120414208
+            125829120,
+            128286720,
+            124428288,
+            125988864,
+            129576960
           ]
         }
       }
     },
     "rails": {
       "12": {
-        "p50_us": 80.828,
-        "p95_us": 116.59079999999999,
-        "p99_us": 679.9766500000001,
-        "mean_us": 103.348084,
-        "process_p50_min_us": 80.1965,
-        "process_p50_max_us": 82.085,
+        "p50_us": 80.5785,
+        "p95_us": 114.0625,
+        "p99_us": 698.1425099999999,
+        "mean_us": 103.4738255,
+        "process_p50_min_us": 78.8085,
+        "process_p50_max_us": 82.688,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -1125,23 +1156,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 73592832,
+          "peak_rss_bytes": 73285632,
           "process_peak_rss_bytes": [
-            73408512,
-            73592832,
-            75046912,
-            73183232,
-            75030528
+            73089024,
+            73285632,
+            73609216,
+            72425472,
+            73895936
           ]
         }
       },
       "96": {
-        "p50_us": 494.5495,
-        "p95_us": 817.2106999999999,
-        "p99_us": 2313.90169,
-        "mean_us": 582.156982,
-        "process_p50_min_us": 463.1725,
-        "process_p50_max_us": 518.184,
+        "p50_us": 542.753,
+        "p95_us": 869.9307999999997,
+        "p99_us": 2799.6500499999993,
+        "mean_us": 621.93468,
+        "process_p50_min_us": 525.629,
+        "process_p50_max_us": 565.2585,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -1151,23 +1182,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 77680640,
+          "peak_rss_bytes": 77066240,
           "process_peak_rss_bytes": [
-            77266944,
-            77680640,
-            85557248,
-            77193216,
-            78024704
+            77066240,
+            76996608,
+            89698304,
+            76771328,
+            77123584
           ]
         }
       },
       "768": {
-        "p50_us": 3622.855,
-        "p95_us": 6790.5365499999925,
-        "p99_us": 11938.64203,
-        "mean_us": 4329.45165,
-        "process_p50_min_us": 3533.5405,
-        "process_p50_max_us": 3961.8505,
+        "p50_us": 3690.405,
+        "p95_us": 7647.5468499999915,
+        "p99_us": 14229.237200000001,
+        "mean_us": 4419.73921,
+        "process_p50_min_us": 3593.9135,
+        "process_p50_max_us": 4034.5005,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -1177,25 +1208,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 83869696,
+          "peak_rss_bytes": 83169280,
           "process_peak_rss_bytes": [
-            83869696,
-            84353024,
-            83030016,
-            83910656,
-            82853888
+            83169280,
+            84107264,
+            83038208,
+            82747392,
+            84279296
           ]
         }
       }
     },
     "jte": {
       "12": {
-        "p50_us": 76.0255,
-        "p95_us": 95.08105,
-        "p99_us": 3133.12488,
-        "mean_us": 166.323957,
-        "process_p50_min_us": 75.321,
-        "process_p50_max_us": 76.9875,
+        "p50_us": 75.803,
+        "p95_us": 95.1313,
+        "p99_us": 3133.99728,
+        "mean_us": 167.757979,
+        "process_p50_min_us": 74.1575,
+        "process_p50_max_us": 79.4525,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -1205,23 +1236,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 203980800,
+          "peak_rss_bytes": 203677696,
           "process_peak_rss_bytes": [
-            204865536,
-            203870208,
-            203980800,
-            189530112,
-            204419072
+            204914688,
+            217255936,
+            203653120,
+            203677696,
+            190144512
           ]
         }
       },
       "96": {
-        "p50_us": 643.7685,
-        "p95_us": 3765.36025,
-        "p99_us": 4429.51767,
-        "mean_us": 1264.853556,
-        "process_p50_min_us": 634.2085,
-        "process_p50_max_us": 662.2785,
+        "p50_us": 640.752,
+        "p95_us": 3766.90275,
+        "p99_us": 4419.36318,
+        "mean_us": 1259.807348,
+        "process_p50_min_us": 625.1255,
+        "process_p50_max_us": 649.817,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -1231,23 +1262,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 304132096,
+          "peak_rss_bytes": 302395392,
           "process_peak_rss_bytes": [
-            313098240,
-            304058368,
-            300716032,
-            304152576,
-            304132096
+            293945344,
+            300040192,
+            302395392,
+            303710208,
+            302538752
           ]
         }
       },
       "768": {
-        "p50_us": 8667.1605,
-        "p95_us": 12558.41655,
-        "p99_us": 17226.68716,
-        "mean_us": 9028.59838,
-        "process_p50_min_us": 8219.481,
-        "process_p50_max_us": 9766.97,
+        "p50_us": 8298.353,
+        "p95_us": 13239.92345,
+        "p99_us": 15871.6352,
+        "mean_us": 8905.1017,
+        "process_p50_min_us": 8078.104,
+        "process_p50_max_us": 9330.4305,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -1257,25 +1288,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 313516032,
+          "peak_rss_bytes": 318279680,
           "process_peak_rss_bytes": [
-            313397248,
-            313688064,
-            313516032,
-            313618432,
-            313192448
+            321220608,
+            312074240,
+            320008192,
+            312016896,
+            318279680
           ]
         }
       }
     },
     "rocker": {
       "12": {
-        "p50_us": 117.3375,
-        "p95_us": 150.3191,
-        "p99_us": 3180.91911,
-        "mean_us": 229.627669,
-        "process_p50_min_us": 114.933,
-        "process_p50_max_us": 124.732,
+        "p50_us": 125.0925,
+        "p95_us": 165.7579,
+        "p99_us": 3196.33271,
+        "mean_us": 248.331645,
+        "process_p50_min_us": 117.7775,
+        "process_p50_max_us": 128.075,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -1285,23 +1316,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 307585024,
+          "peak_rss_bytes": 298598400,
           "process_peak_rss_bytes": [
-            307499008,
-            293920768,
-            307585024,
-            312700928,
-            308129792
+            298598400,
+            309571584,
+            297631744,
+            308355072,
+            297791488
           ]
         }
       },
       "96": {
-        "p50_us": 795.9175,
-        "p95_us": 4166.3526,
-        "p99_us": 5209.46044,
-        "mean_us": 1668.83113,
-        "process_p50_min_us": 709.757,
-        "process_p50_max_us": 835.2565,
+        "p50_us": 771.837,
+        "p95_us": 4126.47745,
+        "p99_us": 5174.44012,
+        "mean_us": 1635.599436,
+        "process_p50_min_us": 714.8465,
+        "process_p50_max_us": 790.346,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -1311,23 +1342,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 310157312,
+          "peak_rss_bytes": 308412416,
           "process_peak_rss_bytes": [
-            309043200,
-            310951936,
-            313200640,
-            307576832,
-            310157312
+            309260288,
+            300777472,
+            308412416,
+            310841344,
+            304758784
           ]
         }
       },
       "768": {
-        "p50_us": 10831.968,
-        "p95_us": 18316.2525,
-        "p99_us": 20995.73385,
-        "mean_us": 11388.64699,
-        "process_p50_min_us": 10659.056,
-        "process_p50_max_us": 11582.8775,
+        "p50_us": 11959.103,
+        "p95_us": 18195.14665,
+        "p99_us": 20373.92559,
+        "mean_us": 12479.03094,
+        "process_p50_min_us": 10798.0725,
+        "process_p50_max_us": 12470.5225,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -1337,25 +1368,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 319467520,
+          "peak_rss_bytes": 315830272,
           "process_peak_rss_bytes": [
-            321716224,
-            319799296,
-            319029248,
-            315023360,
-            319467520
+            314953728,
+            319889408,
+            315830272,
+            317349888,
+            315764736
           ]
         }
       }
     },
     "handlebars": {
       "12": {
-        "p50_us": 37.651,
-        "p95_us": 57.04299999999999,
-        "p99_us": 384.9283499999983,
-        "mean_us": 84.6401360000001,
-        "process_p50_min_us": 36.6505,
-        "process_p50_max_us": 38.3485,
+        "p50_us": 37.9055,
+        "p95_us": 54.9811,
+        "p99_us": 344.8735499999997,
+        "mean_us": 84.54637249999998,
+        "process_p50_min_us": 34.159499999999994,
+        "process_p50_max_us": 39.025999999999996,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -1365,23 +1396,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 70037504,
+          "peak_rss_bytes": 68734976,
           "process_peak_rss_bytes": [
-            68558848,
-            70311936,
-            69894144,
-            73924608,
-            70037504
+            68448256,
+            68116480,
+            70299648,
+            68734976,
+            69808128
           ]
         }
       },
       "96": {
-        "p50_us": 216.2705,
-        "p95_us": 607.5891999999997,
-        "p99_us": 3448.2112999999968,
-        "mean_us": 425.3310500000001,
-        "process_p50_min_us": 208.317,
-        "process_p50_max_us": 245.4035,
+        "p50_us": 217.346,
+        "p95_us": 650.5152499999995,
+        "p99_us": 3429.8392999999974,
+        "mean_us": 434.13524,
+        "process_p50_min_us": 214.46,
+        "process_p50_max_us": 241.321,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -1391,23 +1422,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 70692864,
+          "peak_rss_bytes": 70873088,
           "process_peak_rss_bytes": [
-            74010624,
-            70299648,
-            72073216,
-            70692864,
-            70426624
+            75247616,
+            70864896,
+            71098368,
+            70873088,
+            70619136
           ]
         }
       },
       "768": {
-        "p50_us": 2336.0555,
-        "p95_us": 6361.335549999999,
-        "p99_us": 10609.368930000208,
-        "mean_us": 3234.06086,
-        "process_p50_min_us": 2217.5605,
-        "process_p50_max_us": 2381.098,
+        "p50_us": 2324.601,
+        "p95_us": 6163.779899999998,
+        "p99_us": 10374.573400000198,
+        "mean_us": 3297.439559999999,
+        "process_p50_min_us": 2291.7070000000003,
+        "process_p50_max_us": 2377.1185,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -1417,25 +1448,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 82857984,
+          "peak_rss_bytes": 83496960,
           "process_peak_rss_bytes": [
-            83935232,
-            82116608,
-            82857984,
-            86446080,
-            82784256
+            83496960,
+            85409792,
+            85213184,
+            83144704,
+            81862656
           ]
         }
       }
     },
     "go-html-template": {
       "12": {
-        "p50_us": 128.8775,
-        "p95_us": 203.35739999999998,
-        "p99_us": 216.95087,
-        "mean_us": 146.21611900000013,
-        "process_p50_min_us": 127.178,
-        "process_p50_max_us": 132.97899999999998,
+        "p50_us": 130.877,
+        "p95_us": 209.66915,
+        "p99_us": 223.81040000000002,
+        "mean_us": 149.45331249999998,
+        "process_p50_min_us": 130.4795,
+        "process_p50_max_us": 132.04250000000002,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -1445,23 +1476,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 14528512,
+          "peak_rss_bytes": 18067456,
           "process_peak_rss_bytes": [
-            14528512,
-            14503936,
-            14520320,
-            19681280,
-            14544896
+            14536704,
+            14475264,
+            19144704,
+            19116032,
+            18067456
           ]
         }
       },
       "96": {
-        "p50_us": 1177.7185,
-        "p95_us": 1234.5024,
-        "p99_us": 1318.90106,
-        "mean_us": 1179.7214059999997,
-        "process_p50_min_us": 1159.0525,
-        "process_p50_max_us": 1182.1385,
+        "p50_us": 1177.2875,
+        "p95_us": 1231.84205,
+        "p99_us": 1335.2893899999995,
+        "mean_us": 1179.5834539999996,
+        "process_p50_min_us": 1176.711,
+        "process_p50_max_us": 1178.3094999999998,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -1471,23 +1502,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 14839808,
+          "peak_rss_bytes": 16003072,
           "process_peak_rss_bytes": [
-            14839808,
-            14594048,
-            15814656,
-            14643200,
-            15769600
+            15986688,
+            16003072,
+            16805888,
+            16596992,
+            14966784
           ]
         }
       },
       "768": {
-        "p50_us": 8966.411,
-        "p95_us": 10822.34825,
-        "p99_us": 11291.27491,
-        "mean_us": 9527.487390000002,
-        "process_p50_min_us": 8943.6455,
-        "process_p50_max_us": 10014.4715,
+        "p50_us": 10036.417000000001,
+        "p95_us": 10203.06345,
+        "p99_us": 10326.330980000004,
+        "mean_us": 9847.137979999998,
+        "process_p50_min_us": 8835.04,
+        "process_p50_max_us": 10106.053,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -1497,25 +1528,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 23879680,
+          "peak_rss_bytes": 23425024,
           "process_peak_rss_bytes": [
-            23879680,
-            23801856,
-            24096768,
-            23568384,
-            24076288
+            23425024,
+            23392256,
+            23969792,
+            22941696,
+            24055808
           ]
         }
       }
     },
     "jinja2": {
       "12": {
-        "p50_us": 187.98649999999998,
-        "p95_us": 196.9451,
-        "p99_us": 201.87972,
-        "mean_us": 188.66909650000002,
-        "process_p50_min_us": 185.923,
-        "process_p50_max_us": 192.9565,
+        "p50_us": 191.375,
+        "p95_us": 199.8408,
+        "p99_us": 203.55692,
+        "mean_us": 192.285619,
+        "process_p50_min_us": 187.67649999999998,
+        "process_p50_max_us": 195.0405,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -1525,23 +1556,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 23564288,
+          "peak_rss_bytes": 23580672,
           "process_peak_rss_bytes": [
-            23478272,
-            23629824,
-            23564288,
-            23498752,
-            23609344
+            23642112,
+            23572480,
+            23494656,
+            23580672,
+            23597056
           ]
         }
       },
       "96": {
-        "p50_us": 1463.0320000000002,
-        "p95_us": 1489.60255,
-        "p99_us": 1508.2534799999999,
-        "mean_us": 1462.650686,
-        "process_p50_min_us": 1430.6554999999998,
-        "process_p50_max_us": 1501.9965,
+        "p50_us": 1446.029,
+        "p95_us": 1485.9723999999999,
+        "p99_us": 1592.3973,
+        "mean_us": 1455.372064,
+        "process_p50_min_us": 1439.9715,
+        "process_p50_max_us": 1491.237,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -1551,23 +1582,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 23842816,
+          "peak_rss_bytes": 23879680,
           "process_peak_rss_bytes": [
-            23842816,
-            23855104,
-            23756800,
-            23859200,
-            23756800
+            23887872,
+            23851008,
+            23891968,
+            23879680,
+            23859200
           ]
         }
       },
       "768": {
-        "p50_us": 12499.897,
-        "p95_us": 13274.680849999992,
-        "p99_us": 17150.598370000003,
-        "mean_us": 12642.02076,
-        "process_p50_min_us": 12358.511999999999,
-        "process_p50_max_us": 12800.803,
+        "p50_us": 12605.6555,
+        "p95_us": 13472.920349999988,
+        "p99_us": 17576.78704,
+        "mean_us": 12799.85314,
+        "process_p50_min_us": 12496.3455,
+        "process_p50_max_us": 13328.1155,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -1577,25 +1608,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 30388224,
+          "peak_rss_bytes": 30400512,
           "process_peak_rss_bytes": [
-            30441472,
-            30248960,
-            30437376,
-            30388224,
-            30355456
+            30347264,
+            30408704,
+            30355456,
+            30400512,
+            30400512
           ]
         }
       }
     },
     "php": {
       "12": {
-        "p50_us": 13.130500000000001,
-        "p95_us": 13.874299999999998,
-        "p99_us": 18.691489999999998,
-        "mean_us": 13.275404000000016,
-        "process_p50_min_us": 12.93,
-        "process_p50_max_us": 13.2295,
+        "p50_us": 13.133,
+        "p95_us": 13.87505,
+        "p99_us": 18.892369999999996,
+        "mean_us": 13.33823350000002,
+        "process_p50_min_us": 13.0475,
+        "process_p50_max_us": 13.3385,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -1605,23 +1636,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 22036480,
+          "peak_rss_bytes": 22093824,
           "process_peak_rss_bytes": [
-            21983232,
-            22192128,
+            22355968,
+            22298624,
+            22003712,
             22093824,
-            22036480,
-            22003712
+            21852160
           ]
         }
       },
       "96": {
-        "p50_us": 95.85249999999999,
-        "p95_us": 104.50195,
-        "p99_us": 109.04167999999999,
-        "mean_us": 97.21342600000003,
-        "process_p50_min_us": 95.274,
-        "process_p50_max_us": 98.1375,
+        "p50_us": 96.941,
+        "p95_us": 105.3613,
+        "p99_us": 108.9168,
+        "mean_us": 98.35385800000003,
+        "process_p50_min_us": 96.13300000000001,
+        "process_p50_max_us": 99.18350000000001,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -1631,23 +1662,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 23130112,
+          "peak_rss_bytes": 23093248,
           "process_peak_rss_bytes": [
-            23142400,
-            23040000,
-            23130112,
-            23220224,
-            23060480
+            23093248,
+            23322624,
+            22994944,
+            22945792,
+            23101440
           ]
         }
       },
       "768": {
-        "p50_us": 2690.8734999999997,
-        "p95_us": 2738.72215,
-        "p99_us": 2770.0080800000014,
-        "mean_us": 2689.7374399999994,
-        "process_p50_min_us": 2677.962,
-        "process_p50_max_us": 2737.5209999999997,
+        "p50_us": 2693.775,
+        "p95_us": 2737.07885,
+        "p99_us": 2785.0155600000007,
+        "mean_us": 2695.827810000001,
+        "process_p50_min_us": 2684.7545,
+        "process_p50_max_us": 2715.0164999999997,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -1657,25 +1688,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 31768576,
+          "peak_rss_bytes": 31862784,
           "process_peak_rss_bytes": [
-            31756288,
-            31731712,
-            31768576,
-            31879168,
-            31928320
+            31813632,
+            31862784,
+            31678464,
+            32002048,
+            31940608
           ]
         }
       }
     },
     "askama": {
       "12": {
-        "p50_us": 3.173,
-        "p95_us": 3.3320499999999997,
-        "p99_us": 3.4991599999999994,
-        "mean_us": 3.2332584999999887,
-        "process_p50_min_us": 3.0989999999999998,
-        "process_p50_max_us": 3.259,
+        "p50_us": 3.232,
+        "p95_us": 3.355,
+        "p99_us": 3.6001899999999996,
+        "mean_us": 3.276903500000001,
+        "process_p50_min_us": 3.2049999999999996,
+        "process_p50_max_us": 3.2385,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -1685,23 +1716,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 2932736,
+          "peak_rss_bytes": 3395584,
           "process_peak_rss_bytes": [
-            2854912,
-            2936832,
-            2932736,
-            2940928,
-            2891776
+            3395584,
+            3379200,
+            3379200,
+            3411968,
+            3440640
           ]
         }
       },
       "96": {
-        "p50_us": 24.471,
-        "p95_us": 25.17295,
-        "p99_us": 31.78025,
-        "mean_us": 24.876252000000004,
-        "process_p50_min_us": 24.2665,
-        "process_p50_max_us": 24.894000000000002,
+        "p50_us": 24.4455,
+        "p95_us": 25.17115,
+        "p99_us": 31.823219999999996,
+        "mean_us": 24.873658000000034,
+        "process_p50_min_us": 24.348000000000003,
+        "process_p50_max_us": 24.709999999999997,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -1711,23 +1742,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 3391488,
+          "peak_rss_bytes": 3833856,
           "process_peak_rss_bytes": [
-            3391488,
-            3391488,
-            3280896,
-            3342336,
-            3407872
+            3944448,
+            3792896,
+            3833856,
+            3792896,
+            3887104
           ]
         }
       },
       "768": {
-        "p50_us": 225.49450000000002,
-        "p95_us": 243.75335,
-        "p99_us": 264.22805000000267,
-        "mean_us": 232.74587,
-        "process_p50_min_us": 220.59300000000002,
-        "process_p50_max_us": 230.4275,
+        "p50_us": 222.9565,
+        "p95_us": 241.42579999999998,
+        "p99_us": 272.72189000000054,
+        "mean_us": 227.59671000000003,
+        "process_p50_min_us": 221.9735,
+        "process_p50_max_us": 223.926,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -1737,25 +1768,105 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 7593984,
+          "peak_rss_bytes": 8069120,
           "process_peak_rss_bytes": [
-            7675904,
-            7671808,
-            7593984,
-            7512064,
-            7565312
+            8114176,
+            7979008,
+            7999488,
+            8085504,
+            8069120
+          ]
+        }
+      }
+    },
+    "minijinja": {
+      "12": {
+        "p50_us": 23.244,
+        "p95_us": 23.909100000000002,
+        "p99_us": 30.29201,
+        "mean_us": 23.497123499999997,
+        "process_p50_min_us": 23.121000000000002,
+        "process_p50_max_us": 23.373,
+        "independent_processes": 5,
+        "samples_per_process": 2000,
+        "warmups_per_process": 200,
+        "output_bytes": 36002,
+        "allocation_policy": "precompiled MiniJinja template; fresh owned String; table/product presentation context built per render",
+        "memory": {
+          "metric": "native-process-peak-rss-v2",
+          "method": "os-process-resource-usage",
+          "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
+          "peak_rss_bytes": 4460544,
+          "process_peak_rss_bytes": [
+            4472832,
+            4460544,
+            4452352,
+            4612096,
+            4382720
+          ]
+        }
+      },
+      "96": {
+        "p50_us": 179.468,
+        "p95_us": 187.708,
+        "p99_us": 193.37331,
+        "mean_us": 181.1749620000001,
+        "process_p50_min_us": 178.006,
+        "process_p50_max_us": 181.131,
+        "independent_processes": 5,
+        "samples_per_process": 500,
+        "warmups_per_process": 50,
+        "output_bytes": 286828,
+        "allocation_policy": "precompiled MiniJinja template; fresh owned String; table/product presentation context built per render",
+        "memory": {
+          "metric": "native-process-peak-rss-v2",
+          "method": "os-process-resource-usage",
+          "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
+          "peak_rss_bytes": 4952064,
+          "process_peak_rss_bytes": [
+            5050368,
+            4952064,
+            4898816,
+            4947968,
+            4972544
+          ]
+        }
+      },
+      "768": {
+        "p50_us": 1470.4609999999998,
+        "p95_us": 1615.8364,
+        "p99_us": 1633.946280000001,
+        "mean_us": 1502.43139,
+        "process_p50_min_us": 1461.3845000000001,
+        "process_p50_max_us": 1512.9015,
+        "independent_processes": 5,
+        "samples_per_process": 100,
+        "warmups_per_process": 10,
+        "output_bytes": 2294076,
+        "allocation_policy": "precompiled MiniJinja template; fresh owned String; table/product presentation context built per render",
+        "memory": {
+          "metric": "native-process-peak-rss-v2",
+          "method": "os-process-resource-usage",
+          "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
+          "peak_rss_bytes": 9437184,
+          "process_peak_rss_bytes": [
+            9412608,
+            9457664,
+            9379840,
+            9441280,
+            9437184
           ]
         }
       }
     },
     "sailfish": {
       "12": {
-        "p50_us": 3.145,
-        "p95_us": 3.30305,
-        "p99_us": 3.4761499999999996,
-        "mean_us": 3.2087294999999982,
-        "process_p50_min_us": 3.126,
-        "process_p50_max_us": 3.191,
+        "p50_us": 3.18,
+        "p95_us": 3.34505,
+        "p99_us": 3.54701,
+        "mean_us": 3.208644500000001,
+        "process_p50_min_us": 3.129,
+        "process_p50_max_us": 3.193,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -1765,23 +1876,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 2977792,
+          "peak_rss_bytes": 3530752,
           "process_peak_rss_bytes": [
-            2977792,
-            2822144,
-            3026944,
-            2961408,
-            2990080
+            3530752,
+            3575808,
+            3424256,
+            3530752,
+            3489792
           ]
         }
       },
       "96": {
-        "p50_us": 24.0085,
-        "p95_us": 24.96745,
-        "p99_us": 30.906530000000004,
-        "mean_us": 24.377432000000013,
-        "process_p50_min_us": 23.7755,
-        "process_p50_max_us": 24.243000000000002,
+        "p50_us": 23.975,
+        "p95_us": 24.83535,
+        "p99_us": 30.649589999999993,
+        "mean_us": 24.31372800000001,
+        "process_p50_min_us": 23.772,
+        "process_p50_max_us": 24.104000000000003,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -1791,23 +1902,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 3461120,
+          "peak_rss_bytes": 4005888,
           "process_peak_rss_bytes": [
-            3547136,
-            3461120,
-            3436544,
-            3551232,
-            3272704
+            4038656,
+            4018176,
+            3940352,
+            3878912,
+            4005888
           ]
         }
       },
       "768": {
-        "p50_us": 216.823,
-        "p95_us": 234.98155,
-        "p99_us": 250.87225000000004,
-        "mean_us": 220.70721,
-        "process_p50_min_us": 215.3415,
-        "process_p50_max_us": 219.39249999999998,
+        "p50_us": 213.607,
+        "p95_us": 232.3284,
+        "p99_us": 247.37983,
+        "mean_us": 218.01486,
+        "process_p50_min_us": 213.08749999999998,
+        "process_p50_max_us": 214.7885,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -1817,25 +1928,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 7663616,
+          "peak_rss_bytes": 8179712,
           "process_peak_rss_bytes": [
-            7667712,
-            7598080,
-            7651328,
-            7745536,
-            7663616
+            8179712,
+            8331264,
+            8101888,
+            8101888,
+            8253440
           ]
         }
       }
     },
     "leptos": {
       "12": {
-        "p50_us": 29.091,
-        "p95_us": 29.65145,
-        "p99_us": 35.852129999999995,
-        "mean_us": 29.353638499999985,
-        "process_p50_min_us": 28.521,
-        "process_p50_max_us": 32.257000000000005,
+        "p50_us": 35.3925,
+        "p95_us": 36.33284999999999,
+        "p99_us": 42.22409,
+        "mean_us": 35.78372600000001,
+        "process_p50_min_us": 35.246,
+        "process_p50_max_us": 36.11,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -1845,23 +1956,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 2945024,
+          "peak_rss_bytes": 3559424,
           "process_peak_rss_bytes": [
-            2957312,
-            2965504,
-            2899968,
-            2908160,
-            2945024
+            3575808,
+            3575808,
+            3473408,
+            3551232,
+            3559424
           ]
         }
       },
       "96": {
-        "p50_us": 221.1825,
-        "p95_us": 228.49485,
-        "p99_us": 242.23641999999995,
-        "mean_us": 222.867164,
-        "process_p50_min_us": 220.6975,
-        "process_p50_max_us": 245.04399999999998,
+        "p50_us": 270.35249999999996,
+        "p95_us": 278.62675,
+        "p99_us": 284.11290999999994,
+        "mean_us": 272.56778200000014,
+        "process_p50_min_us": 270.12850000000003,
+        "process_p50_max_us": 270.8935,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -1871,23 +1982,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 3555328,
+          "peak_rss_bytes": 4050944,
           "process_peak_rss_bytes": [
-            3502080,
-            3588096,
-            3502080,
-            3575808,
-            3555328
+            3997696,
+            4050944,
+            4091904,
+            4083712,
+            3936256
           ]
         }
       },
       "768": {
-        "p50_us": 1942.3539999999998,
-        "p95_us": 2003.1962500000002,
-        "p99_us": 2024.9246200000005,
-        "mean_us": 1942.7962800000005,
-        "process_p50_min_us": 1887.386,
-        "process_p50_max_us": 1949.643,
+        "p50_us": 2299.7345,
+        "p95_us": 2354.66175,
+        "p99_us": 2378.271140000001,
+        "mean_us": 2309.999799999999,
+        "process_p50_min_us": 2294.8655,
+        "process_p50_max_us": 2302.272,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -1897,25 +2008,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 10698752,
+          "peak_rss_bytes": 11116544,
           "process_peak_rss_bytes": [
-            10498048,
-            10756096,
-            10698752,
-            10747904,
-            10649600
+            10969088,
+            11157504,
+            11042816,
+            11116544,
+            11235328
           ]
         }
       }
     },
     "dioxus": {
       "12": {
-        "p50_us": 61.60900000000001,
-        "p95_us": 68.27414999999999,
-        "p99_us": 72.64323999999999,
-        "mean_us": 60.833931499999984,
-        "process_p50_min_us": 59.607,
-        "process_p50_max_us": 62.230500000000006,
+        "p50_us": 61.7325,
+        "p95_us": 66.89735,
+        "p99_us": 72.31285000000001,
+        "mean_us": 60.63210699999997,
+        "process_p50_min_us": 61.2085,
+        "process_p50_max_us": 62.465,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -1925,23 +2036,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 3338240,
+          "peak_rss_bytes": 3936256,
           "process_peak_rss_bytes": [
-            3481600,
-            3534848,
-            3268608,
-            3321856,
-            3338240
+            3936256,
+            3960832,
+            4100096,
+            3821568,
+            3821568
           ]
         }
       },
       "96": {
-        "p50_us": 422.42650000000003,
-        "p95_us": 481.64765,
-        "p99_us": 504.03186999999997,
-        "mean_us": 428.80271000000016,
-        "process_p50_min_us": 417.8365,
-        "process_p50_max_us": 452.53200000000004,
+        "p50_us": 455.36850000000004,
+        "p95_us": 508.53150000000005,
+        "p99_us": 516.94354,
+        "mean_us": 464.2119600000001,
+        "process_p50_min_us": 428.13149999999996,
+        "process_p50_max_us": 483.58000000000004,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -1951,23 +2062,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 5074944,
+          "peak_rss_bytes": 5586944,
           "process_peak_rss_bytes": [
-            5029888,
-            5074944,
-            5283840,
-            5165056,
-            5054464
+            5586944,
+            5451776,
+            5849088,
+            5836800,
+            5537792
           ]
         }
       },
       "768": {
-        "p50_us": 4670.4995,
-        "p95_us": 4898.541050000001,
-        "p99_us": 5104.094180000001,
-        "mean_us": 4564.211220000001,
-        "process_p50_min_us": 4234.8859999999995,
-        "process_p50_max_us": 4727.4725,
+        "p50_us": 4602.102,
+        "p95_us": 4795.800550000001,
+        "p99_us": 4989.6517300000005,
+        "mean_us": 4523.318410000001,
+        "process_p50_min_us": 4334.901,
+        "process_p50_max_us": 4644.8240000000005,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -1977,25 +2088,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 17793024,
+          "peak_rss_bytes": 18968576,
           "process_peak_rss_bytes": [
-            17793024,
-            18702336,
-            18440192,
-            17268736,
-            17780736
+            18968576,
+            19234816,
+            18874368,
+            18186240,
+            18972672
           ]
         }
       }
     },
     "topcoat": {
       "12": {
-        "p50_us": 24.794,
-        "p95_us": 25.586,
-        "p99_us": 30.65,
-        "mean_us": 24.935207499999976,
-        "process_p50_min_us": 24.283,
-        "process_p50_max_us": 24.919999999999998,
+        "p50_us": 25.244999999999997,
+        "p95_us": 26.00625,
+        "p99_us": 31.544150000000002,
+        "mean_us": 25.454753999999983,
+        "process_p50_min_us": 25.2055,
+        "process_p50_max_us": 25.3855,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -2005,23 +2116,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 3055616,
+          "peak_rss_bytes": 3489792,
           "process_peak_rss_bytes": [
-            2998272,
-            3170304,
-            3002368,
-            3112960,
-            3055616
+            3543040,
+            3366912,
+            3461120,
+            3489792,
+            3649536
           ]
         }
       },
       "96": {
-        "p50_us": 195.549,
-        "p95_us": 203.2074,
-        "p99_us": 206.58683,
-        "mean_us": 197.06934999999982,
-        "process_p50_min_us": 191.3595,
-        "process_p50_max_us": 195.91150000000002,
+        "p50_us": 198.24849999999998,
+        "p95_us": 205.61745,
+        "p99_us": 210.9979,
+        "mean_us": 199.7333740000002,
+        "process_p50_min_us": 198.05450000000002,
+        "process_p50_max_us": 198.75,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -2031,23 +2142,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 4050944,
+          "peak_rss_bytes": 4517888,
           "process_peak_rss_bytes": [
-            4112384,
-            3993600,
-            3977216,
-            4050944,
-            4083712
+            4517888,
+            4579328,
+            4399104,
+            4530176,
+            4489216
           ]
         }
       },
       "768": {
-        "p50_us": 1700.0675,
-        "p95_us": 1753.7493000000002,
-        "p99_us": 2173.3984900000005,
-        "mean_us": 1715.9969399999993,
-        "process_p50_min_us": 1695.4415000000001,
-        "process_p50_max_us": 1703.438,
+        "p50_us": 1722.0575,
+        "p95_us": 1754.0971999999997,
+        "p99_us": 2175.5723100000005,
+        "mean_us": 1736.9416099999996,
+        "process_p50_min_us": 1717.2675,
+        "process_p50_max_us": 1730.656,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -2057,25 +2168,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 13553664,
+          "peak_rss_bytes": 14073856,
           "process_peak_rss_bytes": [
-            13692928,
-            13545472,
-            13611008,
-            13508608,
-            13553664
+            14106624,
+            14024704,
+            14086144,
+            14073856,
+            14024704
           ]
         }
       }
     },
     "astro": {
       "12": {
-        "p50_us": 52.3845,
-        "p95_us": 114.26904999999995,
-        "p99_us": 814.2612499999983,
-        "mean_us": 116.8851749999999,
-        "process_p50_min_us": 50.8185,
-        "process_p50_max_us": 53.304500000000004,
+        "p50_us": 51.974999999999994,
+        "p95_us": 109.3744,
+        "p99_us": 801.9119299999986,
+        "mean_us": 118.4220004999999,
+        "process_p50_min_us": 50.5165,
+        "process_p50_max_us": 53.897999999999996,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -2085,23 +2196,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 93810688,
+          "peak_rss_bytes": 93089792,
           "process_peak_rss_bytes": [
-            93691904,
-            94203904,
-            93810688,
-            93483008,
-            95141888
+            90284032,
+            92966912,
+            93089792,
+            94162944,
+            93646848
           ]
         }
       },
       "96": {
-        "p50_us": 292.47450000000003,
-        "p95_us": 1050.906299999995,
-        "p99_us": 4259.577589999999,
-        "mean_us": 527.1379020000002,
-        "process_p50_min_us": 291.58299999999997,
-        "process_p50_max_us": 311.104,
+        "p50_us": 311.906,
+        "p95_us": 1285.9105999999992,
+        "p99_us": 4069.833549999978,
+        "mean_us": 566.9615839999997,
+        "process_p50_min_us": 305.97900000000004,
+        "process_p50_max_us": 324.4905,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -2111,23 +2222,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 109395968,
+          "peak_rss_bytes": 108998656,
           "process_peak_rss_bytes": [
-            106622976,
-            110305280,
-            112865280,
-            106737664,
-            109395968
+            106352640,
+            108195840,
+            109047808,
+            108998656,
+            109350912
           ]
         }
       },
       "768": {
-        "p50_us": 2618.246,
-        "p95_us": 8054.9358999999995,
-        "p99_us": 10442.693780000056,
-        "mean_us": 3641.646540000002,
-        "process_p50_min_us": 2248.1425,
-        "process_p50_max_us": 3319.103,
+        "p50_us": 2654.151,
+        "p95_us": 7693.565099999999,
+        "p99_us": 16903.079470000004,
+        "mean_us": 3808.7233899999997,
+        "process_p50_min_us": 2503.992,
+        "process_p50_max_us": 3365.9044999999996,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -2137,25 +2248,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 153038848,
+          "peak_rss_bytes": 154779648,
           "process_peak_rss_bytes": [
-            154390528,
-            153038848,
-            152854528,
-            150958080,
-            181837824
+            154779648,
+            152584192,
+            150904832,
+            163975168,
+            158314496
           ]
         }
       }
     },
     "sveltekit": {
       "12": {
-        "p50_us": 13.441500000000001,
-        "p95_us": 21.52215,
-        "p99_us": 33.99151,
-        "mean_us": 29.1591065,
-        "process_p50_min_us": 13.0135,
-        "process_p50_max_us": 14.0715,
+        "p50_us": 13.577,
+        "p95_us": 24.976049999999994,
+        "p99_us": 39.02535999999999,
+        "mean_us": 30.436744499999993,
+        "process_p50_min_us": 13.4335,
+        "process_p50_max_us": 14.514,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -2165,23 +2276,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 54333440,
+          "peak_rss_bytes": 54460416,
           "process_peak_rss_bytes": [
-            54333440,
-            53710848,
-            56307712,
-            53735424,
-            60436480
+            54063104,
+            54136832,
+            54771712,
+            54460416,
+            57204736
           ]
         }
       },
       "96": {
-        "p50_us": 93.905,
-        "p95_us": 179.0272499999998,
-        "p99_us": 3272.251769999994,
-        "mean_us": 238.483282,
-        "process_p50_min_us": 92.22200000000001,
-        "process_p50_max_us": 94.447,
+        "p50_us": 95.43,
+        "p95_us": 267.04154999999855,
+        "p99_us": 3531.4235199999985,
+        "mean_us": 240.3591539999999,
+        "process_p50_min_us": 93.747,
+        "process_p50_max_us": 102.55,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -2191,23 +2302,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 68927488,
+          "peak_rss_bytes": 69308416,
           "process_peak_rss_bytes": [
-            69353472,
-            69165056,
-            68927488,
-            62181376,
-            68890624
+            69169152,
+            71380992,
+            70148096,
+            69287936,
+            69308416
           ]
         }
       },
       "768": {
-        "p50_us": 831.8335,
-        "p95_us": 4573.6717,
-        "p99_us": 8951.6547100001,
-        "mean_us": 1852.7462200000002,
-        "process_p50_min_us": 772.4865,
-        "process_p50_max_us": 856.4480000000001,
+        "p50_us": 817.1205,
+        "p95_us": 4408.17075,
+        "p99_us": 8716.831110000086,
+        "mean_us": 1800.6162900000002,
+        "process_p50_min_us": 793.2560000000001,
+        "process_p50_max_us": 855.88,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -2217,25 +2328,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 94863360,
+          "peak_rss_bytes": 96542720,
           "process_peak_rss_bytes": [
-            90992640,
-            98979840,
-            96321536,
-            94863360,
-            90460160
+            97067008,
+            90562560,
+            99241984,
+            94396416,
+            96542720
           ]
         }
       }
     },
     "nextjs": {
       "12": {
-        "p50_us": 57.7045,
-        "p95_us": 92.16135,
-        "p99_us": 1324.9047399999931,
-        "mean_us": 119.86950000000009,
-        "process_p50_min_us": 56.983000000000004,
-        "process_p50_max_us": 58.416,
+        "p50_us": 59.754000000000005,
+        "p95_us": 100.09419999999999,
+        "p99_us": 2367.237679999999,
+        "mean_us": 133.98173350000013,
+        "process_p50_min_us": 57.305,
+        "process_p50_max_us": 65.7465,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -2245,23 +2356,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 109727744,
+          "peak_rss_bytes": 110415872,
           "process_peak_rss_bytes": [
-            109674496,
-            109727744,
-            117358592,
-            110452736,
-            107278336
+            110415872,
+            110477312,
+            107667456,
+            106012672,
+            112566272
           ]
         }
       },
       "96": {
-        "p50_us": 464.14599999999996,
-        "p95_us": 2403.5999499999994,
-        "p99_us": 4654.264149999993,
-        "mean_us": 826.5963819999992,
-        "process_p50_min_us": 439.071,
-        "process_p50_max_us": 479.789,
+        "p50_us": 478.60299999999995,
+        "p95_us": 2508.4228499999967,
+        "p99_us": 4901.028019999992,
+        "mean_us": 870.8659880000002,
+        "process_p50_min_us": 468.177,
+        "process_p50_max_us": 499.125,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -2271,23 +2382,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 133771264,
+          "peak_rss_bytes": 134844416,
           "process_peak_rss_bytes": [
-            139272192,
-            128856064,
-            134172672,
-            133771264,
-            128978944
+            130228224,
+            136384512,
+            134844416,
+            129925120,
+            138764288
           ]
         }
       },
       "768": {
-        "p50_us": 4475.3875,
-        "p95_us": 19380.8228,
-        "p99_us": 27205.475030000034,
-        "mean_us": 7600.122229999999,
-        "process_p50_min_us": 4422.8945,
-        "process_p50_max_us": 4937.4169999999995,
+        "p50_us": 4790.23,
+        "p95_us": 17900.213449999996,
+        "p99_us": 24315.553730000018,
+        "mean_us": 7853.988129999999,
+        "process_p50_min_us": 4305.246,
+        "process_p50_max_us": 4902.9865,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -2297,25 +2408,25 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 241197056,
+          "peak_rss_bytes": 239480832,
           "process_peak_rss_bytes": [
-            265363456,
-            219672576,
-            227348480,
-            246960128,
-            241197056
+            208060416,
+            229171200,
+            239480832,
+            242192384,
+            240992256
           ]
         }
       }
     },
     "exact": {
       "12": {
-        "p50_us": 3818.7355,
-        "p95_us": 9837.8912,
-        "p99_us": 18059.39276,
-        "mean_us": 4672.590137999996,
-        "process_p50_min_us": 3797.3345,
-        "process_p50_max_us": 3828.9245,
+        "p50_us": 3858.236,
+        "p95_us": 9948.405049999998,
+        "p99_us": 18031.144949999998,
+        "mean_us": 4714.309705000004,
+        "process_p50_min_us": 3836.3875,
+        "process_p50_max_us": 3879.3100000000004,
         "independent_processes": 5,
         "samples_per_process": 2000,
         "warmups_per_process": 200,
@@ -2325,23 +2436,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 4003762176,
+          "peak_rss_bytes": 3979636736,
           "process_peak_rss_bytes": [
-            3969355776,
-            4003762176,
-            3984949248,
-            4013105152,
-            4026540032
+            3972984832,
+            3981795328,
+            3988148224,
+            3979636736,
+            3972468736
           ]
         }
       },
       "96": {
-        "p50_us": 17732.213499999998,
-        "p95_us": 64660.524149999954,
-        "p99_us": 94047.51103,
-        "mean_us": 23672.897984000014,
-        "process_p50_min_us": 17721.4355,
-        "process_p50_max_us": 18166.3205,
+        "p50_us": 17993.1265,
+        "p95_us": 67056.86844999995,
+        "p99_us": 100012.02193,
+        "mean_us": 24103.411290000004,
+        "process_p50_min_us": 17827.512000000002,
+        "process_p50_max_us": 18043.680500000002,
         "independent_processes": 5,
         "samples_per_process": 500,
         "warmups_per_process": 50,
@@ -2351,23 +2462,23 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 4053663744,
+          "peak_rss_bytes": 4016222208,
           "process_peak_rss_bytes": [
-            4040732672,
-            4171665408,
-            4053663744,
-            4031365120,
-            4075933696
+            4008710144,
+            3997130752,
+            4016824320,
+            4059078656,
+            4016222208
           ]
         }
       },
       "768": {
-        "p50_us": 103099.21900000001,
-        "p95_us": 394448.7749499999,
-        "p99_us": 665052.6176800005,
-        "mean_us": 144090.75246000002,
-        "process_p50_min_us": 102133.35500000001,
-        "process_p50_max_us": 103968.588,
+        "p50_us": 106094.65950000001,
+        "p95_us": 394054.10225,
+        "p99_us": 641578.7172800007,
+        "mean_us": 151308.49554999996,
+        "process_p50_min_us": 105143.1555,
+        "process_p50_max_us": 106655.30249999999,
         "independent_processes": 5,
         "samples_per_process": 100,
         "warmups_per_process": 10,
@@ -2377,13 +2488,13 @@
           "metric": "native-process-peak-rss-v2",
           "method": "os-process-resource-usage",
           "scope": "Peak RSS over the native benchmark process lifetime, including runtime startup, prepared data, template initialization, warmup, rendering and output verification. Not bytes allocated per render.",
-          "peak_rss_bytes": 5506490368,
+          "peak_rss_bytes": 5699694592,
           "process_peak_rss_bytes": [
-            5506490368,
-            5526265856,
-            5459947520,
-            5504290816,
-            5521199104
+            5503639552,
+            5909016576,
+            5507944448,
+            5699694592,
+            5908975616
           ]
         }
       }
@@ -2403,6 +2514,7 @@
     "Jinja2": "3.1.6 / Python 3.13.18",
     "PHP": "PHP 8.3.6 (cli) (built: Nov 18 2026 23:42:07) (NTS)",
     "Askama": "0.15.6 / rustc 1.95.0 (59807616e 2026-04-14)",
+    "MiniJinja": "3.1.0 / rustc 1.95.0 (59807616e 2026-04-14)",
     "Sailfish": "0.10.2 / rustc 1.95.0 (59807616e 2026-04-14)",
     "Leptos": "0.7.8 / rustc 1.95.0 (59807616e 2026-04-14)",
     "Dioxus": "0.6.3 + dioxus-ssr 0.6.2 / rustc 1.95.0 (59807616e 2026-04-14)",
@@ -2415,9 +2527,9 @@
     "Exact": "94b8671f70fe2e25b307a40e7fce66dc27c9f802"
   },
   "provenance": {
-    "harness_commit": "7cc21f85d34bd52785a6607d576fe196023ba159",
+    "harness_commit": "3c9e5fe804edd2207643f4039a80458a30ad0ec1",
     "dirty": true,
-    "source_sha256": "7530016dc02e56572bcb69aedc76badd35a5050b076c8a3d4179859e3e1229dc"
+    "source_sha256": "7354c822593f76f45ef799bb41cbf6f39f07667252d5ee55470ef129e1ae9b2f"
   },
   "command": "./rendering/run-all --product-scaling",
   "limitations": [
@@ -2425,8 +2537,8 @@
     "Every row builds a fresh independently owned response; fixture data construction is outside the timed region.",
     "This engineering capture describes one machine and one scaling workload; it is not a universal application ranking."
   ],
-  "raw_artifact": "raw/product-scaling-v1-2026-11-25T08-46-19-059Z-814b6390/process-summaries.json.gz",
+  "raw_artifact": "raw/product-scaling-v1-2026-12-01T19-15-24-645Z-5306173f/process-summaries.json.gz",
   "raw_stylesheets": [
-    "raw/product-scaling-v1-2026-11-25T08-46-19-059Z-814b6390/products-exact.css"
+    "raw/product-scaling-v1-2026-12-01T19-15-24-645Z-5306173f/products-exact.css"
   ]
 }

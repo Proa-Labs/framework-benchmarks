@@ -44,6 +44,7 @@ import { startServer } from "../dev.ts";
 import { features } from "../feature-schema.ts";
 import { contrastRatio, readableBrand } from "../src/brand-colors.ts";
 import { sortCoverageRows } from "../src/feature-summary.ts";
+import { matchesGroups } from "../src/filters.ts";
 import { verifyAnalytics } from "./analytics.ts";
 
 const server = await startServer({ port: 0, live: false });
@@ -1170,7 +1171,19 @@ try {
     ),
   );
   assert.deepEqual(filtered.toolTypes, ["templates"]);
-  assert.equal(new Set(filtered.rows.map((r) => r.id)).size, 8);
+  const templateIds = new Set(
+    benchmarkData.renderers
+      .filter((renderer) => matchesGroups(renderer, ["templates"]))
+      .map((renderer) => renderer.id),
+  );
+  assert.deepEqual(
+    new Set(filtered.rows.map((row) => row.id)),
+    new Set(
+      comparisonExport.rows
+        .filter((row) => templateIds.has(row.id))
+        .map((row) => row.id),
+    ),
+  );
   assert.ok(filtered.rows.some((r) => r.id === "php"));
   assert.ok(filtered.rows.some((r) => r.id === "go-html-template"));
   await reload();

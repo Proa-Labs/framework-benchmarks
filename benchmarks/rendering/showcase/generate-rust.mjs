@@ -173,6 +173,13 @@ export function generateRust(directory) {
     }
     output += "}\n";
   }
+  output += "const MINIJINJA_TEMPLATES: &[(&str, &str, &[&str])] = &[\n";
+  for (const { id } of fixtures) {
+    const { definition } = loadFixture(id);
+    const { markup, styles } = nativeTemplate(definition, "jinja");
+    output += `(${rustString(id)},${rustString(`<!DOCTYPE html>${markup}`)},&[${styles.map(rustString).join(",")}]),\n`;
+  }
+  output += "];\n";
   writeFileSync(join(directory, "showcase_generated.rs"), output);
 }
 if (import.meta.main) {
