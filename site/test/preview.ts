@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { chromium, type Response } from "playwright";
+import { chromium, type Page } from "playwright";
 import type { BenchmarkData } from "../benchmark-types.ts";
 import { required } from "../required.ts";
 
@@ -9,24 +9,30 @@ import { required } from "../required.ts";
 export async function verifyPreview(url: string, expectedEntryScript?: string) {
   const browser = await chromium.launch({ headless: true });
   try {
+    // The alias can serve the current build on one route and an older build on
+    // another while it propagates. Check each document before comparing values.
+    const navigate = async (
+      page: Page,
+      path: string,
+      waitUntil: "load" | "domcontentloaded" = "load",
+    ) => {
+      const target = new URL(path, url).href;
+      for (let attempt = 0; ; attempt++) {
+        const response = required(await page.goto(target, { waitUntil }));
+        if (
+          !expectedEntryScript ||
+          (await response.text()).includes(expectedEntryScript)
+        )
+          return response;
+        assert.ok(
+          attempt < 10,
+          `Browser preview still serves a previous build at ${path}`,
+        );
+        await Bun.sleep(2000);
+      }
+    };
     const initial = await browser.newPage({ javaScriptEnabled: false });
-    // The alias can propagate to fetch and browser traffic at different times.
-    // Check the browser's actual HTML before comparing it with fresh data assets.
-    let initialResponse: Response;
-    for (let attempt = 0; ; attempt++) {
-      initialResponse = required(
-        await initial.goto(new URL("/", url).href, {
-          waitUntil: "load",
-        }),
-      );
-      if (
-        !expectedEntryScript ||
-        (await initialResponse.text()).includes(expectedEntryScript)
-      )
-        break;
-      assert.ok(attempt < 10, "Browser preview still serves a previous build");
-      await Bun.sleep(2000);
-    }
+    const initialResponse = await navigate(initial, "/");
     assert.equal(
       initialResponse.headers()["content-security-policy"],
       "object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
@@ -80,10 +86,9 @@ export async function verifyPreview(url: string, expectedEntryScript?: string) {
     for (const workload of data.framework.workloadDefinitions.filter(
       (w) => !data.framework.pendingWorkloads?.[w.id],
     )) {
-      await initial.goto(
-        new URL(`/?view=framework&framework=p50&workload=${workload.id}`, url)
-          .href,
-        { waitUntil: "load" },
+      await navigate(
+        initial,
+        `/?view=framework&framework=p50&workload=${workload.id}`,
       );
       for (const row of data.framework.workloads[workload.id]) {
         const expected = Number(row.p50).toLocaleString("en-US", {
@@ -97,10 +102,10 @@ export async function verifyPreview(url: string, expectedEntryScript?: string) {
         );
       }
     }
-    await initial.goto(
-      new URL("/features?group=server&display=matrix&tools=astro,nextjs", url)
-        .href,
-      { waitUntil: "domcontentloaded" },
+    await navigate(
+      initial,
+      "/features?group=server&display=matrix&tools=astro,nextjs",
+      "domcontentloaded",
     );
     assert.equal(
       await initial.locator(".fw-feature-table tbody tr:visible").count(),
@@ -115,7 +120,7 @@ export async function verifyPreview(url: string, expectedEntryScript?: string) {
       if (response.status() >= 400)
         errors.push(`${response.status()} ${response.url()}`);
     });
-    await page.goto(new URL("/features", url).href);
+    await navigate(page, "/features");
     await page.locator('[data-app-ready="true"]').waitFor();
     await page.getByRole("button", { name: "Matrix", exact: true }).click();
     await page.locator(".fw-feature-table").waitFor({ state: "visible" });
