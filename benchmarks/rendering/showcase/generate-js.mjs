@@ -116,11 +116,64 @@ function reactSource(definition) {
   return `// Generated native React components. No HTML-tree interpreter runs in a render.\nimport {createElement as h,Fragment} from 'react';\n${definitions.join("\n")}\nexport const Page=C${definition.entry};\nexport function Head({data,request}){return ${node({ kind: "fragment", children: head.children })};}\nexport function Body({data,request}){return ${node({ kind: "fragment", children: body.children })};}\nexport function bodyProps(data){return {${bodyProps}};}\nexport function htmlProps(data){return {${htmlProps}};}\n`;
 }
 
+// Hydro h() source for hydro-js-integrations' compileSSR: attribute names are
+// HTML names, style is a string, and raw <style> text is an ordinary text child.
+function hydroSource(definition) {
+  const components = [];
+  let currentComponent = -1;
+  const fieldExpression = (v) =>
+    currentComponent === definition.entry &&
+    v.slot === definition.controls.requestIndex
+      ? `(request??data.texts[${v.slot}])`
+      : read(v);
+  function node(n) {
+    if (n.kind === "raw") {
+      const style = parseFragment(n.value).childNodes[0];
+      assert.equal(style.tagName, "style");
+      const attrs = style.attrs.map(
+        (a) => `${quote(a.name)}:${quote(a.value)}`,
+      );
+      return `h('style',${attrs.length ? `{${attrs.join(",")}}` : "null"},${quote(style.childNodes.map((c) => c.value).join(""))})`;
+    }
+    if (n.kind === "text") return fieldExpression(n.value);
+    if (n.kind === "fragment")
+      return `h(h,null${n.children.map((c) => `,${node(c)}`).join("")})`;
+    if (n.kind === "repeat") {
+      assert.notEqual(n.template, definition.entry);
+      return `data.groups[${n.group}].map((record)=>C${n.template}(h,record))`;
+    }
+    if (n.kind === "variant")
+      return (
+        n.cases
+          .slice(0, -1)
+          .map((c, i) => `data.variants[${n.selector}]===${i}?${node(c)}:`)
+          .join("") + node(n.cases.at(-1))
+      );
+    // input.value is live form state in Hydro; defaultValue reflects the attribute.
+    const attrs = n.attrs.map(
+      ([name, value]) =>
+        `${quote(n.tag === "input" && name === "value" ? "defaultValue" : name)}:${booleans.has(name) ? "true" : fieldExpression(value)}`,
+    );
+    const props = n.attrs.length ? `{${attrs.join(",")}}` : "null";
+    return `h(${quote(n.tag)},${props}${n.children.map((c) => `,${node(c)}`).join("")})`;
+  }
+  for (const [index, template] of definition.templates.entries()) {
+    currentComponent = index;
+    components.push(
+      index === definition.entry
+        ? `export function Page(h,data,request){return ${node(template)};}`
+        : `function C${index}(h,data){return ${node(template)};}`,
+    );
+  }
+  return `// Generated Hydro h() components, compiled ahead of timing by compileSSR.\n${components.join("\n")}\n`;
+}
+
 export function generateJS(directory) {
   mkdirSync(directory, { recursive: true });
   for (const { id } of fixtures) {
     const { definition, records, prepared } = loadFixture(id);
     writeFileSync(join(directory, `${id}.react.mjs`), reactSource(definition));
+    writeFileSync(join(directory, `${id}.hydro.mjs`), hydroSource(definition));
     const raw = records.map((record, i) =>
       Object.keys(prepared[i].styles).length
         ? { ...record, styles: prepared[i].styles }

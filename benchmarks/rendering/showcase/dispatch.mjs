@@ -73,6 +73,7 @@ try {
   } else if (
     [
       "react",
+      "hydro-js",
       "svelte",
       "vue",
       "marko",

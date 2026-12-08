@@ -8,6 +8,7 @@ benchmarks/rendering/external/marko/build/
 benchmarks/rendering/external/sveltekit/build/
 benchmarks/rendering/external/sveltekit/.svelte-kit/
 benchmarks/rendering/external/svelte/*.compiled.mjs
+benchmarks/rendering/external/hydro-js/*.compiled.mjs
 .DS_Store
 *.log
 _tmp_*

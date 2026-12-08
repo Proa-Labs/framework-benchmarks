@@ -33,6 +33,12 @@
       "adapter": "svelte"
     },
     {
+      "id": "hydro-js",
+      "label": "Hydro.js",
+      "language": "JavaScript",
+      "adapter": "hydro-js"
+    },
+    {
       "id": "rails",
       "label": "Rails",
       "language": "Ruby",

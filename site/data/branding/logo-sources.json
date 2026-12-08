@@ -23,6 +23,15 @@
     "fallback": null
   },
   {
+    "id": "hydro-js",
+    "source": "https://github.com/Krutsch/hydro-js",
+    "size": 304,
+    "viewBox": "0 0 24 24",
+    "status": "saved",
+    "fallback": "Monochrome droplet mark; hydro-js publishes no logo",
+    "note": "Mark supplied by the hydro-js maintainer for this listing"
+  },
+  {
     "id": "rails",
     "source": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/rails/rails-plain.svg",
     "size": 2143,

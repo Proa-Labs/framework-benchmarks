@@ -1,0 +1,9 @@
+{
+  "name": "proa-bench-hydro-js",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "hydro-js": "2.3.3",
+    "hydro-js-integrations": "2.2.3"
+  }
+}

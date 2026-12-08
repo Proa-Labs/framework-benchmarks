@@ -28,6 +28,16 @@
     "args": ["suite_bench.mjs"],
     "package": "react"
   },
+  "hydro-js": {
+    "id": "hydro-js",
+    "label": "Hydro.js",
+    "language": "JavaScript",
+    "setup": "bun",
+    "cwd": "benchmarks/rendering/external/hydro-js",
+    "command": "{bun}",
+    "args": ["suite_bench.mjs"],
+    "versionPackage": "hydro-js-integrations"
+  },
   "vue": {
     "id": "vue",
     "label": "Vue",

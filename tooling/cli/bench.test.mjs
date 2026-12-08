@@ -62,10 +62,13 @@ test("scaffold adds local adapter wiring, refuses overwrites, and leaves public 
   try {
     const canonical = join(destination, "benchmarks/rendering/canonical");
     mkdirSync(canonical, { recursive: true });
-    mkdirSync(join(destination, "benchmarks/rendering/external"));
+    mkdirSync(join(destination, "benchmarks/rendering/external/shared"), {
+      recursive: true,
+    });
     mkdirSync(join(destination, "tooling/adapters"), { recursive: true });
     for (const file of [
       "benchmarks/rendering/canonical/workloads.json",
+      "benchmarks/rendering/external/shared/suite_data.mjs",
       "tooling/adapters/string-adapter.mjs",
     ]) {
       copyFileSync(join(root, file), join(destination, file));
@@ -135,7 +138,7 @@ test("scaffold adds local adapter wiring, refuses overwrites, and leaves public 
       [
         ...invocation.args,
         "--workload",
-        "cards",
+        "products",
         "--warmup",
         "0",
         "--iterations",
@@ -143,13 +146,18 @@ test("scaffold adds local adapter wiring, refuses overwrites, and leaves public 
         "--out",
         outputPath,
       ],
-      { cwd: invocation.cwd, encoding: "utf8" },
+      {
+        cwd: invocation.cwd,
+        encoding: "utf8",
+        env: { ...process.env, PROA_BENCH_PRODUCT_COUNT: "12" },
+      },
     );
     expect(result.status).toBe(0);
     expect(JSON.parse(readFileSync(outputPath, "utf8"))).toMatchObject({
       framework_id: "example",
       framework: label,
       iterations: 1,
+      workload_cardinality: 12,
     });
 
     expect(() => scaffoldAdapter("example", destination)).toThrow();

@@ -4,6 +4,7 @@ import { dirname } from "node:path";
 import workloads from "../../benchmarks/rendering/canonical/workloads.json" with {
   type: "json",
 };
+import { PRODUCT_COUNT } from "../../benchmarks/rendering/external/shared/suite_data.mjs";
 
 // Sync renderer contract. Fixture construction and template compilation must
 // happen in the caller before this function. Async engines keep a native harness.
@@ -60,7 +61,8 @@ export function runStringAdapter(
     framework_id: id,
     language,
     workload: workload.id,
-    workload_cardinality: workload.cardinality,
+    workload_cardinality:
+      workload.id === "products" ? PRODUCT_COUNT : workload.cardinality,
     allocation_policy: allocationPolicy,
     iterations,
     warmup,

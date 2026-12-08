@@ -13,6 +13,7 @@ if (args.includes("--dump-css"))
   writeFileSync(option("--dump-css"), native.sheet ?? "");
 const labels = {
   react: "React",
+  "hydro-js": "Hydro.js",
   svelte: "Svelte",
   vue: "Vue",
   marko: "Marko",

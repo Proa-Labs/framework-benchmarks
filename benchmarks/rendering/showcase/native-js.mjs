@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -50,6 +50,29 @@ export async function prepareNativeJS(id, engine) {
       render: (freshness = request()) =>
         "<!DOCTYPE html>" +
         renderToString(createElement(Page, { data, request: freshness })),
+    };
+  }
+  if (engine === "hydro-js") {
+    const require = fromAdapter("hydro-js");
+    const { compileSSR } = await import(
+      pathToFileURL(require.resolve("hydro-js-integrations/compiler")).href
+    );
+    const filename = `${id}.hydro.mjs`;
+    const file = join(generatedDirectory, `${id}.hydro.compiled.mjs`);
+    writeFileSync(
+      file,
+      compileSSR(readFileSync(join(generatedDirectory, filename), "utf8"), {
+        entries: ["Page"],
+        filename,
+      }),
+    );
+    const { Page } = await import(pathToFileURL(file).href);
+    return {
+      data,
+      prepared,
+      input,
+      render: (freshness = request()) =>
+        `<!DOCTYPE html>${Page(data, freshness)}`,
     };
   }
   if (engine === "svelte") {

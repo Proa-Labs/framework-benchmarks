@@ -9,9 +9,9 @@ their output, and publish the code, pinned versions and raw measurements.
 
 ## Frameworks and renderers
 
-The SSR Rendering suite includes 21 implementations: Askama, Astro, Dioxus, Exact,
-Go html/template, Handlebars, Jinja2, jte, Leptos, Marko, Next.js, PHP, Proa, Rails,
-React, Rocker, Sailfish, Svelte, SvelteKit, Topcoat and Vue. Coverage varies by
+The SSR Rendering suite includes 23 implementations: Askama, Astro, Dioxus, Exact,
+Go html/template, Handlebars, Hydro.js, Jinja2, jte, Leptos, Marko, MiniJinja,
+Next.js, PHP, Proa, Rails, React, Rocker, Sailfish, Svelte, SvelteKit, Topcoat and Vue. Coverage varies by
 experiment; adapted fixtures and unsupported workloads are explicitly marked.
 See the [renderer roster](benchmarks/rendering/canonical/roster.json) and
 [framework classifications](https://frameworks.run/about#classification).

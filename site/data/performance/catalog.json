@@ -40,6 +40,14 @@
     "repository": "https://github.com/sveltejs/svelte"
   },
   {
+    "id": "hydro-js",
+    "kind": "UI library",
+    "color": "var(--fw-fg)",
+    "homepage": "https://github.com/Krutsch/hydro-js",
+    "colorSource": "logos/hydro-js.svg",
+    "repository": "https://github.com/Krutsch/hydro-js"
+  },
+  {
     "id": "rails",
     "kind": "Application framework",
     "color": "#cc0000",
