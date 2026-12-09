@@ -73,7 +73,7 @@
     "benchmarks/rendering/external/hydro-js": {
       "name": "proa-bench-hydro-js",
       "dependencies": {
-        "hydro-js": "2.3.3",
+        "hydro-js": "2.3.4",
         "hydro-js-integrations": "2.2.3",
       },
     },
@@ -996,7 +996,7 @@
 
     "http-errors": ["http-errors@2.0.1", "", { "dependencies": { "depd": "~2.0.0", "inherits": "~2.0.4", "setprototypeof": "~1.2.0", "statuses": "~2.0.2", "toidentifier": "~1.0.1" } }, "sha512-4FbRdAX+bSdmo4AUFuS0WNiPz8NgFt+r8ThgNWmlrjQjt1Q7ZR9+zTlce2859x4KSXrwIsaeTqDoKQmtP8pLmQ=="],
 
-    "hydro-js": ["hydro-js@2.3.3", "", {}, "sha512-SIzMbuol67+dsbBn0AaBoYdQb4IlvMRfU+BRMA/J3bhlpHpwfIAgkdqmEJ+VK4UgQfRaRUuaCrMb7tLUiLNQVg=="],
+    "hydro-js": ["hydro-js@2.3.4", "", {}, "sha512-WWNIA+XpObO8by++htnpQtf6J8ZTHYn2S/3tcBx2npBaze6GtAbYcth3ve6GzwIRBANgKF9gY+56WjUEOOHmpQ=="],
 
     "hydro-js-integrations": ["hydro-js-integrations@2.2.3", "", { "dependencies": { "acorn": "8.19.0", "es-module-lexer": "^3.0.5", "happy-dom": "^21.0.4", "jsdom": "^31.0.1", "linkedom": "^0.18.15", "magic-string": "^1.4.5", "parse5": "^8.1.1" }, "peerDependencies": { "hydro-js": "^2.3.1", "playwright": "^1.65.2" }, "optionalPeers": ["playwright"] }, "sha512-3nQWE3GFXCY6HWdu8t+T0Uayt1TOl3c9PjV2zimzdvs7wMslqrXYfGXS9RAMqdC+E1KSogZ05zoOLiWqR8aipw=="],
 
