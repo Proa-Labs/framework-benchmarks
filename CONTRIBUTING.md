@@ -54,11 +54,31 @@ The suite registry also supplies the website's capture paths. It does not put
 render-only timings, HTTP capacity and startup into a common scoring formula.
 See [`site/data/README.md`](site/data/README.md) for adding or updating site inputs.
 
+## Propose a project for inclusion
+
+Before doing a full adapter port, open an issue or a small draft pull request.
+Link the public source, documented setup, and a reproducible example. Give
+maintainers one concrete reason to add the project to the public comparison.
+
+- **Real use.** Link to a deployed application with users, a downstream
+  dependency, or another example of independent use.
+- **A gap in the comparison.** Identify the rendering approach, runtime, or
+  other capability the current roster is missing. Name a workload that would
+  demonstrate the difference.
+
+Either can make a case for inclusion, regardless of GitHub star count.
+Maintainers weigh the benefit against the work of reviewing, running, and
+maintaining an additional adapter. A proposal can start with links alone. If
+you already have an adapter, one working workload with a passing parity check
+is enough for the first review. Agree on scope with maintainers before
+building out the rest of the suite or running a publication campaign. The
+contributor supplies the adapter and parity evidence for the proposed workloads.
+
 ## Add a renderer
 
-Start with the component page (`cards`). You can open a draft pull request with
-one working workload and a passing parity check. This first check needs only
-Bun and Chromium for a JavaScript renderer.
+Use the [inclusion criteria](#propose-a-project-for-inclusion) for a new public
+entry. Start with the component page (`cards`). The initial parity check needs
+only Bun and Chromium for a JavaScript renderer.
 
 1. From the repository root, complete the [first-run setup](#first-run-bun-only),
    then scaffold your adapter. Replace `my-renderer` with your adapter ID and
@@ -96,8 +116,9 @@ Bun and Chromium for a JavaScript renderer.
    fixtures and dispatch path.
 
 4. Share the command and result in the draft PR along with the actual render
-   API and any remaining workload gaps. GitHub Actions runs a component-page
-   smoke check when a rendering adapter's own files or registry entry change.
+   API and any remaining workload gaps. For a new entry, link the inclusion
+   proposal or include the evidence in the PR. GitHub Actions runs a
+   component-page smoke check when an adapter's files or registry entry change.
    Local-only adapters are included. The job summary has the rerun command and
    the capture artifact details when the check passes.
 

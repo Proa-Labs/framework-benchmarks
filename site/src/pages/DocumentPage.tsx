@@ -365,18 +365,23 @@ function Methodology() {
       <h2 id="inclusion">Inclusion criteria</h2>
       <p>
         Frameworks, UI libraries and templating tools are classified by their
-        scope. Inclusion requires public source, documented setup and a
-        reproducible example; popularity is not an entry requirement.
+        scope. We look for public source, documented setup and a reproducible
+        example. A new entry must also show real use, such as a deployed app
+        with users or a downstream dependency, or fill a specific gap in the
+        comparison, such as a rendering approach the current roster lacks. We
+        consider that evidence regardless of GitHub star count.
+      </p>
+      <p>
+        <a href={ADD_FRAMEWORK_GUIDE}>Propose a framework</a> with a short
+        explanation and links. If you have a working adapter, include an output
+        parity check for one workload. Maintainers review the case for inclusion
+        before committing to a full benchmark campaign.
       </p>
       <p>
         Every measured adapter must use the same workload, pass output parity
         checks, declare production settings and versions, and retain its runs.
         Missing capabilities remain unmeasured. Exceptions and author
         affiliations are disclosed.
-      </p>
-      <p>
-        <a href={ADD_FRAMEWORK_GUIDE}>Add a framework</a> by starting with one
-        workload and sharing a passing output check in a draft pull request.
       </p>
     </>
   );
