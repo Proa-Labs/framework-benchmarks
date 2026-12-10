@@ -198,7 +198,7 @@
     },
     "cssInJs": {
       "status": "undocumented",
-      "note": "Compiled template styles do not establish a general runtime CSS-in-JS SSR registry.",
+      "note": "The styling guide documents CSS authored in template style blocks and compiled into stylesheets.",
       "url": "https://markojs.com/docs/guide/styling"
     },
     "images": {

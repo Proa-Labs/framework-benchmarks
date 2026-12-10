@@ -191,7 +191,7 @@
     },
     "cssInJs": {
       "status": "scope",
-      "note": "JavaScript styling runtimes and their SSR integrations belong to the chosen UI/bundler stack.",
+      "note": "The chosen UI and bundler stack owns stylesheet generation from application code and any server-rendering setup.",
       "url": "https://guides.rubyonrails.org/working_with_javascript_in_rails.html"
     },
     "images": {

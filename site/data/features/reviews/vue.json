@@ -195,7 +195,7 @@
     },
     "cssInJs": {
       "status": "scope",
-      "note": "SFC scoped styles and v-bind CSS are compiled CSS features; a JavaScript CSS-in-JS runtime/registry is separate tooling.",
+      "note": "Vue compiles single-file component style blocks and exposes JavaScript values to CSS through v-bind.",
       "url": "https://vuejs.org/api/sfc-css-features.html"
     },
     "images": {

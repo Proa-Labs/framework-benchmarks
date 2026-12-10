@@ -2,7 +2,7 @@
   "id": "leptos",
   "scope": "Leptos book and API documentation; official router/server crates named separately.",
   "reviewedOn": "2026-11-10",
-  "updatedOn": "2026-11-22",
+  "updatedOn": "2026-12-09",
   "capabilities": {
     "ssr": {
       "status": "native",
@@ -200,9 +200,11 @@
       "label": "cargo-leptos recipe"
     },
     "cssInJs": {
-      "status": "undocumented",
-      "note": "Rust scoped-style packages are documented; a JavaScript CSS-in-JS SSR registry is not established.",
-      "url": "https://book.leptos.dev/interlude_styling.html"
+      "status": "community",
+      "note": "The Stylers crate extracts scoped CSS from style! macros in Rust components at build time. The application includes the resulting stylesheet with its rendered pages.",
+      "url": "https://book.leptos.dev/interlude_styling.html#stylers-compile-time-css-extraction",
+      "label": "Stylers",
+      "reviewedOn": "2026-12-09"
     },
     "images": {
       "status": "undocumented",

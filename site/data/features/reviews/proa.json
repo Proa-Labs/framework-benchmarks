@@ -211,8 +211,8 @@
     },
     "cssInJs": {
       "status": "undocumented",
-      "note": "The reviewed client/asset pipeline does not establish a CSS-in-JS compiler and SSR style registry.",
-      "url": "https://proa.so/docs/rsjs/runtime"
+      "note": "Proa's asset pipeline processes and fingerprints CSS files. Rust components reference classes and published stylesheets.",
+      "url": "https://proa.so/docs/framework/static-assets#managed-public-assets"
     },
     "images": {
       "status": "partial",

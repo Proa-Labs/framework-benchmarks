@@ -210,7 +210,7 @@
     },
     "cssInJs": {
       "status": "scope",
-      "note": "Compiled Svelte styles do not supply a JavaScript CSS-in-JS runtime/SSR registry; additional tooling would own it.",
+      "note": "The compiler scopes CSS written in component style blocks.",
       "url": "https://svelte.dev/docs/svelte/scoped-styles"
     },
     "images": {

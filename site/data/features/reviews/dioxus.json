@@ -205,7 +205,7 @@
     },
     "cssInJs": {
       "status": "undocumented",
-      "note": "Inline styles do not establish a CSS-in-JS compiler or SSR style registry in the reviewed guide.",
+      "note": "The styling guide documents inline styles, CSS Modules, and Tailwind.",
       "url": "https://dioxuslabs.com/learn/0.7/essentials/ui/styling"
     },
     "images": {

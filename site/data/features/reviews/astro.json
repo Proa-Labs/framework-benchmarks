@@ -197,7 +197,7 @@
     },
     "cssInJs": {
       "status": "undocumented",
-      "note": "The reviewed styling guide establishes Astro scoped CSS and UI-framework CSS processing, but no Astro-owned CSS-in-JS runtime/SSR registry.",
+      "note": "The styling guide documents scoped styles and CSS processing for UI framework components.",
       "url": "https://docs.astro.build/en/guides/styling/"
     },
     "images": {

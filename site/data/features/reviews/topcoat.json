@@ -209,7 +209,7 @@
     },
     "cssInJs": {
       "status": "undocumented",
-      "note": "Compiled reactive style expressions do not establish a CSS-in-JS compiler/SSR registry.",
+      "note": "The runtime guide documents compiled reactive style expressions on elements.",
       "url": "https://github.com/tokio-rs/topcoat/blob/v0.12.1/docs/runtime.md",
       "reviewedOn": "2026-11-13"
     },
