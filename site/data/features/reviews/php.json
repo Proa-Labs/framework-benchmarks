@@ -189,7 +189,7 @@
     },
     "cssInJs": {
       "status": "scope",
-      "note": "Runtime CSS-in-JS compilation is outside this server template API.",
+      "note": "Stylesheet generation from application code belongs to the host application's styling tools.",
       "url": "https://www.php.net/manual/en/tutorial.php"
     },
     "images": {

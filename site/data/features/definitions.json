@@ -98,7 +98,17 @@
       "id": "suspense",
       "group": "rendering",
       "label": "Suspense / async UI",
-      "definition": "A declarative boundary with pending UI while asynchronous content resolves. It need not be named Suspense."
+      "definition": "Give a section its own loading boundary so it can show a placeholder while its content loads. For example, show a product page immediately and fill in its reviews when they are ready.",
+      "examples": [
+        {
+          "label": "Next.js Suspense guide",
+          "url": "https://nextjs.org/docs/app/api-reference/file-conventions/loading#streaming-with-suspense"
+        },
+        {
+          "label": "Interactive loading demo",
+          "url": "https://app-router.vercel.app/loading"
+        }
+      ]
     },
     {
       "id": "client",
@@ -152,13 +162,33 @@
       "id": "parallelRoutes",
       "group": "routing",
       "label": "Parallel routes",
-      "definition": "Display independently navigable routed regions in one layout. Rendering two ordinary components does not qualify."
+      "definition": "Let the router track separate subpages in one layout. In a dashboard, clicking Impressions changes the URL and the Views panel while the Audience panel stays on Demographics.",
+      "examples": [
+        {
+          "label": "Next.js parallel routes guide",
+          "url": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes#behavior"
+        },
+        {
+          "label": "Interactive dashboard demo",
+          "url": "https://app-router.vercel.app/parallel-routes"
+        }
+      ]
     },
     {
       "id": "interceptedRoutes",
       "group": "routing",
       "label": "Route interception",
-      "definition": "Render a destination inside the current UI context, such as a routed modal, while preserving direct-link behavior."
+      "definition": "Show a destination inside the current page when someone clicks a link, and as a full page when they open the URL directly. For example, a gallery opens a photo in a modal while its URL opens a standalone photo page.",
+      "examples": [
+        {
+          "label": "Next.js route interception guide",
+          "url": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes"
+        },
+        {
+          "label": "NextGram photo demo",
+          "url": "https://nextgram.vercel.app/"
+        }
+      ]
     },
     {
       "id": "prefetch",
@@ -277,8 +307,18 @@
     {
       "id": "cssInJs",
       "group": "styling",
-      "label": "CSS-in-JS",
-      "definition": "A documented CSS-in-JS integration, including server rendering constraints and any required registry."
+      "label": "Styles defined in code",
+      "definition": "Use a styling API to generate stylesheet rules at build time or runtime. For example, define a button variant’s hover rule with a function or macro. Notes cover how the CSS reaches server-rendered pages.",
+      "examples": [
+        {
+          "label": "Next.js CSS-in-JS guide",
+          "url": "https://nextjs.org/docs/app/guides/css-in-js"
+        },
+        {
+          "label": "Leptos CSS in Rust example",
+          "url": "https://book.leptos.dev/interlude_styling.html#stylers-compile-time-css-extraction"
+        }
+      ]
     },
     {
       "id": "images",
