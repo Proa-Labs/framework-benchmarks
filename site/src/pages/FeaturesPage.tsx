@@ -35,7 +35,12 @@ import {
   sortCoverageRows,
   summarizeCapabilities,
 } from "../feature-summary.ts";
-import { ALL_GROUPS, normalizeGroups, TOOL_GROUPS } from "../filters.ts";
+import {
+  ALL_GROUPS,
+  matchesGroups,
+  normalizeGroups,
+  TOOL_GROUPS,
+} from "../filters.ts";
 
 const defaults = {
   group: "all",
@@ -144,6 +149,29 @@ function Chevron() {
   );
 }
 
+function FeatureDefinition({ feature }: { feature: Feature }) {
+  return (
+    <>
+      {feature.definition}
+      {feature.examples && (
+        <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+          {feature.examples.map(({ label, url }) => (
+            <a
+              key={url}
+              href={url}
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-2"
+            >
+              {label} ↗
+            </a>
+          ))}
+        </span>
+      )}
+    </>
+  );
+}
+
 function CapabilityDetail({
   row,
   feature,
@@ -196,9 +224,14 @@ function CapabilityDetail({
           </aside>
         )}
         <div className="fw-feature-evidence-footer">
-          <details className="fw-feature-definition">
+          <details
+            className="fw-feature-definition"
+            open={expanded && Boolean(feature.examples?.length)}
+          >
             <summary>What we compare</summary>
-            <p>{feature?.definition}</p>
+            <p>
+              <FeatureDefinition feature={feature} />
+            </p>
           </details>
           {capability.url && (
             <a href={capability.url} target="_blank" rel="noreferrer">
@@ -297,7 +330,9 @@ function FeatureDialog({
       </div>
       <div ref={panel} data-feature-detail="">
         {selection?.definition ? (
-          <p className="fw-profile-findings">{feature?.definition}</p>
+          <p className="fw-profile-findings">
+            {feature && <FeatureDefinition feature={feature} />}
+          </p>
         ) : (
           row && (
             <>
@@ -478,18 +513,15 @@ export function FeaturesPage({
     setSettings(next);
     writeSettings(next);
   };
-  const visible = (row: FeatureRow) =>
-    TOOL_GROUPS.some(
-      (type) => types.includes(type.id) && type.kinds.includes(row.kind),
-    ) &&
-    (tools === null || required(tools).includes(row.id));
-  const optionMatches = (row: FeatureRow) =>
-    row.label.toLowerCase().includes(query.trim().toLowerCase()) &&
-    TOOL_GROUPS.some(
-      (type) => types.includes(type.id) && type.kinds.includes(row.kind),
-    );
   const selected = (row: FeatureRow) =>
-    tools === null || required(tools).includes(row.id);
+    tools === null || tools.includes(row.id);
+  const visible = (row: FeatureRow) =>
+    matchesGroups(row, types) && selected(row);
+  const searchTerm = query.trim().toLowerCase();
+  const options = rows.filter(
+    (row) =>
+      matchesGroups(row, types) && row.label.toLowerCase().includes(searchTerm),
+  );
   const toggleTool = (id: string) => {
     const current = tools ?? rows.map((row) => row.id);
     change({
@@ -679,7 +711,6 @@ export function FeaturesPage({
                         setActive(null);
                       }}
                       onKeyDown={(event) => {
-                        const options = rows.filter(optionMatches);
                         const index = options.findIndex(
                           (row) => row.id === active,
                         );
@@ -703,9 +734,9 @@ export function FeaturesPage({
                             .getElementById(`tool-option-${options[next].id}`)
                             ?.scrollIntoView({ block: "nearest" });
                         }
-                        if (event.key === "Enter" && active) {
+                        if (event.key === "Enter" && index >= 0) {
                           event.preventDefault();
-                          toggleTool(active);
+                          toggleTool(options[index].id);
                         }
                       }}
                     />
@@ -761,7 +792,7 @@ export function FeaturesPage({
                     aria-label="Tools"
                     aria-multiselectable="true"
                   >
-                    {rows.filter(visible).map((row) => (
+                    {options.map((row) => (
                       <button
                         key={row.id}
                         type="button"
@@ -771,7 +802,6 @@ export function FeaturesPage({
                         data-active={active === row.id ? "" : undefined}
                         aria-selected={selected(row)}
                         tabIndex={-1}
-                        hidden={!optionMatches(row)}
                         onClick={() => toggleTool(row.id)}
                       >
                         <span className="fw-tool-check" aria-hidden="true">
@@ -788,7 +818,7 @@ export function FeaturesPage({
                   <p
                     className="fw-tool-no-match"
                     data-tool-no-match=""
-                    hidden={rows.some(optionMatches)}
+                    hidden={options.length > 0}
                   >
                     No matching tools.
                   </p>
@@ -1150,7 +1180,9 @@ export function FeaturesPage({
               .map((feature) => (
                 <div key={feature.id}>
                   <dt>{feature.label}</dt>
-                  <dd>{feature.definition}</dd>
+                  <dd>
+                    <FeatureDefinition feature={feature} />
+                  </dd>
                 </div>
               ))}
           </dl>

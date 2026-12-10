@@ -442,9 +442,8 @@
       "status": "native",
       "note": "Configure FrameworkBuilder::with_base_path at startup for a reverse proxy that strips the public prefix. Incoming routes stay unprefixed. URL helpers and generated RSJS tags honor the mount, and modules use relative imports. Forwarded headers do not choose the mount.",
       "url": "https://proa.so/docs/framework/deployment#serving-behind-a-url-path-prefix",
-      "reviewedOn": "2026-12-09",
       "label": "Built-in BasePath support",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-12-09"
     },
     "staticHosting": {
       "status": "undocumented",

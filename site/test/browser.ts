@@ -1904,6 +1904,65 @@ try {
   checks.push(
     "expanded accessibility and security categories expose dated, sourced findings",
   );
+  await page.locator('[data-feature-group="routing"]').click();
+  for (const [id, guide, url] of [
+    [
+      "parallelRoutes",
+      "Next.js parallel routes guide",
+      "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes#behavior",
+    ],
+    [
+      "interceptedRoutes",
+      "Next.js route interception guide",
+      "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    ],
+  ]) {
+    const dialog = page.locator(".fw-feature-dialog");
+    for (const trigger of [
+      `[data-feature-definition="${id}"]`,
+      `[data-feature-cell="proa/${id}"]`,
+    ]) {
+      await page.locator(trigger).click();
+      const link = dialog.getByRole("link", { name: guide });
+      assert.equal(await link.isVisible(), true);
+      assert.equal(await link.getAttribute("href"), url);
+      await dialog.press("Escape");
+    }
+  }
+  checks.push("routing definitions and Proa cells expose Next.js examples");
+  await navigate(
+    `${server.url}/features?group=all&display=matrix&tools=nextjs`,
+  );
+  const picker = page.locator("#fw-tool-picker");
+  const toolSearch = picker.getByRole("combobox", { name: "Search tools" });
+  await page.locator("[data-tool-picker-trigger]").click();
+  await picker.getByRole("button", { name: "Clear", exact: true }).click();
+  assert.equal(new URL(page.url()).searchParams.get("tools"), "");
+  assert.equal(await page.locator(".fw-feature-table tbody tr").count(), 0);
+  assert.equal(
+    await picker
+      .getByRole("option", { name: /Proa/ })
+      .getAttribute("aria-selected"),
+    "false",
+  );
+  await reload();
+  await page.locator("[data-tool-picker-trigger]").click();
+  await toolSearch.fill("Topcoat");
+  await picker.getByRole("option", { name: /Topcoat/ }).click();
+  await toolSearch.fill("Proa");
+  await toolSearch.press("ArrowDown");
+  await toolSearch.press("Enter");
+  await picker.getByRole("button", { name: "Done" }).click();
+  assert.equal(new URL(page.url()).searchParams.get("tools"), "proa,topcoat");
+  assert.deepEqual(
+    await page
+      .locator(".fw-feature-table tbody tr")
+      .evaluateAll((rows) =>
+        rows.map((row) => row.getAttribute("data-feature-row")).sort(),
+      ),
+    ["proa", "topcoat"],
+  );
+  checks.push("cleared tool selections can be rebuilt by mouse and keyboard");
   await navigate(`${server.url}/features?tools=solid,solidstart`);
   assert.equal(await page.locator(".fw-feature-selection").isVisible(), true);
   assert.equal(await page.locator("[data-tool-remove]").count(), 2);
