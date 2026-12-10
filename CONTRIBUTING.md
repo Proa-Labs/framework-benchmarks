@@ -66,7 +66,12 @@ maintainers one concrete reason to add the project to the public comparison.
   other capability the current roster is missing. Name a workload that would
   demonstrate the difference.
 
-Either can make a case for inclusion, regardless of GitHub star count.
+We use **300 GitHub stars** as a screening guideline. Below 300 stars, ask
+maintainers to review the case for inclusion before asking for an adapter
+review. Projects hosted outside GitHub can follow the same proposal process.
+Evidence of real use or a gap in the comparison can make the case at any star
+count.
+
 Maintainers weigh the benefit against the work of reviewing, running, and
 maintaining an additional adapter. A proposal can start with links alone. If
 you already have an adapter, one working workload with a passing parity check

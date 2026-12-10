@@ -368,8 +368,12 @@ function Methodology() {
         scope. We look for public source, documented setup and a reproducible
         example. A new entry must also show real use, such as a deployed app
         with users or a downstream dependency, or fill a specific gap in the
-        comparison, such as a rendering approach the current roster lacks. We
-        consider that evidence regardless of GitHub star count.
+        comparison, such as a rendering approach the current roster lacks.
+      </p>
+      <p>
+        We use 300 GitHub stars as a screening guideline. Below 300, start with
+        an inclusion proposal before requesting an adapter review. A case based
+        on real use or a specific gap can qualify at any star count.
       </p>
       <p>
         <a href={ADD_FRAMEWORK_GUIDE}>Propose a framework</a> with a short
