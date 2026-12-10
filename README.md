@@ -52,8 +52,9 @@ bun run bench run rendering --renderers react,vue --workloads cards
 
 Smoke results validate implementations. The publication protocol governs rankings.
 
-[Add a framework or template engine](CONTRIBUTING.md#add-a-renderer) with
-`bench new-adapter` and verify its first workload with `bench check-adapter`.
+[Propose a framework or template engine](CONTRIBUTING.md#propose-a-project-for-inclusion)
+with evidence of real use or a specific gap it fills in the comparison. To try
+one workload, start with `bench new-adapter` and `bench check-adapter`.
 The [contributor guide](CONTRIBUTING.md) covers other changes. The
 [GCP campaign guide](tooling/cloud/README.md) covers isolated parallel runs.
 
